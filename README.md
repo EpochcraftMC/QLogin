@@ -16,9 +16,9 @@ QLogin 是 Minecraft 服务端登录认证项目，按 Minecraft 版本和加载
 
 | Minecraft | 加载器 | 分支 | 状态 |
 | --- | --- | --- | --- |
-| 26.4.1 | Fabric | `v1.26.4.1-fabric` | 已添加；本地验证发现 Fabric Loom 解析 Mojang `3.4.3-mojang` LWJGL 版本失败，待工具链修复 |
-| 26.4 | Fabric | `v1.26.4-fabric` | 已添加；尚未验证构建 |
-| 26.3 | Fabric | `v1.26.3-fabric` | 已添加；尚未验证构建 |
+| 26.4.1 | Fabric | `v1.26.4.1-fabric` | 已添加并推送；GitHub Actions 确认 Fabric Loom 无法解析 Mojang `3.4.3-mojang` LWJGL 版本 |
+| 26.4 | Fabric | `v1.26.4-fabric` | 已添加并推送；GitHub Actions 确认同一 Fabric Loom 版本解析错误 |
+| 26.3 | Fabric | `v1.26.3-fabric` | GitHub Actions 构建通过 |
 | 26.2 | Fabric / NeoForge | `v1.26.2-*` | 上游已有分支；Fabric 本地构建遇到 NeoForge Maven 连接超时 |
 | 1.12.2 | Forge / Paper API | `v1.12.2-forge`, `paper-plugin` | 上游已有分支；尚未在本次整理中逐一构建 |
 

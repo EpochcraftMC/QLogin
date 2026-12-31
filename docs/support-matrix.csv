@@ -1,5 +1,5 @@
 branch,minecraft,loader,source_status
-paper-plugin,1.12.2+,Paper/Bukkit,source-present-build-unverified
+paper-plugin,1.12.2+,Paper/Bukkit,github-actions-build-passed
 v1.10-forge,1.10,Forge,source-present-build-unverified
 v1.10.2-forge,1.10.2,Forge,source-present-build-unverified
 v1.11-forge,1.11,Forge,source-present-build-unverified
@@ -69,9 +69,9 @@ v1.26.1.2-fabric,26.1.2,Fabric,source-present-build-unverified
 v1.26.1.2-neoforge,26.1.2,NeoForge,source-present-build-unverified
 v1.26.2-fabric,26.2,Fabric,build-blocked-network-timeout
 v1.26.2-neoforge,26.2,NeoForge,source-present-build-unverified
-v1.26.3-fabric,26.3,Fabric,added-build-not-passing-yet
-v1.26.4-fabric,26.4,Fabric,added-build-not-passing-yet
-v1.26.4.1-fabric,26.4.1,Fabric,added-build-not-passing-yet
+v1.26.3-fabric,26.3,Fabric,github-actions-build-passed
+v1.26.4-fabric,26.4,Fabric,build-blocked-loom-3-mojang-parser
+v1.26.4.1-fabric,26.4.1,Fabric,build-blocked-loom-3-mojang-parser
 v1.8-forge,1.8,Forge,source-present-build-unverified
 v1.8.8-forge,1.8.8,Forge,source-present-build-unverified
 v1.8.9-forge,1.8.9,Forge,source-present-build-unverified
