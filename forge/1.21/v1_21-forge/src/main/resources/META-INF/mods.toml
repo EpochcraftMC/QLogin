@@ -1,0 +1,29 @@
+modLoader="javafml"
+loaderVersion="[51,)"
+license="MIT"
+issueTrackerURL=""
+
+[[mods]]
+modId="qlogin"
+version="${version}"
+displayName="QLogin"
+logoFile="assets/qlogin/icon.png"
+credits="aqing"
+authors="aqing"
+description="""
+QLogin player login authentication system - Minecraft 1.21 (Forge)
+"""
+
+[[dependencies.qlogin]]
+    modId="forge"
+    mandatory=true
+    versionRange="[51,)"
+    ordering="NONE"
+    side="SERVER"
+
+[[dependencies.qlogin]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.21,1.21.1)"
+    ordering="NONE"
+    side="SERVER"
