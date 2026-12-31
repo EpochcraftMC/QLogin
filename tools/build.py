@@ -3,16 +3,18 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 import forge
 import mixins
-from prepare import INDEX, ROOT, JAVAC, CACHE, digest, libraries, prepare, resolve, version
+from prepare import INDEX, ROOT, JAVAC, JAVA_HOME, digest, libraries, prepare, resolve, version
 
 RELEASE = (ROOT / 'VERSION').read_text().strip()
 PKG = 'top/chenray/qlogin'
+FML_MIXINS = json.loads((ROOT / 'tools/fml-mixins.json').read_text(encoding='utf-8'))
 
 
 def java_level(mc):
@@ -26,11 +28,29 @@ def java_level(mc):
     return 16 if v >= (1,17) else 8
 
 
+def mixin_target(mc, loader):
+    """Use the compatibility levels exposed by this loader's own Mixin jar."""
+    game_java = java_level(mc)
+    if loader not in ('forge', 'neoforge'):
+        return resolve('deps/mixin.jar'), game_java
+    jar = resolve(FML_MIXINS[INDEX[mc][loader]])
+    fields = subprocess.check_output([JAVA_HOME / 'javap', '-classpath', jar,
+        'org.spongepowered.asm.mixin.MixinEnvironment$CompatibilityLevel'])
+    supported = {int(n) for n in re.findall(rb'\bJAVA_(\d+);', fields)}
+    # The game can require a newer JVM than Mixin can declare, e.g. Forge
+    # 1.20.6 ships 0.8.5 and Forge 26.x ships 0.8.7. Target a supported LTS.
+    for level in (25, 21, 17, 16, 8):
+        if level <= game_java and level in supported:
+            print(f'{jar.name}: game Java {game_java}, QLogin JAVA_{level}')
+            return jar, level
+    raise ValueError(f'No supported Mixin compatibility level in {jar.name}')
+
+
 def json_bytes(obj):
     return (json.dumps(obj, ensure_ascii=False, indent=2) + '\n').encode()
 
 
-def metadata(mc, loader, entry, mixin_names):
+def metadata(mc, loader, entry, mixin_names, bytecode):
     files = {}
     v = version(mc)
     manifest = ['Manifest-Version: 1.0','Implementation-Title: QLogin','Implementation-Version: '+RELEASE]
@@ -38,8 +58,7 @@ def metadata(mc, loader, entry, mixin_names):
     if mixin_names:
         files['qlogin.mixins.json'] = json_bytes({
             'required': True, 'package': 'top.chenray.qlogin.mixin', 'minVersion':'0.8',
-            # Sponge Mixin 0.8.7 bundled by Forge 26.x has no JAVA_25 enum.
-            'compatibilityLevel': 'JAVA_' + str(min(21,java_level(mc)) if loader == 'forge' else java_level(mc)),
+            'compatibilityLevel': 'JAVA_' + str(bytecode),
             'server': sorted(mixin_names), 'injectors': {'defaultRequire': 1}
         })
     if loader in ('fabric','quilt'):
@@ -132,13 +151,15 @@ def build(mc, loader):
         sources.append(path)
     libs = [mapped / 'server.jar',resolve('deps/gson.jar')]
     libs += [resolve(key) for key in libraries(mc,loader)]
+    bytecode = java_level(mc)
     if not legacy:
-        libs.append(resolve('deps/mixin.jar'))
+        mixin, bytecode = mixin_target(mc, loader)
+        libs.append(mixin)
     libs.extend(p for p in mapped.glob('*.jar') if p.name not in ('server.jar','vanilla.jar'))
     subprocess.run([JAVAC,'-J-XX:ActiveProcessorCount=2','-J-Duser.language=en','-encoding','UTF-8',
-                    '-proc:none','-Xlint:-options','--release',str(min(21, java_level(mc)) if loader == 'forge' else java_level(mc)), '-cp',
+                    '-proc:none','-Xlint:-options','--release',str(bytecode), '-cp',
                     os.pathsep.join(map(str,libs)), '-d', classes, *sources],check=True)
-    files = metadata(mc, loader, entry, adapters.keys())
+    files = metadata(mc, loader, entry, adapters.keys(), bytecode)
     for root in (classes, ROOT / 'src/main/resources'):
         for path in root.rglob('*'):
             if path.is_file():
