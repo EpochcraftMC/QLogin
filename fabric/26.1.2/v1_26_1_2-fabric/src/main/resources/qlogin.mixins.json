@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "top.chenray.qlogin.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": [
+    "ServerPlayerInteractionManagerMixin",
+    "CommandManagerMixin",
+    "ServerPlayerEntityMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

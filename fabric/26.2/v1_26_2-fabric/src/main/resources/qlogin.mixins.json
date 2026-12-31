@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "package": "top.chenray.qlogin.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "server": [
+    "CommandsMixin",
+    "ServerPlayerGameModeMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
