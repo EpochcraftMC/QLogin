@@ -1,0 +1,15 @@
+[
+  {
+    "modid": "qlogin",
+    "name": "QLogin",
+    "description": "QLogin player login authentication system - Minecraft 1.10.2",
+    "version": "${version}",
+    "mcversion": "1.10.2",
+    "url": "",
+    "authorList": ["aqing"],
+    "credits": "",
+    "logoFile": "assets/qlogin/icon.png",
+    "screenshots": [],
+    "dependencies": []
+  }
+]
