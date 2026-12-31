@@ -1,44 +1,61 @@
-# ============================================================
-# QLogin v1_21_1-fabric standalone build
-# Branch: main | Java: 21
-# ============================================================
-name: Build v1_21_1-fabric
+name: Build selected version
 
 on:
   push:
     branches: [ "main" ]
-    paths-ignore:
-      - '**.md'
-      - '.gitignore'
-      - 'MODRINTH.md'
   workflow_dispatch:
+    inputs:
+      version_ref:
+        description: Branch to build
+        required: true
+        type: string
+        default: main
+      java_version:
+        description: Java version required by that branch
+        required: true
+        type: choice
+        options: [ "8", "17", "21", "25" ]
+        default: "21"
+
+permissions:
+  contents: read
 
 jobs:
   build:
-    name: "Build v1_21_1-fabric"
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout selected branch
         uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.version_ref || github.ref_name }}
 
-      - name: Setup Java 21
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 21
+          java-version: ${{ inputs.java_version || '21' }}
+          cache: gradle
 
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - name: Build selected branch
+        shell: bash
+        run: |
+          if [ -f paper-plugin/pom.xml ]; then
+            mvn -B -f paper-plugin/pom.xml clean package
+          else
+            module=$(sed -n "s/^include ['\"]\([^'\"]*\)['\"].*/\1/p" settings.gradle | head -n 1)
+            if [ -z "$module" ]; then
+              echo "Could not find an included Gradle module in settings.gradle" >&2
+              exit 1
+            fi
+            chmod +x ./gradlew
+            ./gradlew ":${module}:build" --no-daemon
+          fi
 
-      - name: Make gradlew executable
-        run: chmod +x gradlew
-
-      - name: Build
-        run: ./gradlew :v1_21_1-fabric:build --no-daemon
-
-      - name: Upload Artifact
+      - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: v1_21_1-fabric
-          path: v1_21_1-fabric/build/libs/*.jar
-          if-no-files-found: warn
+          name: qlogin-${{ inputs.version_ref || github.ref_name }}
+          path: |
+            **/build/libs/*.jar
+            paper-plugin/target/*.jar
+          if-no-files-found: error
