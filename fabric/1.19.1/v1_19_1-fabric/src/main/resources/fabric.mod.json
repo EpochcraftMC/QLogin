@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "qlogin",
+  "version": "${version}",
+  "name": "QLogin",
+  "description": "QLogin player login authentication system - Minecraft 1.19.1",
+  "authors": ["aqing"],
+  "license": "MIT",
+  "icon": "assets/qlogin/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "top.chenray.qlogin.LoginMod"
+    ]
+  },
+  "mixins": [
+    "qlogin.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.24",
+    "minecraft": "~1.19.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
