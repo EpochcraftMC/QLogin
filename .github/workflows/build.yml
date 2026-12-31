@@ -4,11 +4,71 @@ on:
     branches: [main, update/qlogin-1.1.0]
     paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
+    inputs:
+      minecraft:
+        description: Minecraft release or all
+        type: string
+        default: all
+      loader:
+        description: Loader
+        type: choice
+        default: all
+        options: [all, fabric, quilt, forge, neoforge]
+      upload:
+        description: Upload selected mod jars for 3 days
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.list.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - id: list
+        env:
+          MC: ${{ inputs.minecraft }}
+          LOADER: ${{ inputs.loader }}
+        run: |
+          set -eo pipefail
+          matrix=$(python3 tools/matrix.py)
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  mod:
+    name: ${{ matrix.loader }} / ${{ matrix.mc }}
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+      - name: Compile against the pinned server and loader, then verify jar
+        run: python3 tools/build.py "${{ matrix.mc }}" "${{ matrix.loader }}"
+      - name: Test registration, pre-login command restrictions and SQLite migration
+        run: python3 tools/test.py dist/*.jar
+      - if: inputs.upload
+        uses: actions/upload-artifact@v5
+        with:
+          name: QLogin-${{ matrix.loader }}-${{ matrix.mc }}
+          path: dist/*.jar
+          retention-days: 3
+          if-no-files-found: error
+
   paper:
     name: Paper / Spigot API 1.12.2 through 26.4.1
     runs-on: ubuntu-latest

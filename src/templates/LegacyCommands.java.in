@@ -1,0 +1,23 @@
+@Mod.EventHandler
+    public void starting(FMLServerStartingEvent event) {
+        for (String label : LABELS) event.registerServerCommand(new AuthCommand(label));
+    }
+
+    @SubscribeEvent
+    public void command(CommandEvent event) {
+        if (blocked(@SENDER@) && !(@COMMAND@ instanceof AuthCommand)) event.setCanceled(true);
+    }
+
+    private static final class AuthCommand extends CommandBase {
+        private final String name;
+        AuthCommand(String name) { this.name=name; }
+        @COMPARE@
+        @Override public String func_71517_b() { return name; }
+        @Override public String func_71518_a(ICommandSender sender) { return "/" + name; }
+        @Override public int func_82362_a() { return 0; }
+        @Override public void @EXECUTE@ICommandSender sender, String[] args) {
+            if (!(sender instanceof @P@)) return;
+            @P@ player = (@P@) sender;
+            Gate.command(player.field_71135_a,name+" "+String.join(" ",args),new Bridge(player).qlogin$admin());
+        }
+    }

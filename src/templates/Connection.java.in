@@ -1,0 +1,49 @@
+package top.chenray.qlogin.mixin;
+
+import top.chenray.qlogin.Gate;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import java.util.UUID;
+
+/** Key the session by this connection, never by a cached login flag for the UUID. */
+@Mixin(value=@HANDLER@.class, remap=false)
+public abstract class Connection implements Gate.Player {
+    @Unique private volatile boolean qlogin$admin;
+
+    @Unique private @PLAYER@ qlogin$player() {
+        return ((@HANDLER@)(Object)this).@FIELD@;
+    }
+
+    @Override public UUID qlogin$id() { return qlogin$player().@ID@(); }
+    @Override public String qlogin$name() { return qlogin$player().@NAME@(); }
+    @Override public String qlogin$ip() { return qlogin$player().@IP@(); }
+    @Override public boolean qlogin$admin() { return qlogin$admin; }
+    @Override public void qlogin$say(String text) { qlogin$player().@SEND@(@LITERAL@@SENDER@); }
+    @Override public void qlogin$kick(String text) { ((@HANDLER@)(Object)this).@DISCONNECT@(@LITERAL@); }
+
+    @Inject(method="@TICK@", at=@At("HEAD"), remap=false)
+    private void qlogin$tick(CallbackInfo ci) {
+        qlogin$admin = @ADMIN@;
+        Gate.tick(this,this);
+    }
+
+    @Inject(method="@LEAVE@", at=@At("HEAD"), remap=false)
+    private void qlogin$leave(CallbackInfo ci) {
+        Gate.leave(this);
+    }
+
+    @Inject(method="@CHAT@", at=@At("HEAD"), cancellable=true, remap=false)
+    private void qlogin$chat(@CHAT_CLASS@ packet, CallbackInfo ci) {
+        @CHAT_CHECK@
+    }
+
+    @PACKETS@
+
+    @INTERACTIONS@
+    private void qlogin$restrict(CallbackInfo ci) {
+        if (Gate.locked(this)) ci.cancel();
+    }
+}

@@ -1,0 +1,81 @@
+package top.chenray.qlogin;
+
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.CommandEvent;
+import net.minecraftforge.event.ServerChatEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.AttackEntityEvent;
+import @SUBSCRIBE@;
+import @TICK@;
+import @LOGOUT@.PlayerLoggedOutEvent;
+import @PLAYER@;
+import @TEXT@;
+import java.util.UUID;
+@IMPORTS@
+
+@MOD@
+public final class LoginMod {
+    private static final String[] LABELS = {"login","l","log","register","reg","logout","changepassword","cpw","changepw","loginmod"};
+
+    @INIT@
+
+    @SubscribeEvent
+    public void tick(TickEvent.PlayerTickEvent event) {
+        if (event.phase != TickEvent.Phase.END || !(event.player instanceof @P@)) return;
+        @P@ player = (@P@) event.player;
+        if (player.field_71135_a == null) return;
+        Object key = player.field_71135_a;
+        Gate.tick(key, new Bridge(player));
+        if (Gate.locked(key)) {
+            double[] pos = positions.computeIfAbsent(key, ignored -> new double[]{@POSITION@});
+            if (Math.abs(@X@-pos[0]) > 0.3 || Math.abs(@Z@-pos[2]) > 0.3) {
+                player.field_71135_a.func_147364_a(pos[0],pos[1],pos[2],player.field_70177_z,player.field_70125_A);
+            }
+        } else positions.remove(key);
+    }
+
+    private final java.util.Map<Object,double[]> positions = new java.util.WeakHashMap<>();
+
+    @SubscribeEvent
+    public void logout(PlayerLoggedOutEvent event) {
+        if (@LEFT@ instanceof @P@) {
+            Object key = ((@P@) @LEFT@).field_71135_a;
+            if (key != null) { Gate.leave(key); positions.remove(key); }
+        }
+    }
+
+    @SubscribeEvent
+    public void chat(ServerChatEvent event) {
+        if (blocked(@CHAT@)) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public void interact(PlayerInteractEvent event) {
+        if (event.isCancelable() && blocked(@ACTOR@)) event.setCanceled(true);
+    }
+
+    @SubscribeEvent
+    public void attack(AttackEntityEvent event) {
+        if (blocked(@ACTOR@)) event.setCanceled(true);
+    }
+
+    private static boolean blocked(Object player) {
+        if (!(player instanceof @P@)) return false;
+        Object key = ((@P@) player).field_71135_a;
+        return key == null || Gate.locked(key);
+    }
+
+    private static final class Bridge implements Gate.Player {
+        private final @P@ p;
+        Bridge(@P@ player) { p=player; }
+        public UUID qlogin$id() { return p.func_110124_au(); }
+        public String qlogin$name() { return p.@NAME@(); }
+        public String qlogin$ip() { return p.func_71114_r(); }
+        public boolean qlogin$admin() { return @ADMIN@; }
+        public void qlogin$say(String line) { p.func_145747_a(new @T@(line)@UUID@); }
+        public void qlogin$kick(String line) { p.field_71135_a.@KICK@; }
+    }
+
+    @COMMANDS@
+}

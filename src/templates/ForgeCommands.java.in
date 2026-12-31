@@ -1,0 +1,26 @@
+@SubscribeEvent
+    public void register(@REGISTER@ event) {
+        CommandDispatcher<CommandSource> dispatcher=event.@DISPATCHER@();
+        for (String name : LABELS) {
+            dispatcher.register(LiteralArgumentBuilder.<CommandSource>literal(name)
+                .executes(ctx -> dispatch(ctx.getSource(),name))
+                .then(RequiredArgumentBuilder.<CommandSource,String>argument("args",StringArgumentType.greedyString())
+                    .executes(ctx -> dispatch(ctx.getSource(),name+" "+StringArgumentType.getString(ctx,"args")))));
+        }
+    }
+
+    private static int dispatch(CommandSource source,String line) {
+        if (!(source.func_197022_f() instanceof @P@)) return 0;
+        @P@ p=(@P@) source.func_197022_f();
+        Gate.command(p.field_71135_a,line,new Bridge(p).qlogin$admin());
+        return 1;
+    }
+
+    @SubscribeEvent
+    public void command(CommandEvent event) {
+        CommandSource source=event.getParseResults().getContext().getSource();
+        if (!blocked(source.func_197022_f())) return;
+        event.setCanceled(true);
+        String raw=event.getParseResults().getReader().getString();
+        dispatch(source,raw.startsWith("/") ? raw.substring(1) : raw);
+    }

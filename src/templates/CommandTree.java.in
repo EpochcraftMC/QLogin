@@ -1,0 +1,29 @@
+package top.chenray.qlogin.mixin;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.builder.RequiredArgumentBuilder;
+
+/** Advertise client command syntax. Dispatch is owned by the connection, before vanilla execution. */
+@Mixin(value=@COMMANDS@.class, remap=false)
+public abstract class CommandTree {
+    @INJECT@
+        qlogin$register(@DISPATCHER@);
+    }
+
+    @Unique private static <S> void qlogin$register(CommandDispatcher<S> dispatcher) {
+        for (String name : new String[]{"login","l","log","register","reg","logout","changepassword","cpw","changepw","loginmod"}) {
+            if (dispatcher.getRoot().getChild(name) != null) continue;
+            dispatcher.register(LiteralArgumentBuilder.<S>literal(name).executes(ctx -> 0)
+                .then(RequiredArgumentBuilder.<S,String>argument("args",StringArgumentType.greedyString()).executes(ctx -> 0)));
+        }
+    }
+}

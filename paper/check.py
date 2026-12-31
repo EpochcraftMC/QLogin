@@ -24,4 +24,3 @@ subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '-d', target,
 subprocess.run([JAVA, '-cp', os.pathsep.join(map(str, (asm, target))), 'CheckApi', plugin, *apis], check=True)
 subprocess.run([JAVA, '-cp', os.pathsep.join(map(str, (target, plugin, apis[0]))),
                 'top.chenray.qlogin.paper.listener.PaperTest'], check=True)
-

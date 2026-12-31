@@ -1,0 +1,296 @@
+{
+  "cal-12": {
+    "Component": [
+      "net/minecraft/unmapped/C_9550253",
+      {}
+    ],
+    "Entity": [
+      "net/minecraft/unmapped/C_0539808",
+      {
+        "getScoreboardName": "m_6689989",
+        "getUUID": "m_2013188",
+        "hasPermissions": "m_3648734",
+        "sendMessage": "m_3031403"
+      }
+    ],
+    "ServerGamePacketListenerImpl": [
+      "net/minecraft/unmapped/C_1567607",
+      {
+        "disconnect": "m_6519688",
+        "handleChat": "m_1946297",
+        "handleContainerClick": "m_5991620",
+        "handleCustomCommandSuggestions": "m_0958170",
+        "handleInteract": "m_9185796",
+        "handleMovePlayer": "m_1306845",
+        "handleMoveVehicle": "m_3336576",
+        "handlePlayerAction": "m_3629746",
+        "handleSetCreativeModeSlot": "m_9360551",
+        "handleUseItem": "m_1848453",
+        "handleUseItemOn": "m_6339371",
+        "onDisconnect": "m_9172354",
+        "player": "f_6617279",
+        "tick": "m_1976244"
+      }
+    ],
+    "ServerPlayer": [
+      "net/minecraft/unmapped/C_3292284",
+      {
+        "getIpAddress": "m_3595163",
+        "hasPermissions": "m_3648734",
+        "sendMessage": "m_3031403"
+      }
+    ],
+    "ServerboundChatPacket": [
+      "net/minecraft/unmapped/C_8607703",
+      {
+        "getMessage": "m_8880137"
+      }
+    ],
+    "TextComponent": [
+      "net/minecraft/unmapped/C_1716360",
+      {}
+    ]
+  },
+  "cal-13": {
+    "CommandSourceStack": [
+      "net/minecraft/unmapped/C_1630803",
+      {
+        "getEntity": "m_9922340"
+      }
+    ],
+    "Commands": [
+      "net/minecraft/unmapped/C_5335372",
+      {
+        "dispatcher": "f_0686803"
+      }
+    ],
+    "Component": [
+      "net/minecraft/unmapped/C_9550253",
+      {}
+    ],
+    "Entity": [
+      "net/minecraft/unmapped/C_0539808",
+      {
+        "getScoreboardName": "m_5037942",
+        "getUUID": "m_2013188",
+        "hasPermissions": "m_1399022",
+        "sendMessage": "m_3031403"
+      }
+    ],
+    "ServerGamePacketListenerImpl": [
+      "net/minecraft/unmapped/C_1567607",
+      {
+        "disconnect": "m_6519688",
+        "handleChat": "m_1946297",
+        "handleContainerClick": "m_5991620",
+        "handleInteract": "m_9185796",
+        "handleMovePlayer": "m_1306845",
+        "handleMoveVehicle": "m_3336576",
+        "handlePlayerAction": "m_3629746",
+        "handleSetCreativeModeSlot": "m_9360551",
+        "handleUseItem": "m_1848453",
+        "handleUseItemOn": "m_6339371",
+        "onDisconnect": "m_9172354",
+        "player": "f_6617279",
+        "tick": "m_1976244"
+      }
+    ],
+    "ServerPlayer": [
+      "net/minecraft/unmapped/C_3292284",
+      {
+        "getIpAddress": "m_3595163",
+        "sendMessage": "m_3031403"
+      }
+    ],
+    "ServerboundChatPacket": [
+      "net/minecraft/unmapped/C_8607703",
+      {
+        "getMessage": "m_8880137"
+      }
+    ],
+    "TextComponent": [
+      "net/minecraft/unmapped/C_1716360",
+      {}
+    ]
+  },
+  "inter": {
+    "CommandSourceStack": [
+      "net/minecraft/class_2168",
+      {
+        "getEntity": "method_9228"
+      }
+    ],
+    "Commands": [
+      "net/minecraft/class_2170",
+      {
+        "dispatcher": "field_9832"
+      }
+    ],
+    "Component": [
+      "net/minecraft/class_2561",
+      {}
+    ],
+    "Entity": [
+      "net/minecraft/class_1297",
+      {
+        "getScoreboardName": "method_5820",
+        "getUUID": "method_5667",
+        "hasPermissions": "method_5687",
+        "sendMessage": "method_9203",
+        "tick": "method_5773"
+      }
+    ],
+    "ServerGamePacketListenerImpl": [
+      "net/minecraft/class_3244",
+      {
+        "disconnect": "method_14367",
+        "handleChat": "method_12048",
+        "handleContainerClick": "method_12076",
+        "handleCustomCommandSuggestions": "method_12059",
+        "handleInteract": "method_12062",
+        "handleMovePlayer": "method_12063",
+        "handleMoveVehicle": "method_12078",
+        "handlePlayerAction": "method_12066",
+        "handleSetCreativeModeSlot": "method_12070",
+        "handleUseItem": "method_12065",
+        "handleUseItemOn": "method_12046",
+        "onDisconnect": "method_10839",
+        "player": "field_14140",
+        "tick": "method_18784"
+      }
+    ],
+    "ServerPlayer": [
+      "net/minecraft/class_3222",
+      {
+        "disconnect": "method_14231",
+        "getIpAddress": "method_14209",
+        "sendMessage": "method_9203",
+        "tick": "method_5773"
+      }
+    ],
+    "ServerboundChatPacket": [
+      "net/minecraft/class_2797",
+      {
+        "getMessage": "method_12114"
+      }
+    ],
+    "TextComponent": [
+      "net/minecraft/class_2585",
+      {}
+    ]
+  },
+  "legacy-12": {
+    "Component": [
+      "net/minecraft/class_1982",
+      {}
+    ],
+    "Entity": [
+      "net/minecraft/class_864",
+      {
+        "getScoreboardName": "method_2518",
+        "getUUID": "method_6099",
+        "hasPermissions": "method_3333",
+        "sendMessage": "method_5505"
+      }
+    ],
+    "ServerGamePacketListenerImpl": [
+      "net/minecraft/class_2107",
+      {
+        "disconnect": "method_14977",
+        "handleChat": "method_7929",
+        "handleContainerClick": "method_7934",
+        "handleCustomCommandSuggestions": "method_7928",
+        "handleInteract": "method_7937",
+        "handleMovePlayer": "method_7939",
+        "handleMoveVehicle": "method_12679",
+        "handlePlayerAction": "method_7941",
+        "handleSetCreativeModeSlot": "method_7945",
+        "handleUseItem": "method_12681",
+        "handleUseItemOn": "method_7947",
+        "onDisconnect": "method_7456",
+        "player": "field_8928",
+        "tick": "method_2053"
+      }
+    ],
+    "ServerPlayer": [
+      "net/minecraft/class_798",
+      {
+        "getIpAddress": "method_2163",
+        "hasPermissions": "method_3333",
+        "sendMessage": "method_5505"
+      }
+    ],
+    "ServerboundChatPacket": [
+      "net/minecraft/class_2053",
+      {
+        "getMessage": "method_7953"
+      }
+    ],
+    "TextComponent": [
+      "net/minecraft/class_1989",
+      {}
+    ]
+  },
+  "legacy-13": {
+    "CommandSourceStack": [
+      "net/minecraft/class_3915",
+      {
+        "getEntity": "method_17469"
+      }
+    ],
+    "Commands": [
+      "net/minecraft/class_765",
+      {
+        "dispatcher": "field_19323"
+      }
+    ],
+    "Component": [
+      "net/minecraft/class_1982",
+      {}
+    ],
+    "Entity": [
+      "net/minecraft/class_864",
+      {
+        "getScoreboardName": "method_15586",
+        "getUUID": "method_6099",
+        "hasPermissions": "method_15592",
+        "sendMessage": "method_5505"
+      }
+    ],
+    "ServerGamePacketListenerImpl": [
+      "net/minecraft/class_2107",
+      {
+        "disconnect": "method_14977",
+        "handleChat": "method_7929",
+        "handleContainerClick": "method_7934",
+        "handleInteract": "method_7937",
+        "handleMovePlayer": "method_7939",
+        "handleMoveVehicle": "method_12679",
+        "handlePlayerAction": "method_7941",
+        "handleSetCreativeModeSlot": "method_7945",
+        "handleUseItem": "method_12681",
+        "handleUseItemOn": "method_7947",
+        "onDisconnect": "method_7456",
+        "player": "field_8928",
+        "tick": "method_2053"
+      }
+    ],
+    "ServerPlayer": [
+      "net/minecraft/class_798",
+      {
+        "getIpAddress": "method_2163",
+        "sendMessage": "method_5505"
+      }
+    ],
+    "ServerboundChatPacket": [
+      "net/minecraft/class_2053",
+      {
+        "getMessage": "method_7953"
+      }
+    ],
+    "TextComponent": [
+      "net/minecraft/class_1989",
+      {}
+    ]
+  }
+}
