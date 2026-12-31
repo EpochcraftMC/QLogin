@@ -1,5 +1,6 @@
 package top.chenray.qlogin.mixin;
 
+import top.chenray.qlogin.Gate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Final;
@@ -19,11 +20,19 @@ public abstract class CommandTree {
         qlogin$register(@DISPATCHER@);
     }
 
+    @Unique private static int qlogin$console(Object sender,String name,String args) {
+        if (!name.equals("loginmod") || !(sender instanceof @SOURCE@)) return 0;
+        @SOURCE@ source = (@SOURCE@) sender;
+        if (source.@ENTITY@() != null || !(@PRIVILEGED@)) return 0;
+        return Gate.console(args);
+    }
+
     @Unique private static <S> void qlogin$register(CommandDispatcher<S> dispatcher) {
         for (String name : new String[]{"login","l","log","register","reg","logout","changepassword","cpw","changepw","loginmod"}) {
             if (dispatcher.getRoot().getChild(name) != null) continue;
-            dispatcher.register(LiteralArgumentBuilder.<S>literal(name).executes(ctx -> 0)
-                .then(RequiredArgumentBuilder.<S,String>argument("args",StringArgumentType.greedyString()).executes(ctx -> 0)));
+            dispatcher.register(LiteralArgumentBuilder.<S>literal(name).executes(ctx -> qlogin$console(ctx.getSource(),name,""))
+                .then(RequiredArgumentBuilder.<S,String>argument("args",StringArgumentType.greedyString())
+                    .executes(ctx -> qlogin$console(ctx.getSource(),name,StringArgumentType.getString(ctx,"args")))));
         }
     }
 }

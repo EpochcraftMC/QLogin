@@ -55,7 +55,8 @@
     "CommandSourceStack": [
       "net/minecraft/unmapped/C_1630803",
       {
-        "getEntity": "m_9922340"
+        "getEntity": "m_9922340",
+        "hasPermission": "m_2038157"
       }
     ],
     "Commands": [
@@ -117,7 +118,8 @@
     "CommandSourceStack": [
       "net/minecraft/class_2168",
       {
-        "getEntity": "method_9228"
+        "getEntity": "method_9228",
+        "hasPermission": "method_9259"
       }
     ],
     "Commands": [
@@ -235,7 +237,8 @@
     "CommandSourceStack": [
       "net/minecraft/class_3915",
       {
-        "getEntity": "method_17469"
+        "getEntity": "method_17469",
+        "hasPermission": "method_17575"
       }
     ],
     "Commands": [

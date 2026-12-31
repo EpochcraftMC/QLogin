@@ -64,6 +64,12 @@ public final class GateTest implements Gate.Player {
         check(Gate.command(next,"loginmod reload",false));
         until(next,() -> !replies.isEmpty());
         check(replies.get(0).contains("权限"));
+        replies.clear();
+        check(Gate.command(next,"loginmod status",true));
+        until(next,() -> !replies.isEmpty());
+        check(replies.get(0).contains("QLogin"));
+        check(Gate.command(next,"logout",false));
+        checkLocked(next);
         Gate.leave(next);
         checkLocked(next);
         System.out.println("PASS registration, login, admin check, logout, reconnect and pre-login restrictions");

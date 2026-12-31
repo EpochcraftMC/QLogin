@@ -88,7 +88,7 @@ def prepare(mc, loader):
     inputs.extend(extra)
     source = ROOT / 'tools/Namespace.java'
     stamp = base / 'inputs'
-    fingerprint = digest(source) + ''.join(LOCK[k][1] for k in inputs)
+    fingerprint = digest(source) + digest(Path(__file__)) + ''.join(LOCK[k][1] for k in inputs)
     output = base / 'server.jar'
     index = base / 'symbols.txt'
     if output.exists() and index.exists() and stamp.exists() and stamp.read_text() == fingerprint:

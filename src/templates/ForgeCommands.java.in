@@ -10,6 +10,9 @@
     }
 
     private static int dispatch(CommandSource source,String line) {
+        if (source.func_197022_f() == null && source.func_197034_c(4) && (line.equals("loginmod") || line.startsWith("loginmod "))) {
+            return Gate.console(line.substring(8).trim());
+        }
         if (!(source.func_197022_f() instanceof @P@)) return 0;
         @P@ p=(@P@) source.func_197022_f();
         Gate.command(p.field_71135_a,line,new Bridge(p).qlogin$admin());

@@ -115,5 +115,15 @@ def generate(base, mc, loader):
             inject = ('@Inject(method="'+name+desc+'", at=@At("RETURN"), remap=false)\n'
                       '    private static void qlogin$init(CommandDispatcher<?> dispatcher, '+args[1].replace('$','.')+
                       ' mode, '+args[2]+' context, CallbackInfo ci) {')
-        files['CommandTree'] = render('CommandTree',{'COMMANDS':s.cls('Commands'),'INJECT':inject,'DISPATCHER':dispatcher})
+        if v < (1,21,11):
+            privileged = 'source.' + s.method('CommandSourceStack','hasPermission') + '(4)'
+        else:
+            privileged = ('source.' + s.method('CommandSourceStack', 'permissions') + '().' +
+                          s.method('PermissionSet','hasPermission') + '(' + s.cls('Permissions') + '.' +
+                          s.member('Permissions','COMMANDS_OWNER','F')[0] + ')')
+        files['CommandTree'] = render('CommandTree', {
+            'COMMANDS':s.cls('Commands'), 'INJECT':inject, 'DISPATCHER':dispatcher,
+            'SOURCE':s.cls('CommandSourceStack'), 'ENTITY':s.method('CommandSourceStack','getEntity'),
+            'PRIVILEGED':privileged,
+        })
     return files

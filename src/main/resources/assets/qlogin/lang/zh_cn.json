@@ -49,7 +49,8 @@
   "info.last_login_none": "无",
   "info.login_fail": "§7登录失败: §c%d",
   "info.ip_history": "§7IP历史: §f%s",
-  "admin.usage": "/loginmod reload | info <player> | unregister <player> | resetpassword <player> <password>",
+  "admin.usage": "/loginmod status | reload | info <player> | unregister <player> | resetpassword <player> <password>",
   "command.denied": "§c权限不足",
-  "password.usage": "/changepassword <old> <new>"
+  "password.usage": "/changepassword <old> <new>",
+  "admin.status": "§bQLogin §7已登录 %d / 在线 %d"
 }

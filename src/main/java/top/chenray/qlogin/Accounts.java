@@ -10,7 +10,7 @@ import com.google.gson.Gson;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
-/** Confined to the server thread. Supports both QLogin 1.0 SQLite schemas. */
+/** Confined to the database worker. Supports both QLogin 1.0 SQLite schemas. */
 final class Accounts implements AutoCloseable {
     private final Connection db;
     private final boolean splitSalt;
@@ -145,8 +145,10 @@ final class Accounts implements AutoCloseable {
         if (saved.startsWith("pbkdf2$")) {
             String[] parts = saved.split("\\$", -1);
             if (parts.length != 4 || !parts[1].equals("600000")) return false;
-            return MessageDigest.isEqual(derive(password, Base64.getDecoder().decode(parts[2])),
+            boolean match = MessageDigest.isEqual(derive(password, Base64.getDecoder().decode(parts[2])),
                     Base64.getDecoder().decode(parts[3]));
+            if (!match && !splitSalt) update("UPDATE players SET login_fail_count=login_fail_count+1 WHERE uuid=?",id.toString());
+            return match;
         }
         // Legacy accounts are upgraded only after a successful verification.
         if (!legacyMatches(password, saved, salt)) {

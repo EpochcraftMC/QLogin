@@ -1,5 +1,6 @@
 """Build one pinned Minecraft/loader combination. Python 3.10+, JDK 25."""
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -37,7 +38,8 @@ def metadata(mc, loader, entry, mixin_names):
     if mixin_names:
         files['qlogin.mixins.json'] = json_bytes({
             'required': True, 'package': 'top.chenray.qlogin.mixin', 'minVersion':'0.8',
-            'compatibilityLevel': 'JAVA_' + str(java_level(mc)),
+            # Sponge Mixin 0.8.7 bundled by Forge 26.x has no JAVA_25 enum.
+            'compatibilityLevel': 'JAVA_' + str(min(21,java_level(mc)) if loader == 'forge' else java_level(mc)),
             'server': sorted(mixin_names), 'injectors': {'defaultRequire': 1}
         })
     if loader in ('fabric','quilt'):
@@ -52,7 +54,7 @@ def metadata(mc, loader, entry, mixin_names):
                 'schema_version':1,
                 'quilt_loader':{'group':'top.chenray', 'id':'qlogin', 'version':RELEASE,
                     'metadata':{'name':'QLogin','description':desc,'license':'MIT','contributors':{'aqing':'Owner'}},
-                    'intermediate_mappings':'net.ornithemc:calamus-intermediary' if entry=='cal' else 'net.fabricmc:intermediary',
+                    'intermediate_mappings':'net.fabricmc:intermediary',
                     'depends':[{'id':'minecraft','versions':'='+mc},{'id':'quilt_loader','versions':'>=0.20.0'}]},
                 'mixin':'qlogin.mixins.json','minecraft':{'environment':'dedicated_server'}
             })
@@ -134,7 +136,7 @@ def build(mc, loader):
         libs.append(resolve('deps/mixin.jar'))
     libs.extend(p for p in mapped.glob('*.jar') if p.name not in ('server.jar','vanilla.jar'))
     subprocess.run([JAVAC,'-J-XX:ActiveProcessorCount=2','-J-Duser.language=en','-encoding','UTF-8',
-                    '-proc:none','-Xlint:-options','--release',str(java_level(mc)), '-cp',
+                    '-proc:none','-Xlint:-options','--release',str(min(21, java_level(mc)) if loader == 'forge' else java_level(mc)), '-cp',
                     os.pathsep.join(map(str,libs)), '-d', classes, *sources],check=True)
     files = metadata(mc, loader, entry, adapters.keys())
     for root in (classes, ROOT / 'src/main/resources'):
@@ -159,6 +161,11 @@ def build(mc, loader):
                      'assets/qlogin/lang/zh_cn.json','assets/qlogin/lang/en_us.json',*files]:
             assert name in z.namelist(),name
         assert not any(n.startswith(('net/minecraft/', 'com/mojang/')) for n in z.namelist())
+        # Compare class and resource contents even if the OS zlib versions differ.
+        contents = hashlib.sha256()
+        for name in sorted(z.namelist()):
+            contents.update(name.encode() + b'\0' + hashlib.sha256(z.read(name)).digest())
+        print("CONTENTS",result.name,contents.hexdigest(),flush=True)
     print('PASS',result.name, digest(result), flush=True)
     return result
 

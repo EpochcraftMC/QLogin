@@ -53,7 +53,7 @@ public final class Gate {
         volatile boolean authenticated,closed;
         volatile String kick;
         volatile String hint;
-        int lastHint = -1;
+        volatile int lastHint = -1;
 
         Session(Player p) {
             id=p.qlogin$id(); name=p.qlogin$name(); ip=p.qlogin$ip();
@@ -207,7 +207,7 @@ public final class Gate {
             s.authenticated=true;
         } else if (cmd.equals("loginmod")) {
             if (!admin) { s.say("command.denied"); return; }
-            admin(s,args);
+            admin(s.name,s.replies::add,args);
         } else {
             if (args.length!=3) { s.say("password.usage"); return; }
             if (!valid(s,args[2])) return;
@@ -224,33 +224,60 @@ public final class Gate {
         return false;
     }
 
-    private static void admin(Session s,String[] args) throws Exception {
-        if (args.length==2 && args[1].equals("reload")) {
-            try { config=Settings.read(DIR); s.say("admin.reload"); }
-            catch (Exception e) { s.say("admin.reload_fail"); }
+    /** Called only by a non-player command source after the platform permission check. */
+    public static int console(String arguments) {
+        try {
+            worker.execute(() -> {
+                try {
+                    if (config == null) config=Settings.read(DIR);
+                    if (db == null) db=new Accounts(DIR);
+                    admin("Console",LOG::info,("loginmod "+arguments).trim().split(" +"));
+                } catch (Exception e) {
+                    LOG.log(Level.SEVERE,"QLogin admin command failed",e);
+                }
+            });
+            return 1;
+        } catch (RejectedExecutionException e) {
+            LOG.warning("QLogin queue is full");
+            return 0;
+        }
+    }
+
+    private static void admin(String operator,java.util.function.Consumer<String> reply,String[] args) throws Exception {
+        if (args.length == 2 && args[1].equals("status")) {
+            long loggedIn = sessions.values().stream().filter(item -> item.authenticated && !item.closed).count();
+            reply.accept(config.text("admin.status", loggedIn, sessions.size()));
             return;
         }
-        if (args.length<3) { s.say("admin.usage"); return; }
+        if (args.length==2 && args[1].equals("reload")) {
+            try { config=Settings.read(DIR); reply.accept(config.text("admin.reload")); }
+            catch (Exception e) { reply.accept(config.text("admin.reload_fail")); }
+            return;
+        }
+        if (args.length<3) { reply.accept(config.text("admin.usage")); return; }
         UUID target=db.find(args[2]);
-        if (target==null) { s.say("admin.unregister_not_found",args[2]); return; }
+        if (target==null) { reply.accept(config.text("admin.unregister_not_found",args[2])); return; }
         if (args[1].equals("info") && args.length==3) {
-            s.replies.add(db.info(target));
+            reply.accept(db.info(target));
         } else if (args[1].equals("unregister") && args.length==3) {
             db.unregister(target);
             for (Session other:sessions.values()) {
                 if (other.id.equals(target)) other.kick=config.text("kick.unregistered");
             }
-            s.say("admin.unregister",args[2]);
+            reply.accept(config.text("admin.unregister",args[2]));
         } else if (args[1].equals("resetpassword") && args.length==4) {
-            if (!valid(s,args[3])) return;
+            if (!config.valid(args[3])) {
+                reply.accept(config.text("register.password_length",config.password_min_length,config.password_max_length));
+                return;
+            }
             db.change(target,args[3]);
             for (Session other:sessions.values()) {
                 if (other.id.equals(target)) {
                     other.logout();
-                    other.say("admin.reset_password_notify",s.name);
+                    other.say("admin.reset_password_notify",operator);
                 }
             }
-            s.say("admin.reset_password",args[2]);
-        } else s.say("admin.usage");
+            reply.accept(config.text("admin.reset_password",args[2]));
+        } else reply.accept(config.text("admin.usage"));
     }
 }

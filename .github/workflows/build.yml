@@ -61,6 +61,9 @@ jobs:
         run: python3 tools/build.py "${{ matrix.mc }}" "${{ matrix.loader }}"
       - name: Test registration, pre-login command restrictions and SQLite migration
         run: python3 tools/test.py dist/*.jar
+      - name: Verify mixins in the actual server loader before launch
+        if: matrix.loader == 'fabric' || matrix.loader == 'quilt'
+        run: python3 tools/loader_test.py "${{ matrix.mc }}" "${{ matrix.loader }}"
       - if: inputs.upload
         uses: actions/upload-artifact@v5
         with:
