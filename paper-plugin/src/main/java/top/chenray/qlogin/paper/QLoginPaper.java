@@ -1,6 +1,7 @@
 package top.chenray.qlogin.paper;
 
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bstats.bukkit.Metrics;
 import top.chenray.qlogin.paper.command.*;
 import top.chenray.qlogin.paper.listener.*;
 
@@ -13,6 +14,9 @@ public class QLoginPaper extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
+
+        // bStats plugin ID: 36386
+        new Metrics(this, 36386);
 
         // 保存默认配置
         saveDefaultConfig();

@@ -18,3 +18,7 @@ Thumbs.db
 
 # Minecraft
 run/
+
+# Maven
+target/
+paper-plugin/target/
