@@ -1,19 +1,12 @@
-# Gradle
 .gradle/
 build/
-
-# IDE
+out/
 .idea/
-*.iml
-*.ipr
-*.iws
 .vscode/
-*.swp
-*.swo
-
-# OS
+*.iml
+*.code-workspace
 .DS_Store
 Thumbs.db
-
-# Minecraft
-run/
+*.db
+*.db-*
+*.log

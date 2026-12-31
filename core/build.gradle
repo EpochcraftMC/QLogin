@@ -1,0 +1,57 @@
+plugins {
+    id 'java-library'
+}
+
+group = 'top.chenray.qlogin'
+version = '1.1.1-SNAPSHOT'
+
+base {
+    archivesName = 'qlogin-core'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'com.google.code.gson:gson:2.15.0'
+    runtimeOnly 'org.xerial:sqlite-jdbc:3.55.0.0'
+
+    testImplementation platform('org.junit:junit-bom:5.14.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+    withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 8
+    // Keep the Java 8 API check but omit javac's retirement notice for this target.
+    options.compilerArgs.add('-Xlint:-options')
+}
+
+tasks.withType(Jar).configureEach {
+    from(rootProject.file('LICENSE')) {
+        into 'META-INF'
+    }
+}
+
+def testJava = providers.gradleProperty('testJava').map { it.toInteger() }
+
+test {
+    useJUnitPlatform()
+    if (testJava.isPresent()) {
+        javaLauncher = javaToolchains.launcherFor {
+            languageVersion = JavaLanguageVersion.of(testJava.get())
+        }
+    }
+    if (testJava.getOrElse(JavaVersion.current().majorVersion.toInteger()) >= 24) {
+        // SQLite JDBC loads a native library in the test JVM.
+        jvmArgs '--enable-native-access=ALL-UNNAMED'
+    }
+}

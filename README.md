@@ -1,55 +1,55 @@
 # QLogin
 
-QLogin 是 Minecraft 服务端登录认证项目，按 Minecraft 版本和加载器保留独立分支。每个分支独立构建，旧版本的 Gradle 与 Java 要求不同。
+[![Core CI](https://github.com/EpochcraftMC/QLogin/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/EpochcraftMC/QLogin/actions/workflows/build.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-## 当前仓库结构
+QLogin provides server-side registration, sign-in and password management for Minecraft servers.
 
-- `main`：项目入口、版本目录和手动构建工作流。
-- `v1.*-fabric`：Fabric 版本分支。
-- `v1.*-forge`：Forge 版本分支。
-- `v1.*-neoforge`：NeoForge 版本分支。
-- `paper-plugin`：Paper/Bukkit 插件分支，基于 1.12.2 API 编译。
+**[Download QLogin from Releases](https://github.com/EpochcraftMC/QLogin/releases/latest)** · [Report a bug](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/EpochcraftMC/QLogin/issues/new?template=feature_request.yml)
 
-版本分支存在表示仓库有对应源码，不代表已经在所有平台构建或实机验证。请查看 [`docs/support-matrix.csv`](docs/support-matrix.csv) 和 GitHub Actions 的构建结果。当前没有 Quilt 专用分支。
+## Install on a server
 
-## 最新版本进展
+Choose **one JAR** from the release table that matches your server. Stop the server, back up your QLogin data and replace the old JAR before restarting. Players can join without installing anything on the client.
 
-| Minecraft | 加载器 | 分支 | 状态 |
-| --- | --- | --- | --- |
-| 26.4.1 | Fabric | `v1.26.4.1-fabric` | 已添加并推送；GitHub Actions 确认 Fabric Loom 无法解析 Mojang `3.4.3-mojang` LWJGL 版本 |
-| 26.4 | Fabric | `v1.26.4-fabric` | 已添加并推送；GitHub Actions 确认同一 Fabric Loom 版本解析错误 |
-| 26.3 | Fabric | `v1.26.3-fabric` | GitHub Actions 构建通过 |
-| 26.2 | Fabric / NeoForge | `v1.26.2-*` | 上游已有分支；Fabric 本地构建遇到 NeoForge Maven 连接超时 |
-| 1.12.2 | Forge / Paper API | `v1.12.2-forge`, `paper-plugin` | 上游已有分支；尚未在本次整理中逐一构建 |
+| Server | Install location |
+| --- | --- |
+| Fabric, Quilt, Forge or NeoForge | Put the matching mod JAR in `mods/`. |
+| Paper or Spigot | Put the plugin JAR in `plugins/`. |
 
-## 构建版本分支
+The release notes list supported combinations and downloads. To inspect the platform adapters for the published packages, see the [release source](https://github.com/EpochcraftMC/QLogin/tree/1.1.0).
 
-在 GitHub Actions 运行 `Build selected version`，填写分支名，并按该分支的 Gradle 配置选择 Java 8、17、21 或 25。旧版本应使用各自的 Java/Gradle 组合。构建只针对一个版本分支执行。
+## Build the authentication core
 
-本地 Gradle 示例：
+The `main` branch contains [`core`](core), a standalone Java library for server integrations. It handles account storage, sign-in, session timeouts, command restrictions and password changes. It has no game or loader dependencies. Use the server downloads above for installation.
 
-```powershell
-./gradlew :v1_21_1-fabric:build --no-daemon
+Run the Gradle wrapper with JDK 17 or newer. The library targets Java 8.
+
+```sh
+./gradlew :core:build
 ```
 
-Paper 插件示例：
+On Windows, run `.\gradlew.bat :core:build`. The library and source JARs appear in `core/build/libs/`. The library uses Gson and SQLite JDBC at runtime. Include the dependencies declared in [core/build.gradle](core/build.gradle) when embedding it.
 
-```powershell
-cd paper-plugin
-mvn clean package
+## Integrate the library
+
+SQLite JDBC loads a native library. On JDK 24 and later, applications that put the driver on the classpath may see a native access warning. The test JVM grants that access explicitly. For deployment, follow your host's native access policy.
+
+Open one `Gate` per data directory at startup. Create a fresh `Gate.Session` per connection using the identity and address supplied by the server.
+
+```java
+Gate gate = new Gate(dataDirectory);
+Gate.Session session = gate.connect(playerId, playerName, ipAddress);
 ```
 
-## 支持矩阵
+- Call `session.tick(sendMessage, disconnect)` regularly on the server thread. Both callbacks accept a string.
+- Pass **every** player command to `session.command(rawCommand, isAdmin)` before dispatch. Stop processing when it returns `true`. Obtain administrator permissions from the server.
+- Block chat, movement and other protected actions while `session.locked()` is true. Before sign-in, the core accepts only `/login` (`/log`, `/l`) and `/register` (`/reg`), even for administrators.
+- Call `session.close()` on disconnect and `gate.close()` on server shutdown. If startup fails, keep protected actions disabled.
 
-完整分支列表见 [`docs/support-matrix.csv`](docs/support-matrix.csv)。历史分支尚未全部通过当前 CI，矩阵不会把“有源码”描述成“已验证可用”。
+The core creates `loginmod.json` and uses `players.db` for new installations. English is the default language. Set `language` to `zh_cn` for Simplified Chinese. Back up the entire directory before migrating. An existing `loginmod.db` is supported, and the core refuses to open two databases in the same directory. Successful sign-in upgrades legacy password records.
 
-## 贡献新版本
+## Contributing
 
-1. 以最近的可用版本分支为基础建立新分支。
-2. 更新 Minecraft、加载器、API 和元数据依赖版本。
-3. 在对应 Java 环境运行构建，并上传构建产物。
-4. 将结果记录到支持矩阵，构建失败时附上可复现错误。
+Run the tests with `./gradlew :core:test` before submitting a change. Use [GitHub Issues](https://github.com/EpochcraftMC/QLogin/issues/new/choose) for bugs and feature requests. Remove credentials, IP addresses and player identifiers from reports. Keep account databases private.
 
----
-
-QLogin is a server-side authentication project. Versions are maintained on separate branches because Minecraft releases and mod loaders require different Gradle and Java toolchains. A branch in the support matrix means source exists. It does not imply a successful build or runtime test.
+Released under the [MIT License](LICENSE).

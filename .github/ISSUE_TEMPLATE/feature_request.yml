@@ -1,0 +1,29 @@
+name: Feature request
+description: Suggest an improvement to QLogin.
+title: "[Feature] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem are you trying to solve?
+      description: Describe who encounters the problem and when it occurs.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How should QLogin behave?
+      description: Give a concrete example of the proposed behavior. Use fictional account details.
+    validations:
+      required: true
+  - type: input
+    id: scope
+    attributes:
+      label: Affected platforms or versions
+      description: Specify the core library or any server platforms that would benefit.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Describe any workarounds you have tried.

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Download QLogin
+    url: https://github.com/EpochcraftMC/QLogin/releases/latest
+    about: Find the server packages and compatibility table for the latest release.
