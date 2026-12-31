@@ -1,19 +1,14 @@
-# Gradle
-.gradle/
+.cache/
 build/
-
-# IDE
+dist/
+target/
+*.class
+*.jar
+*.zip
+__pycache__/
 .idea/
-*.iml
-*.ipr
-*.iws
 .vscode/
-*.swp
-*.swo
-
-# OS
+*.iml
 .DS_Store
 Thumbs.db
-
-# Minecraft
 run/

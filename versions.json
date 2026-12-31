@@ -1,0 +1,322 @@
+{
+  "1.8": {
+    "forge": "1.8-11.14.4.1577"
+  },
+  "1.8.8": {
+    "forge": "1.8.8-11.15.0.1655"
+  },
+  "1.8.9": {
+    "forge": "1.8.9-11.15.1.2318-1.8.9"
+  },
+  "1.9": {
+    "forge": "1.9-12.16.1.1938-1.9.0"
+  },
+  "1.9.4": {
+    "forge": "1.9.4-12.17.0.2317-1.9.4"
+  },
+  "1.10": {
+    "forge": "1.10-12.18.0.2000-1.10.0"
+  },
+  "1.10.2": {
+    "forge": "1.10.2-12.18.3.2511"
+  },
+  "1.11": {
+    "forge": "1.11-13.19.1.2199"
+  },
+  "1.11.2": {
+    "forge": "1.11.2-13.20.1.2588"
+  },
+  "1.12": {
+    "forge": "1.12-14.21.1.2443"
+  },
+  "1.12.1": {
+    "forge": "1.12.1-14.22.1.2485"
+  },
+  "1.12.2": {
+    "fabric": "legacy",
+    "quilt": "cal",
+    "forge": "1.12.2-14.23.5.2864"
+  },
+  "1.13": {
+    "fabric": "cal",
+    "quilt": "cal"
+  },
+  "1.13.1": {
+    "fabric": "cal",
+    "quilt": "cal"
+  },
+  "1.13.2": {
+    "fabric": "legacy",
+    "quilt": "cal",
+    "forge": "1.13.2-25.0.223"
+  },
+  "1.14": {
+    "fabric": "inter",
+    "quilt": "inter"
+  },
+  "1.14.1": {
+    "fabric": "inter",
+    "quilt": "inter"
+  },
+  "1.14.2": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.14.2-26.0.63"
+  },
+  "1.14.3": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.14.3-27.0.60"
+  },
+  "1.14.4": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.14.4-28.2.30"
+  },
+  "1.15": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.15-29.0.4"
+  },
+  "1.15.1": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.15.1-30.0.51"
+  },
+  "1.15.2": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.15.2-31.2.62"
+  },
+  "1.16": {
+    "fabric": "inter",
+    "quilt": "inter"
+  },
+  "1.16.1": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.16.1-32.0.108"
+  },
+  "1.16.2": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.16.2-33.0.61"
+  },
+  "1.16.3": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.16.3-34.1.42"
+  },
+  "1.16.4": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.16.4-35.1.37"
+  },
+  "1.16.5": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.16.5-36.2.42"
+  },
+  "1.17": {
+    "fabric": "inter",
+    "quilt": "inter"
+  },
+  "1.17.1": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.17.1-37.1.1"
+  },
+  "1.18": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.18-38.0.17"
+  },
+  "1.18.1": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.18.1-39.1.2"
+  },
+  "1.18.2": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.18.2-40.3.12"
+  },
+  "1.19": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.19-41.1.0"
+  },
+  "1.19.1": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.19.1-42.0.9"
+  },
+  "1.19.2": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.19.2-43.5.2"
+  },
+  "1.19.3": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.19.3-44.1.23"
+  },
+  "1.19.4": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.19.4-45.4.5"
+  },
+  "1.20": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.20-46.0.14"
+  },
+  "1.20.1": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.20.1-47.4.32",
+    "neoforge": "1.20.1-47.1.106"
+  },
+  "1.20.2": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.20.2-48.1.0",
+    "neoforge": "20.2.93"
+  },
+  "1.20.3": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.20.3-49.0.2",
+    "neoforge": "20.3.8-beta"
+  },
+  "1.20.4": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.20.4-49.2.13",
+    "neoforge": "20.4.253"
+  },
+  "1.20.5": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "neoforge": "20.5.21-beta"
+  },
+  "1.20.6": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.20.6-50.2.17",
+    "neoforge": "20.6.144"
+  },
+  "1.21": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21-51.0.33",
+    "neoforge": "21.0.167"
+  },
+  "1.21.1": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.1-52.1.24",
+    "neoforge": "21.1.269"
+  },
+  "1.21.2": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "neoforge": "21.2.1-beta"
+  },
+  "1.21.3": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.3-53.1.16",
+    "neoforge": "21.3.100"
+  },
+  "1.21.4": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.4-54.1.22",
+    "neoforge": "21.4.161"
+  },
+  "1.21.5": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.5-55.1.18",
+    "neoforge": "21.5.101"
+  },
+  "1.21.6": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.6-56.0.9",
+    "neoforge": "21.6.20-beta"
+  },
+  "1.21.7": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.7-57.0.3",
+    "neoforge": "21.7.25-beta"
+  },
+  "1.21.8": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.8-58.1.26",
+    "neoforge": "21.8.57"
+  },
+  "1.21.9": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.9-59.0.5",
+    "neoforge": "21.9.16-beta"
+  },
+  "1.21.10": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.10-60.1.18",
+    "neoforge": "21.10.64"
+  },
+  "1.21.11": {
+    "fabric": "inter",
+    "quilt": "inter",
+    "forge": "1.21.11-61.2.7",
+    "neoforge": "21.11.48"
+  },
+  "26.1": {
+    "fabric": "named",
+    "quilt": "named",
+    "forge": "26.1-62.0.9",
+    "neoforge": "26.1.0.19-beta"
+  },
+  "26.1.1": {
+    "fabric": "named",
+    "quilt": "named",
+    "forge": "26.1.1-63.0.2",
+    "neoforge": "26.1.1.15-beta"
+  },
+  "26.1.2": {
+    "fabric": "named",
+    "quilt": "named",
+    "forge": "26.1.2-64.1.9",
+    "neoforge": "26.1.2.130"
+  },
+  "26.2": {
+    "fabric": "named",
+    "quilt": "named",
+    "forge": "26.2-65.1.11",
+    "neoforge": "26.2.0.95"
+  },
+  "26.3": {
+    "fabric": "named",
+    "quilt": "named",
+    "forge": "26.3-66.1.14",
+    "neoforge": "26.3.0.119"
+  },
+  "26.4": {
+    "fabric": "named",
+    "quilt": "named",
+    "forge": "26.4-67.0.8",
+    "neoforge": "26.4.0.34-beta"
+  },
+  "26.4.1": {
+    "fabric": "named",
+    "quilt": "named",
+    "forge": "26.4.1-68.0.4",
+    "neoforge": "26.4.1.7-beta"
+  }
+}

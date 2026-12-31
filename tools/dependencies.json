@@ -1,0 +1,1458 @@
+{
+  "deps/brigadier.jar": [
+    "https://libraries.minecraft.net/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar",
+    "c8ee4136e474ac7723ca2b432ec8d1a2bc88ef7d1ec57c314ba9e33cdc83dd75"
+  ],
+  "deps/bus/1.13.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/0.9.3/eventbus-0.9.3-service.jar",
+    "8c1ca9c32750f6f4729652333c068286768b05360822bd1317574c406095bdcb"
+  ],
+  "deps/bus/1.14.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/0.10.1/eventbus-0.10.1-service.jar",
+    "6f14b5e169ad6c0a6e161aecca2e060a28025f74b4f588e43a86a1c7af9b8009"
+  ],
+  "deps/bus/1.14.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/0.10.3-milestone.0.1+1a5fa31/eventbus-0.10.3-milestone.0.1+1a5fa31-service.jar",
+    "8e1f7e5d63312962c34e87138e2b7e85b166cd8819ce30ddab86b58b84076ed3"
+  ],
+  "deps/bus/1.14.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/1.0.0/eventbus-1.0.0-service.jar",
+    "6dd59a6aa3de649938831987648bd72e12ce943a19c438c7c4a92b3fe846940a"
+  ],
+  "deps/bus/1.15.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/2.0.0-milestone.1/eventbus-2.0.0-milestone.1-service.jar",
+    "f9ad2bff89176b8c7ef5c519937539af5ac4c4658cafada253843f734aa2e31c"
+  ],
+  "deps/bus/1.15.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/2.2.1/eventbus-2.2.1-service.jar",
+    "a0755f61a3f07a9732bda914d35c7d0a89d1c1713afed80aa793341f9269740e"
+  ],
+  "deps/bus/1.15.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/2.0.0-milestone.1/eventbus-2.0.0-milestone.1-service.jar",
+    "f9ad2bff89176b8c7ef5c519937539af5ac4c4658cafada253843f734aa2e31c"
+  ],
+  "deps/bus/1.16.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/3.0.3/eventbus-3.0.3-service.jar",
+    "3f71728a5a72cb894404fcaf99db35a739bdb92df5faae5ee39bae5a58300734"
+  ],
+  "deps/bus/1.16.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/3.0.3/eventbus-3.0.3-service.jar",
+    "3f71728a5a72cb894404fcaf99db35a739bdb92df5faae5ee39bae5a58300734"
+  ],
+  "deps/bus/1.16.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/3.0.3/eventbus-3.0.3-service.jar",
+    "3f71728a5a72cb894404fcaf99db35a739bdb92df5faae5ee39bae5a58300734"
+  ],
+  "deps/bus/1.16.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/4.0.0/eventbus-4.0.0.jar",
+    "8754a57ff4d15dffcab15f50b691f4a9c1108b057fbcfff5c915ce928c41f84e"
+  ],
+  "deps/bus/1.16.5.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/eventbus/4.0.0/eventbus-4.0.0.jar",
+    "8754a57ff4d15dffcab15f50b691f4a9c1108b057fbcfff5c915ce928c41f84e"
+  ],
+  "deps/cal/1.12.2.jar": [
+    "https://maven.ornithemc.net/releases/net/ornithemc/calamus-intermediary/1.12.2/calamus-intermediary-1.12.2-v2.jar",
+    "cc6fbc52884730ace574a05cf2dbf21f1a6fc65d20fd58e06e0dc639d179c1a0"
+  ],
+  "deps/cal/1.13.1.jar": [
+    "https://maven.ornithemc.net/releases/net/ornithemc/calamus-intermediary/1.13.1/calamus-intermediary-1.13.1-v2.jar",
+    "8231b7da29af6250f9819aab75c0c04803ea9b0ec35c94d34833a1f1d3467cf7"
+  ],
+  "deps/cal/1.13.2.jar": [
+    "https://maven.ornithemc.net/releases/net/ornithemc/calamus-intermediary/1.13.2/calamus-intermediary-1.13.2-v2.jar",
+    "73db163676e670797af3122ed03bc09eeb79f42ad1476bb5950dea716c2f596b"
+  ],
+  "deps/cal/1.13.jar": [
+    "https://maven.ornithemc.net/releases/net/ornithemc/calamus-intermediary/1.13/calamus-intermediary-1.13-v2.jar",
+    "837027427e05ad78264d51dea1c0409638ffe216aecb468da4980c17ef5a442e"
+  ],
+  "deps/fabric.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/fabric-loader/0.20.1/fabric-loader-0.20.1.jar",
+    "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad"
+  ],
+  "deps/fml/1.17.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.17.1-37.1.1/javafmllanguage-1.17.1-37.1.1.jar",
+    "96d176680d936a459154aacbae625b11fb7045a2cd40196d6b865d07f285e75d"
+  ],
+  "deps/fml/1.18.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.18.1-39.1.2/javafmllanguage-1.18.1-39.1.2.jar",
+    "ca0ea8368eebf0861211ff4cc1a5879d3ae50092fb5d26750b2738f275292e06"
+  ],
+  "deps/fml/1.18.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.18.2-40.3.12/javafmllanguage-1.18.2-40.3.12.jar",
+    "55b99fa20957e8a7b51983036c902e853db9e66324a2092d58d59bff471d6e61"
+  ],
+  "deps/fml/1.18.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.18-38.0.17/javafmllanguage-1.18-38.0.17.jar",
+    "74565e740f4deabc57c09afccfa483f1d4985a3402294bf6f1aea1ce2bf9f660"
+  ],
+  "deps/fml/1.19.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.19.1-42.0.9/javafmllanguage-1.19.1-42.0.9.jar",
+    "d60977d3aad0d8953508db9d313cf7dae4c4e7ea57691c32990d31721bb89086"
+  ],
+  "deps/fml/1.19.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.19.2-43.5.2/javafmllanguage-1.19.2-43.5.2.jar",
+    "359f383abde5797ea0508c1730a202e234f667bc4915ee8fef8dd422e4a71be9"
+  ],
+  "deps/fml/1.19.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.19.3-44.1.23/javafmllanguage-1.19.3-44.1.23.jar",
+    "dedcf6d2d4a30dcab0a34a8dd0c1c48ea50c3ae340cdfea44feefb98e54a3229"
+  ],
+  "deps/fml/1.19.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.19.4-45.4.5/javafmllanguage-1.19.4-45.4.5.jar",
+    "ed5ece16e4211e7acb0efeea5c21dc5114f63a785c43ecd37816fd547bfd5fd0"
+  ],
+  "deps/fml/1.19.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.19-41.1.0/javafmllanguage-1.19-41.1.0.jar",
+    "b1301127add7a4fa174b08709c1dbc3188e6c4467ea822eda79b2d5c228c75d8"
+  ],
+  "deps/fml/1.20.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.20.1-47.4.32/javafmllanguage-1.20.1-47.4.32.jar",
+    "2f3f46dd869d9621f388c489c250c09ecf18202b6b837a623df66b6e714e41f9"
+  ],
+  "deps/fml/1.20.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.20.2-48.1.0/javafmllanguage-1.20.2-48.1.0.jar",
+    "c2a0714dfc24a1e74f59e857a3005a1582b07d0312ed264d56ff494ffd1c01ea"
+  ],
+  "deps/fml/1.20.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.20.3-49.0.2/javafmllanguage-1.20.3-49.0.2.jar",
+    "16618942a58338091efc13728b0fdae0ffbbac5c2846c19c8166455047a3823d"
+  ],
+  "deps/fml/1.20.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.20.4-49.2.13/javafmllanguage-1.20.4-49.2.13.jar",
+    "e82094fe2e1b41ec7c7d68608476e7878b77eb4b88187e18c711ee45ca7e1169"
+  ],
+  "deps/fml/1.20.6.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.20.6-50.2.17/javafmllanguage-1.20.6-50.2.17.jar",
+    "b48a09dd35d981c7ca5e346390011b56eef43a0405020152c3cdce28a2a41f65"
+  ],
+  "deps/fml/1.20.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.20-46.0.14/javafmllanguage-1.20-46.0.14.jar",
+    "d45a7d47313ff8903514645bc9edec76297b7b1448de360ec0451a61f5fa5c14"
+  ],
+  "deps/fml/1.21.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.1-52.1.24/javafmllanguage-1.21.1-52.1.24.jar",
+    "d93c88be3ddde782f752f20f05217f2119230b6b7d014311751be9fb8dc6b1c3"
+  ],
+  "deps/fml/1.21.10.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.10-60.1.18/javafmllanguage-1.21.10-60.1.18.jar",
+    "1f3c819ed08b48475a9659d0bcf443579786250b4c5fbf10cc42ebe5b02accfc"
+  ],
+  "deps/fml/1.21.11.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.11-61.2.7/javafmllanguage-1.21.11-61.2.7.jar",
+    "7126a2deecd8ff16fe1ec085425e3ab01fd70f51a52bf1c51a252ae1f21ef23a"
+  ],
+  "deps/fml/1.21.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.3-53.1.16/javafmllanguage-1.21.3-53.1.16.jar",
+    "a79724a68b5b62e71d83ccbab7b714a626920d3fcfe8bea2fad84aea702bcbbc"
+  ],
+  "deps/fml/1.21.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.4-54.1.22/javafmllanguage-1.21.4-54.1.22.jar",
+    "5b8e9c2c401afba457131aba41afa5cbd67b74ff756bf76f74ce8aa76fdffabd"
+  ],
+  "deps/fml/1.21.5.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.5-55.1.18/javafmllanguage-1.21.5-55.1.18.jar",
+    "5bfd01c2fc6739f6ea1becda6240b9058132abdc18bc97cabdcdb6917b1c873d"
+  ],
+  "deps/fml/1.21.6.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.6-56.0.9/javafmllanguage-1.21.6-56.0.9.jar",
+    "4d611c8133d63d5342e49f46c78dfda5f1898e536975b412c9f4ddb4fe74637f"
+  ],
+  "deps/fml/1.21.7.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.7-57.0.3/javafmllanguage-1.21.7-57.0.3.jar",
+    "db1ce8f2ab1f7c915ee83ad6e4fe851bdce5d908f758b4ff66a056441af66887"
+  ],
+  "deps/fml/1.21.8.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.8-58.1.26/javafmllanguage-1.21.8-58.1.26.jar",
+    "b95390d2ec6e787c0ce32914cc991223034a425ec26631abbc7e482f848be871"
+  ],
+  "deps/fml/1.21.9.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21.9-59.0.5/javafmllanguage-1.21.9-59.0.5.jar",
+    "4e1db15ecf4c016c3e493ae9c7eaee7f689fb7cd133f7ec2c03e6635a2b95081"
+  ],
+  "deps/fml/1.21.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/1.21-51.0.33/javafmllanguage-1.21-51.0.33.jar",
+    "d49ad661e95dfd06053636731b38146ba4f08cca43f95496d682dc14aabe43f5"
+  ],
+  "deps/fml/26.1.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/26.1.1-63.0.2/javafmllanguage-26.1.1-63.0.2.jar",
+    "a48ec24b05d036b446c4964e593428d71f6b41345477524ae521abd02cd11c69"
+  ],
+  "deps/fml/26.1.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/26.1.2-64.1.9/javafmllanguage-26.1.2-64.1.9.jar",
+    "210e35e8296096c5ccda75cdbd2c098cacc4e8b79ceee2fe3435bb48d869366b"
+  ],
+  "deps/fml/26.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/26.1-62.0.9/javafmllanguage-26.1-62.0.9.jar",
+    "7d2df73fd3ff962cf0e09eb6c4cc69b507fe39baea8550dcfbacda8bfb6f67fe"
+  ],
+  "deps/fml/26.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/26.2-65.1.11/javafmllanguage-26.2-65.1.11.jar",
+    "fc099a21f067a18854f7042b1958bf75d01f7f8b1910b06f24c4f5989d87fcc6"
+  ],
+  "deps/fml/26.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/26.3-66.1.14/javafmllanguage-26.3-66.1.14.jar",
+    "f1799d0e6deb08d4e197d716e2647d05fee86345cd5b4730fc5086a6bbc4e105"
+  ],
+  "deps/fml/26.4.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/26.4.1-68.0.1/javafmllanguage-26.4.1-68.0.1.jar",
+    "9fd53b1be8c46d58a8d475724d9422fa3ac8e504a1c93f433a3547d5ea0a7eb4"
+  ],
+  "deps/fml/26.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/javafmllanguage/26.4-67.0.8/javafmllanguage-26.4-67.0.8.jar",
+    "bfb70831a004f908db55a83957071703576a6ffe133bd2bcce7599080b2e3e6d"
+  ],
+  "deps/fmlneo/1.20.1-language-java.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/language-java/47.2.2/language-java-47.2.2.jar",
+    "256af4fd3e885229a82f8e013f2eb81cb539216a6a3431e4790613639d3603e5"
+  ],
+  "deps/fmlneo/1.20.2-language-java.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/language-java/1.0.16/language-java-1.0.16.jar",
+    "c2b570bbb809b16e76114af2d502f553a4c3d31432bcd4f77622ba754c0bdb83"
+  ],
+  "deps/fmlneo/1.20.2-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/1.0.16/loader-1.0.16.jar",
+    "a335ee8d684ad57b028956a5350c85940e6e3dd16dd1884a2914d53fc6acee79"
+  ],
+  "deps/fmlneo/1.20.3-language-java.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/language-java/1.0.16/language-java-1.0.16.jar",
+    "c2b570bbb809b16e76114af2d502f553a4c3d31432bcd4f77622ba754c0bdb83"
+  ],
+  "deps/fmlneo/1.20.3-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/1.0.16/loader-1.0.16.jar",
+    "a335ee8d684ad57b028956a5350c85940e6e3dd16dd1884a2914d53fc6acee79"
+  ],
+  "deps/fmlneo/1.20.4-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/2.0.17/loader-2.0.17.jar",
+    "fdb7c4ffd3b03ce5dba32d453a5335630416b4c820ce54eada5cba96e36be625"
+  ],
+  "deps/fmlneo/1.20.5-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/3.0.18/loader-3.0.18.jar",
+    "d464e63058d0d6f8f18c046d47ed08d7189fbe69be33c76250cf7ee6eb5a61b8"
+  ],
+  "deps/fmlneo/1.20.6-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/3.0.45/loader-3.0.45.jar",
+    "6c65eea2a1ba09266a0b4e25bd2ef34ba11957c564b695022063cd259e00ad1c"
+  ],
+  "deps/fmlneo/1.21-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/4.0.23/loader-4.0.23.jar",
+    "e180d0359946e3fe0b566771ee15e293152a788902550ad87384272b4dc0c4c5"
+  ],
+  "deps/fmlneo/1.21.1-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/4.0.46/loader-4.0.46.jar",
+    "1afc372034a4ae019d1c3ad18e3dca2c3b34667fcf69cf7e4e562b9ac86ff139"
+  ],
+  "deps/fmlneo/1.21.10-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/10.0.32/loader-10.0.32.jar",
+    "36935dd6403d291439f4478f40acd9dcb853aedab835dd301a028edc9b1a7298"
+  ],
+  "deps/fmlneo/1.21.11-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/10.0.36/loader-10.0.36.jar",
+    "5711bb95b45b421ada6e5f0f4600ac441c3509446178da5de927135f8bd6b0c9"
+  ],
+  "deps/fmlneo/1.21.2-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/4.0.29/loader-4.0.29.jar",
+    "1d054a1606a6a07066851a91b277349608a0bea043660290b4e558a9e0d996c1"
+  ],
+  "deps/fmlneo/1.21.3-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/5.0.8/loader-5.0.8.jar",
+    "c56045c4ae38404bc03fd5c36d54613341857d8bedf6044680925767f3f9c4ff"
+  ],
+  "deps/fmlneo/1.21.4-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/6.0.18/loader-6.0.18.jar",
+    "572929b4299529a32566071e2c3641cdcef9dcb0644441d58c6ded183276acac"
+  ],
+  "deps/fmlneo/1.21.5-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/7.0.13/loader-7.0.13.jar",
+    "b5dd58c4cec0b7cec0f8d5a89cb85f4e55bf15adc8c3fa22c7d956cb879a09f4"
+  ],
+  "deps/fmlneo/1.21.6-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/9.0.2/loader-9.0.2.jar",
+    "1e48116f94c0470794f75ba9f1b63286c8f37b2691a5a45747a4e38bf08c2650"
+  ],
+  "deps/fmlneo/1.21.7-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/9.0.14/loader-9.0.14.jar",
+    "75ce76e83f01b2ee419f2cac22fddd96bb143f232544002c8b9769c7ca5885c5"
+  ],
+  "deps/fmlneo/1.21.8-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/9.0.18/loader-9.0.18.jar",
+    "1528c2a0ee90ca236d7810aaa271386498366d8e53555ee0fd4fb259d267c4c8"
+  ],
+  "deps/fmlneo/1.21.9-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/10.0.14/loader-10.0.14.jar",
+    "612fdd2c35909cdcc7b59cbccba89082b0cb6d0f6d9a348058a0f4ad4f54bda4"
+  ],
+  "deps/fmlneo/26.1-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/11.0.5/loader-11.0.5.jar",
+    "2e301c27e64f3d73be10491174517b3e936b755c6bac179cb04c26b734108cb4"
+  ],
+  "deps/fmlneo/26.1.1-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/11.0.5/loader-11.0.5.jar",
+    "2e301c27e64f3d73be10491174517b3e936b755c6bac179cb04c26b734108cb4"
+  ],
+  "deps/fmlneo/26.1.2-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/11.0.15/loader-11.0.15.jar",
+    "dad0947efdfbc1b09f52c7779c86c3660ed6d385fd5c07b3b649332f6f75a429"
+  ],
+  "deps/fmlneo/26.2-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/11.0.16/loader-11.0.16.jar",
+    "73a5cc860b452e80cf0a9789f32ae08a43be180221819b7d339b84391e1e5a97"
+  ],
+  "deps/fmlneo/26.3-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/12.0.17/loader-12.0.17.jar",
+    "ab14e9088bf3371f2d1e09d691505bc2049765f578b5183eb5c49c30d30157f3"
+  ],
+  "deps/fmlneo/26.4-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/13.0.0/loader-13.0.0.jar",
+    "af59c0b760f09a98aa81a2c1f79aa969c5f28975a3b0092de47bebb91c3ccce9"
+  ],
+  "deps/fmlneo/26.4.1-loader.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/fancymodloader/loader/13.0.5/loader-13.0.5.jar",
+    "1342941e641a8dbb1438f04b522cd0a5fce82c8f109e13d94929fecffa5caf42"
+  ],
+  "deps/forge/1.10.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.10.2-12.18.3.2511/forge-1.10.2-12.18.3.2511-universal.jar",
+    "809c2ea5b4d4f3e5a294d3a326744f20fec412a1263e708297d00f512e377542"
+  ],
+  "deps/forge/1.10.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.10-12.18.0.2000-1.10.0/forge-1.10-12.18.0.2000-1.10.0-universal.jar",
+    "c6b95a2d773df3fffae18eea5edb06ec53375655f77b62d176db66e855233f7f"
+  ],
+  "deps/forge/1.11.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.11.2-13.20.1.2588/forge-1.11.2-13.20.1.2588-universal.jar",
+    "b6dff35b5ccb0e6353fb89b5330fe930db8fbe8b63787c9fc2f70196bd108998"
+  ],
+  "deps/forge/1.11.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.11-13.19.1.2199/forge-1.11-13.19.1.2199-universal.jar",
+    "68fde9dd21d87e212f7366dddb5acca836691b383ed90679bb306f3704bf32e1"
+  ],
+  "deps/forge/1.12.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.1-14.22.1.2485/forge-1.12.1-14.22.1.2485-universal.jar",
+    "f4269d1596222f1af5237e77b120a3f4262f3ebc35fe327cb6b47a7fc92ab4ea"
+  ],
+  "deps/forge/1.12.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.12.2-14.23.5.2864/forge-1.12.2-14.23.5.2864-universal.jar",
+    "ff578d670d2c720a72f8fff31ea3d6868595c7e980ecdecba3254f307ef2c2a9"
+  ],
+  "deps/forge/1.12.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.12-14.21.1.2443/forge-1.12-14.21.1.2443-universal.jar",
+    "47a083c187b667cacb0f4d149ac23842a71d1922e1c36ac317983e5835de52c8"
+  ],
+  "deps/forge/1.13.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.13.2-25.0.223/forge-1.13.2-25.0.223-universal.jar",
+    "2a346876d4ea5dbfec7ae7fb88ac69fded58a2c504baa7a63156fe1fc3253786"
+  ],
+  "deps/forge/1.14.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.14.2-26.0.63/forge-1.14.2-26.0.63-universal.jar",
+    "4818af596fc4864560a844d712196608978d33c02e00251067ab5e998e331ef9"
+  ],
+  "deps/forge/1.14.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.14.3-27.0.60/forge-1.14.3-27.0.60-universal.jar",
+    "7583738aa27efeef115fc3d3fc334987f814a83ee8ea1353c2d41ee2d57fa3e4"
+  ],
+  "deps/forge/1.14.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.14.4-28.2.30/forge-1.14.4-28.2.30-universal.jar",
+    "e3386cdbe15333a6fe68ceac1b96c4c0e474fe48a5aa95753084fb9c762e1d19"
+  ],
+  "deps/forge/1.15.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.15.1-30.0.51/forge-1.15.1-30.0.51-universal.jar",
+    "6922d2899ef600f93c4819013f61222246f4e8bc84e96631cd76745842f5ac3e"
+  ],
+  "deps/forge/1.15.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.15.2-31.2.62/forge-1.15.2-31.2.62-universal.jar",
+    "1fc1789bb9bdcbd0f6758e6df9441dc1e64f197a2d0c561413ef8e9b76541408"
+  ],
+  "deps/forge/1.15.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.15-29.0.4/forge-1.15-29.0.4-universal.jar",
+    "7656f2a76f19ca3afdd0faf4022ce732929a944d0e16983a06e0ac40fd6260ea"
+  ],
+  "deps/forge/1.16.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.1-32.0.108/forge-1.16.1-32.0.108-universal.jar",
+    "ff25663828fd5ba3f9d69343b0b5f4e0bc38f1de200b83119348c56768a5b893"
+  ],
+  "deps/forge/1.16.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.2-33.0.61/forge-1.16.2-33.0.61-universal.jar",
+    "3349cdba3a0d8dbb81af033624580a0970ee000165f67a21e5c62099f3525342"
+  ],
+  "deps/forge/1.16.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.3-34.1.42/forge-1.16.3-34.1.42-universal.jar",
+    "c7a2488596fc227dc0b5880f935b01ae19a2a72dfe5b3c5dfb8879181264279c"
+  ],
+  "deps/forge/1.16.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.4-35.1.37/forge-1.16.4-35.1.37-universal.jar",
+    "503ee00b7ee746267791972385e16569aa18cb91db13ea56aa136e2fe7c8b868"
+  ],
+  "deps/forge/1.16.5.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.16.5-36.2.42/forge-1.16.5-36.2.42-universal.jar",
+    "e30870c45e9b14e46cd38b4e1c2c0898d1079a4cb4a08046881fd946458c49b9"
+  ],
+  "deps/forge/1.17.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-universal.jar",
+    "2cc032ae95d60f03e62be4929f3ecd66354e6ed135fa3cf676ced2b2f7910a6d"
+  ],
+  "deps/forge/1.18.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.1-39.1.2/forge-1.18.1-39.1.2-universal.jar",
+    "9102f669ec9b55f7bebedda788cede7f8d6600ba29cba4b331e8dc093520366c"
+  ],
+  "deps/forge/1.18.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.2-40.3.12/forge-1.18.2-40.3.12-universal.jar",
+    "d699e54a6a7bbe31efb40d39c21cc2425dc0648590350bcc85a39943ff729da0"
+  ],
+  "deps/forge/1.18.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18-38.0.17/forge-1.18-38.0.17-universal.jar",
+    "bd4816a576e33fe79b47330e7fda10acb4543ce530d79d21508afeabf7119f4a"
+  ],
+  "deps/forge/1.19.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.19.1-42.0.9/forge-1.19.1-42.0.9-universal.jar",
+    "b522c071560d94598e3c8095219c931c80b5cd94eabb340552dc896265aff152"
+  ],
+  "deps/forge/1.19.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.19.2-43.5.2/forge-1.19.2-43.5.2-universal.jar",
+    "c3c92daf8669bf2329af90da3d79f909976e90c728e1a896131ad273cf4b7077"
+  ],
+  "deps/forge/1.19.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.19.3-44.1.23/forge-1.19.3-44.1.23-universal.jar",
+    "5d88dfd7a0489c46e44dc6705ed7d4fbe2797be15918faa720c9bbfa6a8099a6"
+  ],
+  "deps/forge/1.19.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.19.4-45.4.5/forge-1.19.4-45.4.5-universal.jar",
+    "a16683abd744ec0a99f062230118c0c16368eb1c1925f337b42e6c86a5217f8e"
+  ],
+  "deps/forge/1.19.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.19-41.1.0/forge-1.19-41.1.0-universal.jar",
+    "c4fb4039151c310182252a475f616a063438b89d5081da500c5b9d7c7e0f72b7"
+  ],
+  "deps/forge/1.20.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.1-47.4.32/forge-1.20.1-47.4.32-universal.jar",
+    "f100345e19d938a435f24790b51283022199a92cee0953c35eb297fd8957a2d1"
+  ],
+  "deps/forge/1.20.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.2-48.1.0/forge-1.20.2-48.1.0-universal.jar",
+    "8babfdffecc076c9e8dc18abd24a6529e82d52c4e7dd66948c328ce0b35dfb18"
+  ],
+  "deps/forge/1.20.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.3-49.0.2/forge-1.20.3-49.0.2-universal.jar",
+    "7e749dee5cdd39e0262c3097342020571c308fa1cecaa6279bf272c7f5b1c439"
+  ],
+  "deps/forge/1.20.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.4-49.2.13/forge-1.20.4-49.2.13-universal.jar",
+    "c2cb91941d34d4693f30801ccd6824801ad964190f9de8dbb5b182db2e6d8210"
+  ],
+  "deps/forge/1.20.6.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20.6-50.2.17/forge-1.20.6-50.2.17-universal.jar",
+    "2ade4c8be2e9880ccdc0544c3e9290102c067c7a07e81162fa4c725d2b3a695a"
+  ],
+  "deps/forge/1.20.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.20-46.0.14/forge-1.20-46.0.14-universal.jar",
+    "da99ff38748cb40c5b044c45e43a3b16d097ee6d6a483b6b2c4bd1003461aaf7"
+  ],
+  "deps/forge/1.21.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.1-52.1.24/forge-1.21.1-52.1.24-universal.jar",
+    "f50d3bf9834a85c15bda7b6ad55e5ecf202a5398b127a85f2851d5f9a4878b94"
+  ],
+  "deps/forge/1.21.10.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.10-60.1.18/forge-1.21.10-60.1.18-universal.jar",
+    "d1b854e59e5a766cb922afcc0d4c8266de9c25bcb4bc1548d6556784856ebab1"
+  ],
+  "deps/forge/1.21.11.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.11-61.2.7/forge-1.21.11-61.2.7-universal.jar",
+    "fb5795d1d7125e31bc45997a38e557278db6f7aa470a5ef54e909a3cae7500f3"
+  ],
+  "deps/forge/1.21.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.3-53.1.16/forge-1.21.3-53.1.16-universal.jar",
+    "b36bb6d325f0c7620c863faa69b8953568b071217f42659558e6ed37b5ca020d"
+  ],
+  "deps/forge/1.21.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.4-54.1.22/forge-1.21.4-54.1.22-universal.jar",
+    "689629a12911f1094fcc10800fff1fde16ed9f620a2a2e9043f19b4242b96e77"
+  ],
+  "deps/forge/1.21.5.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.5-55.1.18/forge-1.21.5-55.1.18-universal.jar",
+    "92238bf59d32687551936921c8a53573da15a667e97e95b7b66a824031a1d571"
+  ],
+  "deps/forge/1.21.6.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.6-56.0.9/forge-1.21.6-56.0.9-universal.jar",
+    "2798ded01e69cf7759b404abb6b476534978c3a434d0dea0e24005ec5a16f41f"
+  ],
+  "deps/forge/1.21.7.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.7-57.0.3/forge-1.21.7-57.0.3-universal.jar",
+    "e8b9667eccc98aa982c6d2b77a479d5cfc2976f255e34edc0a23de6098839dc4"
+  ],
+  "deps/forge/1.21.8.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.8-58.1.26/forge-1.21.8-58.1.26-universal.jar",
+    "0c442bce12134553c774d1461c28cedbbd390427c28642e4aa79010c3b93eef7"
+  ],
+  "deps/forge/1.21.9.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.9-59.0.5/forge-1.21.9-59.0.5-universal.jar",
+    "7e1c3396f61ee105c909b22c734ec15cee6b9dc31c2fde6df1866928b1ec999a"
+  ],
+  "deps/forge/1.21.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21-51.0.33/forge-1.21-51.0.33-universal.jar",
+    "aa83ddbe729ca9d4d0c98f3f1fcc7483ebc96afe932c1d342be5de5db4b03786"
+  ],
+  "deps/forge/1.8.8.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.8.8-11.15.0.1655/forge-1.8.8-11.15.0.1655-universal.jar",
+    "7053e02698f925aa1c15b6ac5ba19363bfceef6be22b1fb9a7548c819a6a65cf"
+  ],
+  "deps/forge/1.8.9.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.8.9-11.15.1.2318-1.8.9/forge-1.8.9-11.15.1.2318-1.8.9-universal.jar",
+    "596512ad5f12f95d8a3170321543d4455d23b8fe649c68580c5f828fe74f6668"
+  ],
+  "deps/forge/1.8.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.8-11.14.4.1577/forge-1.8-11.14.4.1577-universal.jar",
+    "e6f89f6fa17535ac9721b8339aa5af370b3a95aa11d12ea228fbc69f44425b86"
+  ],
+  "deps/forge/1.9.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.9.4-12.17.0.2317-1.9.4/forge-1.9.4-12.17.0.2317-1.9.4-universal.jar",
+    "90b25db2a1c2bd6c6f52a4b5e6acf6cfad7f23df3d4978593b6eabc5a234650c"
+  ],
+  "deps/forge/1.9.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.9-12.16.1.1938-1.9.0/forge-1.9-12.16.1.1938-1.9.0-universal.jar",
+    "03c9ac99cbd20045b03c92f12effc64528750c51aed1c83cef76f777decf8bae"
+  ],
+  "deps/forge/26.1.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/26.1.1-63.0.2/forge-26.1.1-63.0.2-universal.jar",
+    "7673caefc5a05f96ea336e97fdff8873b562c4e13fa9ec2fbb45b63906edc608"
+  ],
+  "deps/forge/26.1.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/26.1.2-64.1.9/forge-26.1.2-64.1.9-universal.jar",
+    "ec65773d46e5f0011c841f788074076dd44ac6ceb912522185a5292b63f1bfec"
+  ],
+  "deps/forge/26.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/26.1-62.0.9/forge-26.1-62.0.9-universal.jar",
+    "91f2d66ed082e3b8e3a470f9e7e362ff4f4c0ef3144b0a47717b514d66d68da8"
+  ],
+  "deps/forge/26.2.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/26.2-65.1.11/forge-26.2-65.1.11-universal.jar",
+    "219a6cb963ea5aac7a7bcf5c793cc4eaeb023c49dd8f011b968d42fe49c22d83"
+  ],
+  "deps/forge/26.3.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/26.3-66.1.14/forge-26.3-66.1.14-universal.jar",
+    "fc9b641955f08bf211c4e6a061ce379f555f0226f91e91add005fb1a4aa8ba2a"
+  ],
+  "deps/forge/26.4.1.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/26.4.1-68.0.4/forge-26.4.1-68.0.4-universal.jar",
+    "5c91353d286405b8bb022b8047225801de3ba06e6e4046bc0196d1f73747f2c8"
+  ],
+  "deps/forge/26.4.jar": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/26.4-67.0.8/forge-26.4-67.0.8-universal.jar",
+    "72cd7458580e3c0daf6f0017ee7993d661041120b17932a661fe7c391f3609af"
+  ],
+  "deps/gson.jar": [
+    "https://repo.maven.apache.org/maven2/com/google/code/gson/gson/2.8.9/gson-2.8.9.jar",
+    "d3999291855de495c94c743761b8ab5176cfeabe281a5ab0d8e8d45326fd703e"
+  ],
+  "deps/inter/1.14.1.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.14.1/intermediary-1.14.1-v2.jar",
+    "486f4e72a87d697c5d9e155a49158bec28117faa73e3f1201c3f8a616b42569d"
+  ],
+  "deps/inter/1.14.2.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.14.2/intermediary-1.14.2-v2.jar",
+    "f73883d007c64858ae0f26533fe47ec5d3a051cede6892c8d6531fc5122e459e"
+  ],
+  "deps/inter/1.14.3.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.14.3/intermediary-1.14.3-v2.jar",
+    "f2e9990c00fa87ddc7158a95afb735a947ae26d1997b52916226e11c612542a9"
+  ],
+  "deps/inter/1.14.4.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.14.4/intermediary-1.14.4-v2.jar",
+    "0d7786a3d6a4926a818d4cbb79ced019578f85ecc6ffdecb6d6725b5bd2706ea"
+  ],
+  "deps/inter/1.14.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.14/intermediary-1.14-v2.jar",
+    "45e354d58c74473865054faa62a229e30f46ba2019000affdb3fb748df3fde17"
+  ],
+  "deps/inter/1.15.1.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.15.1/intermediary-1.15.1-v2.jar",
+    "4475ad61ec1f3764927cca400aee93f589699a2a1aadb930928aec5331c681e9"
+  ],
+  "deps/inter/1.15.2.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.15.2/intermediary-1.15.2-v2.jar",
+    "95fcc58cc3ab9900c60d335bcb8830a425076ade7648bfe2c4fcf05f2e70a0d6"
+  ],
+  "deps/inter/1.15.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.15/intermediary-1.15-v2.jar",
+    "c87a3b68e0a50b8b26683c920590f4d1f96115a43438a6d4a8cff01cece6bcd5"
+  ],
+  "deps/inter/1.16.1.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.16.1/intermediary-1.16.1-v2.jar",
+    "1daffb2da1503d79ab3f9ea3cf258ec5045cc41204d2a1151321e26652f3c654"
+  ],
+  "deps/inter/1.16.2.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.16.2/intermediary-1.16.2-v2.jar",
+    "7c43185c3692b419954940a82351805372168bf9bc768f1325cab818435fe263"
+  ],
+  "deps/inter/1.16.3.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.16.3/intermediary-1.16.3-v2.jar",
+    "6f729f4ca6f186caaf41469a9e5452bc5b6b08ed29de459d21c0cabfd5fc2e8c"
+  ],
+  "deps/inter/1.16.4.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.16.4/intermediary-1.16.4-v2.jar",
+    "b2157a586b938bfbb97bc19b79b002026808c47c661cba85a71492c8c2caa8ab"
+  ],
+  "deps/inter/1.16.5.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.16.5/intermediary-1.16.5-v2.jar",
+    "d2e35bbd6aa35c2fe0880e064ea428cb7e2355010903ebad67e4048348bc25a0"
+  ],
+  "deps/inter/1.16.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.16/intermediary-1.16-v2.jar",
+    "6be11c154485056d0b0899946ae8a57391827be613afdf143f1bfe172c7fba18"
+  ],
+  "deps/inter/1.17.1.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.17.1/intermediary-1.17.1-v2.jar",
+    "17e0f7e943bdbf8aeb70f42a2fc27ee677cfbf2c9bb3f31dd6c999bcaa619c09"
+  ],
+  "deps/inter/1.17.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.17/intermediary-1.17-v2.jar",
+    "73fdcc1ac44a1cd373933432564559d666150c98ed4e3a3146314f84c50663a2"
+  ],
+  "deps/inter/1.18.1.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.18.1/intermediary-1.18.1-v2.jar",
+    "95382a2c002351560282ded0ab2cc8bacd17596a1e2939468ff95a2e19da41c6"
+  ],
+  "deps/inter/1.18.2.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.18.2/intermediary-1.18.2-v2.jar",
+    "fc9863bf2f3e93478b24f1c71c2ce316ebd9f768f408ab3a25cd575bf31340df"
+  ],
+  "deps/inter/1.18.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.18/intermediary-1.18-v2.jar",
+    "3033dd59051fb3077cb53b9143ea76825741512cbde6b417e568a93d5339ce28"
+  ],
+  "deps/inter/1.19.1.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.19.1/intermediary-1.19.1-v2.jar",
+    "c5eb93cc90a6b18f20d3402566a9643f7865677a22bac6ab52e8b94d4b6a2276"
+  ],
+  "deps/inter/1.19.2.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.19.2/intermediary-1.19.2-v2.jar",
+    "0f5dc71d6d24ec0f573953d005a66b0b2e02a85cc0302231e95c5e1a681f2767"
+  ],
+  "deps/inter/1.19.3.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.19.3/intermediary-1.19.3-v2.jar",
+    "9b27e0cac7139ab842aa00d6a9771343a27d85a44b6ee3744dc89182694adf81"
+  ],
+  "deps/inter/1.19.4.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.19.4/intermediary-1.19.4-v2.jar",
+    "b50ac85a813e42b49deb127214643494dc9b434e637df737149a0a82c392e364"
+  ],
+  "deps/inter/1.19.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.19/intermediary-1.19-v2.jar",
+    "4657eaac57a3474db3c2ee8843087dede87c5ab8560904b1d27f1b36d24fbdb4"
+  ],
+  "deps/inter/1.20.1.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20.1/intermediary-1.20.1-v2.jar",
+    "26b60a7dac40e19609cdf095f7124a79ea426d8a84344bc8883c7210f0294799"
+  ],
+  "deps/inter/1.20.2.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20.2/intermediary-1.20.2-v2.jar",
+    "83f90dc66a56fb431c23ae219038be0617136b4389526528358dba5f33543e41"
+  ],
+  "deps/inter/1.20.3.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20.3/intermediary-1.20.3-v2.jar",
+    "9fb0359e51a3e40b48ebacb92522adfffc9a884c743332d51d369fc0f6db5392"
+  ],
+  "deps/inter/1.20.4.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20.4/intermediary-1.20.4-v2.jar",
+    "c2df2c16cfdbf291a748aa937c80e79dc74cf7a3ef6266891d370a0e1f03cc4f"
+  ],
+  "deps/inter/1.20.5.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20.5/intermediary-1.20.5-v2.jar",
+    "28046838cdc3b2407113abd676744a5f87d263fedc424933b7b9c0acebdc4b7e"
+  ],
+  "deps/inter/1.20.6.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20.6/intermediary-1.20.6-v2.jar",
+    "74cbb071d42fcc3e4cf6b3488806ccc8955a06b799926f1fe92a696cd98eccf3"
+  ],
+  "deps/inter/1.20.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.20/intermediary-1.20-v2.jar",
+    "0c2ad1c013702de04c24365aeaa6e93608bddd5d739face1386cf2dfcbf08b7d"
+  ],
+  "deps/inter/1.21.1.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.1/intermediary-1.21.1-v2.jar",
+    "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6"
+  ],
+  "deps/inter/1.21.10.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.10/intermediary-1.21.10-v2.jar",
+    "3e62afb37aded204166ffdc23ec2eea86f5e9119f11c89d670fa7dd44e00369e"
+  ],
+  "deps/inter/1.21.11.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.11/intermediary-1.21.11-v2.jar",
+    "f45b9530d0becae596fd48743e3ee1733cc2cdc69128cdb7d8d3571de163ab87"
+  ],
+  "deps/inter/1.21.2.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.2/intermediary-1.21.2-v2.jar",
+    "36969d35833530fca85a48fc33bb29c4f10f80efd635a4e3d8f5b2df40e38c6f"
+  ],
+  "deps/inter/1.21.3.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.3/intermediary-1.21.3-v2.jar",
+    "8b38ede7155762250cb41b4a10ddb75fb0d450cb299abbde70987c8c4f503890"
+  ],
+  "deps/inter/1.21.4.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.4/intermediary-1.21.4-v2.jar",
+    "2ca8d753e5338f78a44379567b391978ec694c08f681880f81ce76999da8ef51"
+  ],
+  "deps/inter/1.21.5.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.5/intermediary-1.21.5-v2.jar",
+    "20827c1b85fe6ccee6ee25ac0b3c42d28813697d60eb51faa850190ff4450764"
+  ],
+  "deps/inter/1.21.6.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.6/intermediary-1.21.6-v2.jar",
+    "a5f6839bac61b7aa67acd6a33b955efcce2b2dafd3612088a1644a515ab67e79"
+  ],
+  "deps/inter/1.21.7.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.7/intermediary-1.21.7-v2.jar",
+    "7b7ba4c8f8fc315be0c0f949a3d373130debc9782f817ff978fe005078ca4156"
+  ],
+  "deps/inter/1.21.8.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.8/intermediary-1.21.8-v2.jar",
+    "28c5e58cc82093327498edc7c62561b22421c8e80f51f3f90edb156b9b60262d"
+  ],
+  "deps/inter/1.21.9.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21.9/intermediary-1.21.9-v2.jar",
+    "6a7a4523a8c215e512148407ce815c261853ed853192ee6ca5363eaeb0dd2bf1"
+  ],
+  "deps/inter/1.21.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/intermediary/1.21/intermediary-1.21-v2.jar",
+    "5567849f76f552ec3dac68bbb1da92d345e588bc28416cc176bfb9dda1bfd1ec"
+  ],
+  "deps/legacy/1.12.2.jar": [
+    "https://maven.legacyfabric.net/net/legacyfabric/intermediary/1.12.2/intermediary-1.12.2-v2.jar",
+    "e7f9d03f644b4fa8c49132d76bb9a3b5262eb74ae5fd625dbcf2b1597426c424"
+  ],
+  "deps/legacy/1.13.2.jar": [
+    "https://maven.legacyfabric.net/net/legacyfabric/intermediary/1.13.2/intermediary-1.13.2-v2.jar",
+    "cfc603d7847bed70d72f24868ebe445050784da9d65f3ab1fc7f6bb0d1c5117b"
+  ],
+  "deps/mcp/1.10.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.10.2/mcp-1.10.2-srg.zip",
+    "f2ce9e7cdc3e3598390a495a07cc18aa930a8b9e1480d97bfae31f29e1e75a19"
+  ],
+  "deps/mcp/1.10.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.10/mcp-1.10-srg.zip",
+    "1068b0fbaae07d10c4848606c835ad4deca90a4f2629d09bfa6ca266dbd05712"
+  ],
+  "deps/mcp/1.11.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.11.2/mcp-1.11.2-srg.zip",
+    "be95745a7052c11e232fe1b307e5e75444d8408b4d4127c32660e07fea338511"
+  ],
+  "deps/mcp/1.11.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.11/mcp-1.11-srg.zip",
+    "9346e52ec542a990ea18722a7ff61a208b14796ba4a117bf0a1a043dee3cfc7c"
+  ],
+  "deps/mcp/1.12.1.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.12.1/mcp-1.12.1-srg.zip",
+    "a95c958f0c052e0a94d20de1d30a9151f68e66b19bdbea60a58cd41539558874"
+  ],
+  "deps/mcp/1.12.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.12.2/mcp-1.12.2-srg.zip",
+    "bea27218818448851594889bf7d984df614ffc698bbe41599dd6237d627e3782"
+  ],
+  "deps/mcp/1.12.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.12/mcp-1.12-srg.zip",
+    "82cdc6283bc0842bdfa243c1eb807338d1f106db8aef73d26bc908649c586d36"
+  ],
+  "deps/mcp/1.13.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.13.2/mcp_config-1.13.2.zip",
+    "6cce7b121f7e30c8bec08c5c5ed10e887fc5720a08fd6d698ea1f37ab127df8d"
+  ],
+  "deps/mcp/1.14.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.14.2/mcp_config-1.14.2.zip",
+    "2e38fa087fa6675a26d2e1967404e5578ae0f7fc328f5d0dc2f4d81be5fe5895"
+  ],
+  "deps/mcp/1.14.3.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.14.3/mcp_config-1.14.3.zip",
+    "5ef217114d08a07401363809ef36ecf5c6ddad0101b498c9417ae35fdf14b048"
+  ],
+  "deps/mcp/1.14.4.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.14.4/mcp_config-1.14.4.zip",
+    "1e2f2416a975b271e74bae7751afd0877a4d24f73f21a8756801eb4ee9aa522f"
+  ],
+  "deps/mcp/1.15.1.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.15.1/mcp_config-1.15.1.zip",
+    "1aa28113b83c940b5d3727e2d1884974e128d74712b231d6ca6393ac864fa654"
+  ],
+  "deps/mcp/1.15.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.15.2/mcp_config-1.15.2.zip",
+    "88b036c399625b4a62eebd42394a99f6a3e48b6bcb514783a4ece24969cbfffe"
+  ],
+  "deps/mcp/1.15.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.15/mcp_config-1.15.zip",
+    "a38403645f8b59262159997451edf2bb1219db91360a37199151aa46572df330"
+  ],
+  "deps/mcp/1.16.1.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.16.1/mcp_config-1.16.1.zip",
+    "62a78058a61da5e5593a7d6853f25822b77b8cc28a9ed04cadca5d02b195fa35"
+  ],
+  "deps/mcp/1.16.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.16.2/mcp_config-1.16.2.zip",
+    "ed7d9ffb921bd10a457648d135704ef1bde9954ec07c04e2f28c10ca2bfe7a57"
+  ],
+  "deps/mcp/1.16.3.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.16.3/mcp_config-1.16.3.zip",
+    "85d81ab0d6e3cc64e217415b17a059f126523da81a92d20e82ba9c97f3116f57"
+  ],
+  "deps/mcp/1.16.4.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.16.4/mcp_config-1.16.4.zip",
+    "aa03156a543be711ea22ba306d21129683e0e89d3f4013870e6cfd76eb966f1f"
+  ],
+  "deps/mcp/1.16.5.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.16.5/mcp_config-1.16.5.zip",
+    "80216a0f4ae79d81a5e11ceccaa97582a1f6a2cf079b7703b88a99a26547b342"
+  ],
+  "deps/mcp/1.17.1.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.17.1/mcp_config-1.17.1.zip",
+    "507f59441ccdba03c526f5484cd40559cf958340c0d8b7c0d6a0dfc37f511413"
+  ],
+  "deps/mcp/1.18.1.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.18.1/mcp_config-1.18.1.zip",
+    "891fd00d1ba9c762d8bcd3a82a65f81d5e9c3a29366d0e31caa9eec4ed3541cb"
+  ],
+  "deps/mcp/1.18.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.18.2/mcp_config-1.18.2.zip",
+    "f60527297dd4e81e3da93dc95981e426a81d3b03457cf2f94af8281e2db5a8f2"
+  ],
+  "deps/mcp/1.18.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.18/mcp_config-1.18.zip",
+    "e0e23c449bc42bc6083714dd75c4dbd5fef84d5c21aece7c3d33cb336164d11c"
+  ],
+  "deps/mcp/1.19.1.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.19.1/mcp_config-1.19.1.zip",
+    "9ed331efd8252b3a30689b4700fd6a8ff534587b8e33db816e7dad5eab9d5c30"
+  ],
+  "deps/mcp/1.19.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.19.2/mcp_config-1.19.2.zip",
+    "fd4cf084b96492de87499b49d1ae5896ef14a3f85b5462d2842d7b193fba9135"
+  ],
+  "deps/mcp/1.19.3.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.19.3/mcp_config-1.19.3.zip",
+    "f080d79220911e034d913e5301c688278c0bf110dfa4baef5e957a595a7578d8"
+  ],
+  "deps/mcp/1.19.4.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.19.4/mcp_config-1.19.4.zip",
+    "c50b4070f92fbdaf00206b673b3669400abfb78b61baa13467b566468477ae8f"
+  ],
+  "deps/mcp/1.19.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.19/mcp_config-1.19.zip",
+    "8088aa5d24dd76f8baded3f6630925331bac60311f694d9ce13cb1e643a3fd7d"
+  ],
+  "deps/mcp/1.20.1.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.20.1/mcp_config-1.20.1.zip",
+    "f46d1050d8bed9046886b90a0d2fb80b4c6b5120fc35d32e5d37498dbe0a6d2a"
+  ],
+  "deps/mcp/1.20.2.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.20.2/mcp_config-1.20.2.zip",
+    "fcf9eccde006b343ab9e0406a20c79b9c8f8679cc2514b97b3674248dbd3fdd5"
+  ],
+  "deps/mcp/1.20.3.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.20.3/mcp_config-1.20.3.zip",
+    "b6bb05197fb5ed89e565088266a153d76bac7c4609046b0101a2a89e0a79693e"
+  ],
+  "deps/mcp/1.20.4.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.20.4/mcp_config-1.20.4.zip",
+    "345414d0b7b10fd57ef3c44c08fcb444ed49491cf6d12e3582ba5b881c17b161"
+  ],
+  "deps/mcp/1.20.6.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.20.6/mcp_config-1.20.6.zip",
+    "c3c2bff08fd91b2c983ecc9419e8968a65f3cd1927b1630b020e7383505b2c03"
+  ],
+  "deps/mcp/1.20.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.20/mcp_config-1.20.zip",
+    "e96f9123bfe7676ca6f1917d81ef48ff94317397f19cf648fe369997c25ee7ba"
+  ],
+  "deps/mcp/1.21.1.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.1/mcp_config-1.21.1.zip",
+    "7aaa35810c5d3d831d4db986b622f763d3be631d6c66dbba1f8ee3e7f4c87bbb"
+  ],
+  "deps/mcp/1.21.10.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.10/mcp_config-1.21.10.zip",
+    "07248fead430d3cfe37fd91e137583c66a110df598d6182c970c96cd8fe24502"
+  ],
+  "deps/mcp/1.21.11.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.11/mcp_config-1.21.11.zip",
+    "1d389d1400f44e51c81487d9fbdd7abc098095129ff415bca9039ab1de252a14"
+  ],
+  "deps/mcp/1.21.3.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.3/mcp_config-1.21.3.zip",
+    "499b5601ce56b1b55f1352d824ed6cb3d435bfd912ca33d02978033be9fa6e79"
+  ],
+  "deps/mcp/1.21.4.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.4/mcp_config-1.21.4.zip",
+    "4ab389a224f2f07549ad3e808e936454f9f2b270fcea5dacfb978d449079d330"
+  ],
+  "deps/mcp/1.21.5.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.5/mcp_config-1.21.5.zip",
+    "1bce26f59e7bb8ce71f55e9e4397efe804446a8104dd60a5af78bd829bb2ec91"
+  ],
+  "deps/mcp/1.21.6.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.6/mcp_config-1.21.6.zip",
+    "b16840aaef14058c39446b250ae6106ab8ebbf2d60bef9f07df9dbffaf72eafa"
+  ],
+  "deps/mcp/1.21.7.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.7/mcp_config-1.21.7.zip",
+    "e0268fe8c8557199cd5ac1ef489513024cf7d1cd1e9fbb3b6838a256a4cbcab8"
+  ],
+  "deps/mcp/1.21.8.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.8/mcp_config-1.21.8.zip",
+    "581d55d439b9b8835a6bd8798816933dcdec3071a898578abfd62e23eaf99661"
+  ],
+  "deps/mcp/1.21.9.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21.9/mcp_config-1.21.9.zip",
+    "ec8c6830284fccfedd10a4fbf6017d85bc135f8dee4dc6a6de178398b978e034"
+  ],
+  "deps/mcp/1.21.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp_config/1.21/mcp_config-1.21.zip",
+    "76ae5b4196f70d8f416f6debcd6ad53a505eae294c2c3b199fe49f0aab63f085"
+  ],
+  "deps/mcp/1.8.8.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.8.8/mcp-1.8.8-srg.zip",
+    "c52c6479413a3779fc745553fa1ca5de17ac0982a6cb1accfff841f93ccc93eb"
+  ],
+  "deps/mcp/1.8.9.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.8.9/mcp-1.8.9-srg.zip",
+    "ea6fdd37e68569a378fd149b0ab7cfede1de7fa3e794f4ed81f9018366fbdc51"
+  ],
+  "deps/mcp/1.8.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.8/mcp-1.8-srg.zip",
+    "68f43fed6611873d19f6dcf2d6739e1f2ddbed3cdd39e6a9f72ec1caee459f59"
+  ],
+  "deps/mcp/1.9.4.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.9.4/mcp-1.9.4-srg.zip",
+    "83b111d3d1a8e8cf06cacf2c877f40bc4fce23c3b04941fe9a1a582374e6d924"
+  ],
+  "deps/mcp/1.9.zip": [
+    "https://maven.minecraftforge.net/de/oceanlabs/mcp/mcp/1.9/mcp-1.9-srg.zip",
+    "706f479571c79dd662319c449901fdf3ff17b1e65b78ba322302b9223f21c890"
+  ],
+  "deps/mixin.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/sponge-mixin/0.16.5+mixin.0.8.7/sponge-mixin-0.16.5+mixin.0.8.7.jar",
+    "bf65996f6edd93ba4061a175e2c814205c1ba694357a1e5a336c7ba5078ca376"
+  ],
+  "deps/neo/1.20.1.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/forge/1.20.1-47.1.106/forge-1.20.1-47.1.106-universal.jar",
+    "af67e430f39dc742713c94975166fac29c1a49f5ba7c31095a77289931399dc1"
+  ],
+  "deps/neo/1.20.2.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/20.2.93/neoforge-20.2.93-universal.jar",
+    "14738ecbf2b5322536c78c0a1de678ba457b3244a891f31efb5bac89eadee172"
+  ],
+  "deps/neo/1.20.3.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/20.3.8-beta/neoforge-20.3.8-beta-universal.jar",
+    "fe1f948efc857d55b59d073a9dc0ed1cd5baa4ce4dac3d2709054834d3258fb8"
+  ],
+  "deps/neo/1.20.4.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/20.4.253/neoforge-20.4.253-universal.jar",
+    "fb939de1e6aa86bba29255a8734380a993e66986bd76aa38a723c0275cb1b975"
+  ],
+  "deps/neo/1.20.5.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/20.5.21-beta/neoforge-20.5.21-beta-universal.jar",
+    "060f9d9860cf79aed21f724d854cede4058d0b6f55771c38e4af2df1eb77b13c"
+  ],
+  "deps/neo/1.20.6.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/20.6.144/neoforge-20.6.144-universal.jar",
+    "d92959aad10d9af0a83ced9cb1dc0f075ee0058ba8ca86ba64459da972d1bf0a"
+  ],
+  "deps/neo/1.21.1.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-universal.jar",
+    "a7414b8a50c3c6890a21794010a2154af15d6f89eab292a79f2966ce8c418c75"
+  ],
+  "deps/neo/1.21.10.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.10.64/neoforge-21.10.64-universal.jar",
+    "51dc4f8418cc0c067df2524bc220edef56097f475f60527d550992bed90a2b57"
+  ],
+  "deps/neo/1.21.11.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.11.48/neoforge-21.11.48-universal.jar",
+    "95882e7dda195b8cdf8c7fcddd69c32b9163ca1c84cd33ea47a1afc9e51960a6"
+  ],
+  "deps/neo/1.21.2.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.2.1-beta/neoforge-21.2.1-beta-universal.jar",
+    "4616a73a23d27c02324117576875e5b8c22d2758865aa80842b77b1353d70c52"
+  ],
+  "deps/neo/1.21.3.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.3.100/neoforge-21.3.100-universal.jar",
+    "a101bd8c87143cd5d716a3dd1f9ff76e4f5f0146a29b11a86e230e07c56bfd7c"
+  ],
+  "deps/neo/1.21.4.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.4.161/neoforge-21.4.161-universal.jar",
+    "1d847bed89977be0e538f10e057330b95d6b35c2d16129fc2600cf5999353ae4"
+  ],
+  "deps/neo/1.21.5.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.5.101/neoforge-21.5.101-universal.jar",
+    "be5409e8414d901e795f1043dda98f3a1da90be3a40c7aaee39fd56c9c98fe31"
+  ],
+  "deps/neo/1.21.6.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.6.20-beta/neoforge-21.6.20-beta-universal.jar",
+    "250dfe6b489b32c388427bb37a9883d06d679d26e71986055bbd0a5d26047b63"
+  ],
+  "deps/neo/1.21.7.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.7.25-beta/neoforge-21.7.25-beta-universal.jar",
+    "44935718e180f5ef2dfcc79a8628a9b506cdd1b99e9fbab96cf0ce641609df65"
+  ],
+  "deps/neo/1.21.8.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.8.57/neoforge-21.8.57-universal.jar",
+    "7ca66866927ec0f1d43706c4171b9de910ce5344e94b82d058e2fe1e634525df"
+  ],
+  "deps/neo/1.21.9.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.9.16-beta/neoforge-21.9.16-beta-universal.jar",
+    "7e74d4b2016bd10fd9b1ddd53695acf6f271e1c9c1e9923afb59cf69ebb06051"
+  ],
+  "deps/neo/1.21.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.0.167/neoforge-21.0.167-universal.jar",
+    "9c68c9c2c8bb8314fde3f1a3cf890ff4ab74b804561ae6998a4b9308397725a5"
+  ],
+  "deps/neo/26.1.1.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.1.1.15-beta/neoforge-26.1.1.15-beta-universal.jar",
+    "27b547078f4cd15fac189bb048931d435f37fd7563126a3fcbe910ad308e4c73"
+  ],
+  "deps/neo/26.1.2.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.1.2.130/neoforge-26.1.2.130-universal.jar",
+    "4a09431a36c6812b6cdec4cca0f0a6fb6aad68008c2849ba57305683bdc7e4e0"
+  ],
+  "deps/neo/26.1.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.1.0.19-beta/neoforge-26.1.0.19-beta-universal.jar",
+    "cd57bc3ce419023996b0ead6869a6f681810fde802d17efbcb26b9b689362ae6"
+  ],
+  "deps/neo/26.2.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.2.0.95/neoforge-26.2.0.95-universal.jar",
+    "6f8527ba7d83c2e3d41bd5dbf950f0779e232e8eb613bc04f671926e4b37e481"
+  ],
+  "deps/neo/26.3.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.3.0.119/neoforge-26.3.0.119-universal.jar",
+    "855cf47e39d09415d7212f4043c2ade2f2d7104615643f098b4cbb28d20a7fe1"
+  ],
+  "deps/neo/26.4.1.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.4.1.7-beta/neoforge-26.4.1.7-beta-universal.jar",
+    "01ba08068992f699eebd9d4051c89d829c7b13c6dc8401398b0ee621d9792867"
+  ],
+  "deps/neo/26.4.jar": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.4.0.34-beta/neoforge-26.4.0.34-beta-universal.jar",
+    "dfcf736794469672aca3d37a158cd44ceb7d8f040cbce80b07944ed84655b185"
+  ],
+  "deps/quilt.jar": [
+    "https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-loader/0.30.2/quilt-loader-0.30.2.jar",
+    "273033b1e92793e87f4800b02c6f3d8a89e14cbb71a8087a1f008837f24ab945"
+  ],
+  "deps/sqlite.jar": [
+    "https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.43.0.0/sqlite-jdbc-3.43.0.0.jar",
+    "50524b16b649fb03f81df6e61dec69911b8849e6943c61b85faa24e49bfd98fc"
+  ],
+  "deps/tiny.jar": [
+    "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.14.0/tiny-remapper-0.14.0-fat.jar",
+    "9dbaf8030981338373abe029cd9c07732bff437887a56de1735ba2c3c76b0acf"
+  ],
+  "mc/1.10.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/3d501b23df53c548254f5e3f66492d178a48db63/server.jar",
+    "195f468227c5f9218f3919538b9b16ba34adced67fc7d7b652c508a5e8d07a21"
+  ],
+  "mc/1.10.jar": [
+    "https://piston-data.mojang.com/v1/objects/a96617ffdf5dabbb718ab11a9a68e50545fc5bee/server.jar",
+    "dd44a72e920a01dedf57507b73642f4a9dd8c6052e1f42ff6cc0635008014201"
+  ],
+  "mc/1.11.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/f00c294a1576e03fddcac777c3cf4c7d404c4ba4/server.jar",
+    "dec47d36b429fd05076b90b1f42c2a25138bc39204aa51b9674ef2a98d64d88a"
+  ],
+  "mc/1.11.jar": [
+    "https://piston-data.mojang.com/v1/objects/48820c84cb1ed502cb5b2fe23b8153d5e4fa61c0/server.jar",
+    "3277965fd83d26944dfbd1b9740d95cf206985da330a1b3733868e4de7dc6f83"
+  ],
+  "mc/1.12.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/561c7b2d54bae80cc06b05d950633a9ac95da816/server.jar",
+    "848912640bccfa7ea34a2cc1c76cb2b35f8467c4216d9603917c991660f91a8b"
+  ],
+  "mc/1.12.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/886945bfb2b978778c3a0288fd7fab09d315b25f/server.jar",
+    "fe1f9274e6dad9191bf6e6e8e36ee6ebc737f373603df0946aafcded0d53167e"
+  ],
+  "mc/1.12.jar": [
+    "https://piston-data.mojang.com/v1/objects/8494e844e911ea0d63878f64da9dcc21f53a3463/server.jar",
+    "feebff3834e41cc096522525707d2dd27adc2431b1f3145b9d0ccfc4c8a3dc09"
+  ],
+  "mc/1.13.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/fe123682e9cb30031eae351764f653500b7396c9/server.jar",
+    "2ea6047e7651c429228340acd7d1e35f4f6c7af42f59f92b0b1cd476561253d1"
+  ],
+  "mc/1.13.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/3737db93722a9e39eeada7c27e7aca28b144ffa7/server.jar",
+    "ffd3aa2c25c5ba68a706b59f2abdc69ac1748e115ca9d3b47941e197736f088e"
+  ],
+  "mc/1.13.jar": [
+    "https://piston-data.mojang.com/v1/objects/d0caafb8438ebd206f99930cfaecfa6c9a13dca0/server.jar",
+    "e76f3927904d331c969a2c437d5661ac02f24be86062dd1c607bfd4ebdc550b9"
+  ],
+  "mc/1.14.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/ed76d597a44c5266be2a7fcd77a8270f1f0bc118/server.jar",
+    "f822f0b730b7e1f05fca84248a6873400bac4ca449ff6762a55cab3d68b1f03e"
+  ],
+  "mc/1.14.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/808be3869e2ca6b62378f9f4b33c946621620019/server.jar",
+    "b47fd85155ae77c2bc59e62a215310c4dce87c7dfdf7588385973fa20ff4655b"
+  ],
+  "mc/1.14.3.jar": [
+    "https://piston-data.mojang.com/v1/objects/d0d0fe2b1dc6ab4c65554cb734270872b72dadd6/server.jar",
+    "942256f0bfec40f2331b1b0c55d7a683b86ee40e51fa500a2aa76cf1f1041b38"
+  ],
+  "mc/1.14.4.jar": [
+    "https://piston-data.mojang.com/v1/objects/3dc3d84a581f14691199cf6831b71ed1296a9fdf/server.jar",
+    "5ecdedab3a6e129321a444490d0a467c25ea702a24a99cebe3b6aed41f8f5729"
+  ],
+  "mc/1.14.4.txt": [
+    "https://piston-data.mojang.com/v1/objects/c604a623b416a88a844979a6c55862c8a97510a9/server.txt",
+    "0d0e5ea0ce87d8decf8ce74a51da5460c54e8d463579def8c753ce2a0cb4849f"
+  ],
+  "mc/1.14.jar": [
+    "https://piston-data.mojang.com/v1/objects/f1a0073671057f01aa843443fef34330281333ce/server.jar",
+    "671e3d334dd601c520bf1aeb96e49038145172bef16bc6c418e969fd8bf8ff6c"
+  ],
+  "mc/1.15.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/4d1826eebac84847c71a77f9349cc22afd0cf0a1/server.jar",
+    "a0c062686bee5a92d60802ca74d198548481802193a70dda6d5fe7ecb7207993"
+  ],
+  "mc/1.15.1.txt": [
+    "https://piston-data.mojang.com/v1/objects/3a818e8d2f85b4a1ca6a35bac57be84e81d907a7/server.txt",
+    "351b42b709010923d67e8efe55811bfea3ce86fe9ae86da12cbc46a1e418711b"
+  ],
+  "mc/1.15.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/bb2b6b1aefcd70dfd1892149ac3a215f6c636b07/server.jar",
+    "80cf86dc2004ec6a2dc0183d1c75a9af3ba0669f7c332e4247afb1d76fb67e8a"
+  ],
+  "mc/1.15.2.txt": [
+    "https://piston-data.mojang.com/v1/objects/8ccf85df7a3a1f1119352b21e9a2f6894f6c3f3a/server.txt",
+    "1ace1ef05c95993acfbe07019bfd08bf2ba27fbc04789addb6e017185fe3413e"
+  ],
+  "mc/1.15.jar": [
+    "https://piston-data.mojang.com/v1/objects/e9f105b3c5c7e85c7b445249a93362a22f62442d/server.jar",
+    "e0fe1749263b5ec211b358b598b46e787645bffa8411414f0c812a92bdc70c84"
+  ],
+  "mc/1.15.txt": [
+    "https://piston-data.mojang.com/v1/objects/25ff0e2b1104b8f06fe55b7675dd11b05c72f5f4/server.txt",
+    "471ca72675ab3adb708b129e71502de52811ccd6c689dc1aece9c65c2eb1df93"
+  ],
+  "mc/1.16.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/a412fd69db1f81db3f511c1463fd304675244077/server.jar",
+    "2782d547724bc3ffc0ef6e97b2790e75c1df89241f9d4645b58c706f5e6c935b"
+  ],
+  "mc/1.16.1.txt": [
+    "https://piston-data.mojang.com/v1/objects/11120c39da4df293c4bd020896391fb9ddd6c2ba/server.txt",
+    "9b19cc7d56e58258117e2fcc092f773b151682ecb2b1adb3de9832b3c450a30f"
+  ],
+  "mc/1.16.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/c5f6fb23c3876461d46ec380421e42b289789530/server.jar",
+    "2902ed3ff84e4f810a2c0620c6b6df9c3ef8488b272c61274d5eac2433876f39"
+  ],
+  "mc/1.16.2.txt": [
+    "https://piston-data.mojang.com/v1/objects/40337a76c8486473e5990f7bb44b13bc08b69e7a/server.txt",
+    "ad8df78fe4916a60203f075e9e383437cca894caecc47399181fd9ebdf9e19ce"
+  ],
+  "mc/1.16.3.jar": [
+    "https://piston-data.mojang.com/v1/objects/f02f4473dbf152c23d7d484952121db0b36698cb/server.jar",
+    "32e450e74c081aec06dcfbadfa5ba9aa1c7f370bd869e658caec0c3004f7ad5b"
+  ],
+  "mc/1.16.3.txt": [
+    "https://piston-data.mojang.com/v1/objects/e75ff1e729aec4a3ec6a94fe1ddd2f5a87a2fd00/server.txt",
+    "453a1a8cfcceddacad3ec14c9aeaa920a747ee54dbfcc709610ceb0a0615b9ee"
+  ],
+  "mc/1.16.4.jar": [
+    "https://piston-data.mojang.com/v1/objects/35139deedbd5182953cf1caa23835da59ca3d7cd/server.jar",
+    "444d30d903a1ef489b6737bb9d021494faf23434ca8568fd72ce2e3d40b32506"
+  ],
+  "mc/1.16.4.txt": [
+    "https://piston-data.mojang.com/v1/objects/d9ae0e8e28475254855430ff051daaa0dd041a08/server.txt",
+    "bf353c200a8c687c161a43e561f1e6baa96961a18c85606b8aaf711483107e08"
+  ],
+  "mc/1.16.5.jar": [
+    "https://piston-data.mojang.com/v1/objects/1b557e7b033b583cd9f66746b7a9ab1ec1673ced/server.jar",
+    "58f329c7d2696526f948470aa6fd0b45545039b64cb75015e64c12194b373da6"
+  ],
+  "mc/1.16.5.txt": [
+    "https://piston-data.mojang.com/v1/objects/41285beda6d251d190f2bf33beadd4fee187df7a/server.txt",
+    "b3732b0f031abce7083cac8e594427e70d2e19674b8de2c682630c39b64228a7"
+  ],
+  "mc/1.16.jar": [
+    "https://piston-data.mojang.com/v1/objects/a0d03225615ba897619220e256a266cb33a44b6b/server.jar",
+    "7d2d2d127b90baf2bd8fc61092cbff42bea1bdfae30a2838f45edb31294979b9"
+  ],
+  "mc/1.16.txt": [
+    "https://piston-data.mojang.com/v1/objects/11120c39da4df293c4bd020896391fb9ddd6c2ba/server.txt",
+    "9b19cc7d56e58258117e2fcc092f773b151682ecb2b1adb3de9832b3c450a30f"
+  ],
+  "mc/1.17.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/a16d67e5807f57fc4e550299cf20226194497dc2/server.jar",
+    "e8c211b41317a9f5a780c98a89592ecb72eb39a6e475d4ac9657e5bc9ffaf55f"
+  ],
+  "mc/1.17.1.txt": [
+    "https://piston-data.mojang.com/v1/objects/f6cae1c5c1255f68ba4834b16a0da6a09621fe13/server.txt",
+    "ede01b6b10b554ae3146d2c084a8bfa88f0ca4da3c6f51b7cae7a154f40f3457"
+  ],
+  "mc/1.17.jar": [
+    "https://piston-data.mojang.com/v1/objects/0a269b5f2c5b93b1712d0f5dc43b6182b9ab254e/server.jar",
+    "7b390d8d9f6b5649b226d82686aec7f11bd9aa4430bb5cac9072ffd32f3c1f4b"
+  ],
+  "mc/1.17.txt": [
+    "https://piston-data.mojang.com/v1/objects/84d80036e14bc5c7894a4fad9dd9f367d3000334/server.txt",
+    "ca5f9f025964263c6489cd202a781e303b7de467683cdf17a3fc30eebc9401b0"
+  ],
+  "mc/1.18.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/125e5adf40c659fd3bce3e66e67a16bb49ecc1b9/server.jar",
+    "ebcd120ad81480b968a548df6ffb83b88075e95195c8ff63d461c9df4df5dbdf"
+  ],
+  "mc/1.18.1.txt": [
+    "https://piston-data.mojang.com/v1/objects/9717df2acd926bd4a9a7b2ce5f981bb7e4f7f04a/server.txt",
+    "d34e7a9ba1305d7956f52534d96741c0ef37982054ff4a6337cb1828666c8eb8"
+  ],
+  "mc/1.18.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/c8f83c5655308435b3dcf03c06d9fe8740a77469/server.jar",
+    "57be9d1e35aa91cfdfa246adb63a0ea11a946081e0464d08bc3d36651718a343"
+  ],
+  "mc/1.18.2.txt": [
+    "https://piston-data.mojang.com/v1/objects/e562f588fea155d96291267465dc3323bfe1551b/server.txt",
+    "2a674d9721824beb424337dab39a2ec3553babf0fa4c75fde66706c73c17539a"
+  ],
+  "mc/1.18.jar": [
+    "https://piston-data.mojang.com/v1/objects/3cf24a8694aca6267883b17d934efacc5e44440d/server.jar",
+    "8417edceb471b38a59a6ce260f3aa1479e95264a38eb56283bdf24ec98647e6f"
+  ],
+  "mc/1.18.txt": [
+    "https://piston-data.mojang.com/v1/objects/a8fe854e35a69df7289d3f03fc0821f6363f2238/server.txt",
+    "3fb57135d017b878064181d0cf62c209e605edc01d7c30a1f61ebe371497a2a9"
+  ],
+  "mc/1.19.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/8399e1211e95faa421c1507b322dbeae86d604df/server.jar",
+    "f15b93c25ac7343ae8db6e7883a97f11777baaee924e7a3c7aeed826b155b233"
+  ],
+  "mc/1.19.1.txt": [
+    "https://piston-data.mojang.com/v1/objects/3565648cdd47ae15738fb804a95a659137d7cfd3/server.txt",
+    "c13fbbb49dd2e699f34aede595b310d41c5c2e059281ea83cb4d7901bd640a16"
+  ],
+  "mc/1.19.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/f69c284232d7c7580bd89a5a4931c3581eae1378/server.jar",
+    "b26727069ef5f61c704add9a378ac90e3d271fd7876c0bd3dcfbe9fd0bec4d96"
+  ],
+  "mc/1.19.2.txt": [
+    "https://piston-data.mojang.com/v1/objects/ed5e6e8334ad67f5af0150beed0f3d156d74bd57/server.txt",
+    "e3e93dac4d886924ff3b81ce5d210925b9e4112776fdef4d0e6d5fefb062a879"
+  ],
+  "mc/1.19.3.jar": [
+    "https://piston-data.mojang.com/v1/objects/c9df48efed58511cdd0213c56b9013a7b5c9ac1f/server.jar",
+    "4ebd3ad142512953d0193ae3a1d1a30c896907de7c68780977151f6cc79f1e1b"
+  ],
+  "mc/1.19.3.txt": [
+    "https://piston-data.mojang.com/v1/objects/bc44f6dd84cd2f3ad8c0caad850eaca9e82067e3/server.txt",
+    "ddf7a228024f97fe37230ad7b334d2cdcde02e85553ed4639d3e85db96ac02e0"
+  ],
+  "mc/1.19.4.jar": [
+    "https://piston-data.mojang.com/v1/objects/8f3112a1049751cc472ec13e397eade5336ca7ae/server.jar",
+    "a524a10da550741785c8c3a0fb39047f106b0c7c2cfa255e8278cb6f1abe3f53"
+  ],
+  "mc/1.19.4.txt": [
+    "https://piston-data.mojang.com/v1/objects/73c8bb982e420b33aad9632b482608c5c33e2d13/server.txt",
+    "097dd353bd96a1a8c0c1c16505e202957730ca5f1095f089487e7ced4a20fad8"
+  ],
+  "mc/1.19.jar": [
+    "https://piston-data.mojang.com/v1/objects/e00c4052dac1d59a1188b2aa9d5a87113aaf1122/server.jar",
+    "deefd056f0cf89c3d7fd48d03f56a8a73943586e8c061fdabd0fd92d32ced2b2"
+  ],
+  "mc/1.19.txt": [
+    "https://piston-data.mojang.com/v1/objects/1c1cea17d5cd63d68356df2ef31e724dd09f8c26/server.txt",
+    "94804337669908d807e4a68e6a1bfd4900a2e251b2062b3a51b20229e565fb08"
+  ],
+  "mc/1.20.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/84194a2f286ef7c14ed7ce0090dba59902951553/server.jar",
+    "3af73a9dc5a102e38147946360dd27d4d70bae7055bf91cf2151cd5d121b79e0"
+  ],
+  "mc/1.20.1.txt": [
+    "https://piston-data.mojang.com/v1/objects/0b4dba049482496c507b2387a73a913230ebbd76/server.txt",
+    "dca153d20defb32cfac3f069c3bf77b3e13c30ae63847637479d3137e099bb72"
+  ],
+  "mc/1.20.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/5b868151bd02b41319f54c8d4061b8cae84e665c/server.jar",
+    "1daee4838569ad46e41f0a6f459684c500c7f2685356a40cfb7e838d6e78eae8"
+  ],
+  "mc/1.20.2.txt": [
+    "https://piston-data.mojang.com/v1/objects/dced504a9b5df367ddd3477adac084cea8024ba4/server.txt",
+    "d2e9d78ee5e4148555d1af15c85914968c8f0bbd5b4b18366c9e09937fbafa8c"
+  ],
+  "mc/1.20.3.jar": [
+    "https://piston-data.mojang.com/v1/objects/4fb536bfd4a83d61cdbaf684b8d311e66e7d4c49/server.jar",
+    "36ed89be93f182034df0678bce957b5442f0c6905f41e94ff6a0521b2e138bae"
+  ],
+  "mc/1.20.3.txt": [
+    "https://piston-data.mojang.com/v1/objects/c1cafe916dd8b58ed1fe0564fc8f786885224e62/server.txt",
+    "d8a75ea91dd9c8b83cffc7c65a4e65cc3933ded6aecdca13fd4fa52fba9770b2"
+  ],
+  "mc/1.20.4.jar": [
+    "https://piston-data.mojang.com/v1/objects/8dd1a28015f51b1803213892b50b7b4fc76e594d/server.jar",
+    "c03fa6f39daa69ddf413c965a3a83084db746a7a138ce535a693293b5472d363"
+  ],
+  "mc/1.20.4.txt": [
+    "https://piston-data.mojang.com/v1/objects/c1cafe916dd8b58ed1fe0564fc8f786885224e62/server.txt",
+    "d8a75ea91dd9c8b83cffc7c65a4e65cc3933ded6aecdca13fd4fa52fba9770b2"
+  ],
+  "mc/1.20.5.jar": [
+    "https://piston-data.mojang.com/v1/objects/79493072f65e17243fd36a699c9a96b4381feb91/server.jar",
+    "f8f6a38fededc12d6bbac21e5341c168a7c9bf4ef90193fcf0abcc1366c42bac"
+  ],
+  "mc/1.20.5.txt": [
+    "https://piston-data.mojang.com/v1/objects/14be97974a77b09eb8bca88ed9268445f0fde3e7/server.txt",
+    "4b8e6fedfb206a9cd755696c9a30228ba167dfb66b91af393d8d3dd1a515244d"
+  ],
+  "mc/1.20.6.jar": [
+    "https://piston-data.mojang.com/v1/objects/145ff0858209bcfc164859ba735d4199aafa1eea/server.jar",
+    "c6d01d018ca782e506f0ec60652d47fd565078be9122b625c1681bc86c29c7ec"
+  ],
+  "mc/1.20.6.txt": [
+    "https://piston-data.mojang.com/v1/objects/9e96100f573a46ef44caab3e716d5eb974594bb7/server.txt",
+    "4e5068e40a89c673b5541192ad7eab96289f6dcae704f577f8992bdf7c984aa3"
+  ],
+  "mc/1.20.jar": [
+    "https://piston-data.mojang.com/v1/objects/15c777e2cfe0556eef19aab534b186c0c6f277e1/server.jar",
+    "ff41c542cec182ce74508a5e42194e0f4009341de75f0a7bf770d18cf701d56b"
+  ],
+  "mc/1.20.txt": [
+    "https://piston-data.mojang.com/v1/objects/15e61168fd24c7950b22cd3b9e771a7ce4035b41/server.txt",
+    "87960812690dcde8ef67401ed53e50fbfa2166b9ec31f1274d6bbdb5d358112e"
+  ],
+  "mc/1.21.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar",
+    "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  ],
+  "mc/1.21.1.txt": [
+    "https://piston-data.mojang.com/v1/objects/03f8985492bda0afc0898465341eb0acef35f570/server.txt",
+    "9d0b04bead421c8229aff14b534432bbc927bea642e7c8593d1276b8df8ba53f"
+  ],
+  "mc/1.21.10.jar": [
+    "https://piston-data.mojang.com/v1/objects/95495a7f485eedd84ce928cef5e223b757d2f764/server.jar",
+    "5bb64dc47379903e8f288bd6a4b276e889075c5c0f4c0b714e958d835c1874e7"
+  ],
+  "mc/1.21.10.txt": [
+    "https://piston-data.mojang.com/v1/objects/c5440743411a6fd7490fa18a4b6c5d8edf36d88b/server.txt",
+    "6b90e3206eb288c1976e10e2369f3752e4e93ac7f0afe513754d390d07bb2ebb"
+  ],
+  "mc/1.21.11.jar": [
+    "https://piston-data.mojang.com/v1/objects/64bb6d763bed0a9f1d632ec347938594144943ed/server.jar",
+    "f83b8e093865806f931c7e34aae41b177d4c076335263dd124c75d6d65dd1726"
+  ],
+  "mc/1.21.11.txt": [
+    "https://piston-data.mojang.com/v1/objects/5621e9253f05fd57872bbe7f8ddf5f9a7d525955/server.txt",
+    "7ffd98f77f403043748d56467aac287a58f8187a27d5d6b7ebcac70042b02b1c"
+  ],
+  "mc/1.21.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/7bf95409b0d9b5388bfea3704ec92012d273c14c/server.jar",
+    "3bcbca82b23b0a13f745e25ca5956e33a6f4ccfb5ed451b961c943c0f790418d"
+  ],
+  "mc/1.21.2.txt": [
+    "https://piston-data.mojang.com/v1/objects/ce1d4ab050af87c41fc3d51050ef6862385da784/server.txt",
+    "0d80dc2239ee9fe5fc6e6c122b1a73178a4243fffe991754faa2a9581364bdbf"
+  ],
+  "mc/1.21.3.jar": [
+    "https://piston-data.mojang.com/v1/objects/45810d238246d90e811d896f87b14695b7fb6839/server.jar",
+    "e153b89b02c0839cdf5e8c1d57c80dd42a3fffb80c60817632080c041bf8afb5"
+  ],
+  "mc/1.21.3.txt": [
+    "https://piston-data.mojang.com/v1/objects/c70e10f72ea65bb97e156143fd97c852dc958325/server.txt",
+    "59ae80f623920a897587d375767a0d722074b3ddc1a5563feb0079f99e2a903c"
+  ],
+  "mc/1.21.4.jar": [
+    "https://piston-data.mojang.com/v1/objects/4707d00eb834b446575d89a61a11b5d548d8c001/server.jar",
+    "1066970b09e9c671844572291c4a871cc1ac2b85838bf7004fa0e778e10f1358"
+  ],
+  "mc/1.21.4.txt": [
+    "https://piston-data.mojang.com/v1/objects/0b1e60cc509cfb0172573ae56b436c29febbc187/server.txt",
+    "dae4a75ad2ca1d52d14e9c080e70e7fbb2888c3533c015ea2d970b2a15856639"
+  ],
+  "mc/1.21.5.jar": [
+    "https://piston-data.mojang.com/v1/objects/e6ec2f64e6080b9b5d9b471b291c33cc7f509733/server.jar",
+    "ae7681dadce21b6b4017d28e7eb567d86b6c100a6969994f540b9e54f812dc29"
+  ],
+  "mc/1.21.5.txt": [
+    "https://piston-data.mojang.com/v1/objects/f4812c1d66d0098a94616b19c21829e591d0af3a/server.txt",
+    "ecd2f68afe3333a4db26e1fb1d1c31551c379fef2f3235007fa739f7be038a7c"
+  ],
+  "mc/1.21.6.jar": [
+    "https://piston-data.mojang.com/v1/objects/6e64dcabba3c01a7271b4fa6bd898483b794c59b/server.jar",
+    "08abf384c48afb9e822144ad8a99166482857994389269e26c6a04c6c91d9171"
+  ],
+  "mc/1.21.6.txt": [
+    "https://piston-data.mojang.com/v1/objects/94d453080a58875d3acc1a9a249809767c91ed40/server.txt",
+    "c6fe95810b05dfec19fdbdfb8cbbb8f976923f7cb16fcc828a0b605a49d2c492"
+  ],
+  "mc/1.21.7.jar": [
+    "https://piston-data.mojang.com/v1/objects/05e4b48fbc01f0385adb74bcff9751d34552486c/server.jar",
+    "b955b8f75d811cc326179472174941358eeaf97a68999ee119ccd3873350c4ee"
+  ],
+  "mc/1.21.7.txt": [
+    "https://piston-data.mojang.com/v1/objects/eb1e1eb47cb740012fc82eacc394859463684132/server.txt",
+    "e373ba569839e6f3c7bd4880247f3e85577d92cde2c605adfa2024eb9cae503e"
+  ],
+  "mc/1.21.8.jar": [
+    "https://piston-data.mojang.com/v1/objects/6bce4ef400e4efaa63a13d5e6f6b500be969ef81/server.jar",
+    "2349d9a8f0d4be2c40e7692890ef46a4b07015e7955b075460d02793be7fbbe7"
+  ],
+  "mc/1.21.8.txt": [
+    "https://piston-data.mojang.com/v1/objects/eb1e1eb47cb740012fc82eacc394859463684132/server.txt",
+    "e373ba569839e6f3c7bd4880247f3e85577d92cde2c605adfa2024eb9cae503e"
+  ],
+  "mc/1.21.9.jar": [
+    "https://piston-data.mojang.com/v1/objects/11e54c2081420a4d49db3007e66c80a22579ff2a/server.jar",
+    "ebc5161abcd57523c14a04ce108f0b671da0d0d74a28926b19a7d139ebabaf31"
+  ],
+  "mc/1.21.9.txt": [
+    "https://piston-data.mojang.com/v1/objects/587e016fe8a876cbc1cc98d73f9d0d79bfb32b2c/server.txt",
+    "d65cf145581b63a6c84af66748436e390be962effdc4dfc8ab1b5460715b9ac5"
+  ],
+  "mc/1.21.jar": [
+    "https://piston-data.mojang.com/v1/objects/450698d1863ab5180c25d7c804ef0fe6369dd1ba/server.jar",
+    "c96394da86f9d9f9ef7ca2d2ee1f2f0980c29b7aa5c94b43c02c50435dbcf53f"
+  ],
+  "mc/1.21.txt": [
+    "https://piston-data.mojang.com/v1/objects/31c77994d96f05ba25a870ada70f47f315330437/server.txt",
+    "c9d9fda3143c100fa0566099074fc5d912b8b7ef3cb5b84c87eab411bd5bfb51"
+  ],
+  "mc/1.8.8.jar": [
+    "https://launcher.mojang.com/v1/objects/5fafba3f58c40dc51b5c3ca72a98f62dfdae1db7/server.jar",
+    "39aef720dc5309476f56f2e96a516f3dd3041bbbf442cbfd47d63acbd06af31e"
+  ],
+  "mc/1.8.9.jar": [
+    "https://launcher.mojang.com/v1/objects/b58b2ceb36e01bcd8dbf49c8fb66c55a9f0676cd/server.jar",
+    "c18e4245073aaff580eb7359902f0251436568b1647a9e443a924cdb73fa8312"
+  ],
+  "mc/1.8.jar": [
+    "https://launcher.mojang.com/v1/objects/a028f00e678ee5c6aef0e29656dca091b5df11c7/server.jar",
+    "40e23f3823d6f0e3cbadc491cedb55b8ba53f8ab516b68182ddd1536babeb291"
+  ],
+  "mc/1.9.4.jar": [
+    "https://piston-data.mojang.com/v1/objects/edbb7b1758af33d365bf835eb9d13de005b1e274/server.jar",
+    "13fea7aa10d804dd14ed7ebde2493dc64c7d3c8173369309bd7f6ea4c0ea40ad"
+  ],
+  "mc/1.9.jar": [
+    "https://piston-data.mojang.com/v1/objects/b4d449cf2918e0f3bd8aa18954b916a4d1880f0d/server.jar",
+    "38a797f50c71f55202e2135a30302cf3a5c8cb494c6d225b88599542957d3a7d"
+  ],
+  "mc/26.1.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/49c8195703ad0ba4f0a4efbccfd85a4a8ca57431/server.jar",
+    "d792784979722dc35144acffb953554e707445c62450550044c4281e632cbbcc"
+  ],
+  "mc/26.1.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/97ccd4c0ed3f81bbb7bfacddd1090b0c56f9bc51/server.jar",
+    "cd47e7c38328f64768fd17af8fcd8b22496b40b63d4ffee81e71ae059fedcb42"
+  ],
+  "mc/26.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/3872a7f07a1a595e651aef8b058dfc2bb3772f46/server.jar",
+    "98ab064389a8b34d48ac3d4c5ed858dd9433d0dfd1a12e1cbbda916448d92994"
+  ],
+  "mc/26.2.jar": [
+    "https://piston-data.mojang.com/v1/objects/823e2250d24b3ddac457a60c92a6a941943fcd6a/server.jar",
+    "cdacdfb25898de5e4b4b0e5ddcc2722f77067e46605709c2d886c000ebb63ec5"
+  ],
+  "mc/26.3.jar": [
+    "https://piston-data.mojang.com/v1/objects/33680f5f2ac32864d6d7cf5e56a705fdb3e05f4c/server.jar",
+    "d052f14d7a173734fba553711e5b570162e2f2a313267ee31a21b975a679be64"
+  ],
+  "mc/26.4.1.jar": [
+    "https://piston-data.mojang.com/v1/objects/20079a472e74225dc17f924ae69eb7710b372f58/server.jar",
+    "ca9ff6a1b27e603d4abb3660eb00884019675471f8cfe99a4f4659d2c79ffa96"
+  ],
+  "mc/26.4.jar": [
+    "https://piston-data.mojang.com/v1/objects/61082a6d523bb729ae1e775a0c3c74bdee576c27/server.jar",
+    "1b7108022d738aa558ae4834cc361f9fc0082f63b9d4962f21b191866e62465d"
+  ]
+}
