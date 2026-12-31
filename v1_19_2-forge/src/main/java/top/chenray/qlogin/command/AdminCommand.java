@@ -40,7 +40,7 @@ public class AdminCommand {
                                 return 0;
                             }
                             if (DatabaseManager.getInstance().adminResetPassword(target.getUUID(), newPw)) {
-                                TextUtils.sendMsg(context.getSource(), "admin.reset_password", target.getName().getString());
+                                context.getSource().sendSuccess(TextUtils.prefixed(Component.literal(TextUtils.t("admin.reset_password", target.getName().getString()))), false);
                                 return 1;
                             }
                             context.getSource().sendFailure(Component.literal("§c重置密码失败"));
