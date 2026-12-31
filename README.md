@@ -1,6 +1,6 @@
 # QLogin
 
-QLogin 是一款基于 Fabric 的服务端登录认证 Mod，专为 Minecraft 26.2 设计，用于保护服务器免受未经授权的访问。
+QLogin 是一款基于 Fabric 的服务端登录认证 Mod，专为 Minecraft 26.3 设计，用于保护服务器免受未经授权的访问。
 
 ## 核心功能
  
@@ -33,7 +33,7 @@ QLogin 是一款基于 Fabric 的服务端登录认证 Mod，专为 Minecraft 26
 
 ## 技术信息
 
-- 运行环境：Minecraft 26.2 (Mojang Mappings)
+- 运行环境：Minecraft 26.3 (Mojang Mappings)
 - 框架：Fabric Loader >= 0.19.0 + Fabric API
 - Java 版本：>= 25
 - 密码加密：BCrypt
@@ -45,7 +45,7 @@ QLogin 是一款基于 Fabric 的服务端登录认证 Mod，专为 Minecraft 26
 
 # QLogin
 
-QLogin is a Fabric server-side authentication mod designed for Minecraft 26.2, protecting your server from unauthorized access.
+QLogin is a Fabric server-side authentication mod designed for Minecraft 26.3, protecting your server from unauthorized access.
 
 ## Core Features
 
@@ -78,7 +78,7 @@ File location: `config/loginmod/loginmod.json`. Customizable options include:
 
 ## Technical Details
 
-- Environment: Minecraft 26.2 (Mojang Mappings)
+- Environment: Minecraft 26.3 (Mojang Mappings)
 - Framework: Fabric Loader >= 0.19.0 + Fabric API
 - Java: >= 25
 - Password Hashing: BCrypt
