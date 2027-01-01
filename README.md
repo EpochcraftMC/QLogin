@@ -7,6 +7,19 @@ QLogin provides server-side registration, sign-in and account recovery for Minec
 
 **[Download server JARs](https://github.com/EpochcraftMC/QLogin/releases/latest)** · [Configuration and migration](core/src/main/resources/qlogin/CONFIG.md) · [Report a bug](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/EpochcraftMC/QLogin/issues/new?template=feature_request.yml)
 
+## Documentation
+
+[English guides](docs/README.md) · [简体中文教程](docs/zh-CN/README.md)
+
+| Start with | What you will find |
+| --- | --- |
+| [Install or upgrade](docs/installation.md) | Pick one server file, back up accounts and verify the first sign-in. |
+| [Player guide](docs/players.md) | Register, log in, change a password, link email or add an authenticator. |
+| [Administration](docs/administration.md) | Adjust the countdown, translate prompts and manage accounts. |
+| [Integrations](docs/integrations.md) | Configure SMTP, Java online mode, Geyser and Floodgate. |
+| [Migration](docs/migration.md) | Preview an AuthMe or CSV import, resolve rejected rows and roll back. |
+| [API](docs/api.md) · [Troubleshooting](docs/troubleshooting.md) | Handle login events and diagnose common setup problems. |
+
 ## Install on a server
 
 Choose **one JAR** for your Minecraft version and server from [Releases](https://github.com/EpochcraftMC/QLogin/releases). Stop the server, back up the entire QLogin data directory including `qlogin.key` if present, and remove the previous JAR. Restart and check sign-in with a regular player before opening access.
