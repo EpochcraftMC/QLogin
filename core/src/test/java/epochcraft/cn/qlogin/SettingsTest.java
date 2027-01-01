@@ -1,4 +1,4 @@
-package top.chenray.qlogin;
+package epochcraft.cn.qlogin;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;

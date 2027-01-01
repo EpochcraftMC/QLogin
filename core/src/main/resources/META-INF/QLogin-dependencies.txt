@@ -1,0 +1,7 @@
+AuthMe BCrypt compatibility uses bcrypt 0.10.2 and bytes 1.5.0 by Patrick Favre-Bulle.
+Both are distributed under the Apache License, Version 2.0.
+https://github.com/patrickfav/bcrypt
+https://github.com/patrickfav/bytes-java
+The Paper distribution relocates both packages into its internal namespace.
+The Apache License is included at META-INF/maven/org.xerial/sqlite-jdbc/LICENSE
+in the server distributions.

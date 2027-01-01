@@ -10,3 +10,9 @@ Thumbs.db
 *.db
 *.db-*
 *.log
+*.key
+*.env
+.env.*
+loginmod.json
+backups/
+import/

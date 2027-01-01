@@ -1,4 +1,4 @@
-package top.chenray.qlogin;
+package epochcraft.cn.qlogin;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -147,6 +147,8 @@ class GateTest {
         assertTrue(second.locked());
         second.command("login example-pass", false);
         drain();
+        assertTrue(second.locked(), "The host must tick this connection before it is unlocked");
+        second.tick(messages::add, kicks::add);
         assertFalse(second.locked());
         console("resetpassword TestPlayer reset-pass");
         assertTrue(session.locked());

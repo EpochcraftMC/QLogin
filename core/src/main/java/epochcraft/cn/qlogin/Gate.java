@@ -1,0 +1,610 @@
+package epochcraft.cn.qlogin;
+
+import epochcraft.cn.qlogin.api.Identity;
+import epochcraft.cn.qlogin.api.LoginDisplay;
+import epochcraft.cn.qlogin.api.LoginEvent;
+import epochcraft.cn.qlogin.api.LoginEvent.Method;
+import epochcraft.cn.qlogin.api.QLoginApi;
+
+import java.io.IOException;
+import java.nio.file.Path;
+import java.sql.SQLException;
+import java.util.Locale;
+import java.util.Objects;
+import java.util.Queue;
+import java.util.Set;
+import java.util.UUID;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ThreadPoolExecutor;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.Consumer;
+import java.util.function.LongSupplier;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+
+/** One service per server. Only the database worker accesses accounts after startup. */
+public final class Gate implements QLoginApi, AutoCloseable {
+    private static final Logger LOG = Logger.getLogger(Gate.class.getName());
+    private final Path directory;
+    private final LongSupplier nanoTime;
+    private final Accounts db;
+    private final Set<Session> sessions = ConcurrentHashMap.newKeySet();
+    private final CopyOnWriteArrayList<Consumer<LoginEvent>> listeners = new CopyOnWriteArrayList<>();
+    private final ThreadPoolExecutor worker = executor("QLogin SQLite", 128);
+    private final ThreadPoolExecutor mailWorker = executor("QLogin mail", 16);
+    private final Throttle throttle = new Throttle();
+    private final Mailer mailer;
+    private volatile Settings config;
+    private volatile boolean closed;
+
+    private static ThreadPoolExecutor executor(String name, int bound) {
+        return new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(bound), runnable -> {
+            Thread thread = new Thread(runnable, name);
+            thread.setDaemon(true);
+            return thread;
+        });
+    }
+
+    interface Mailer {
+        void send(Settings settings, String address, String body) throws IOException;
+    }
+
+    public Gate(Path directory) throws IOException, SQLException {
+        this(directory, System::nanoTime);
+    }
+
+    Gate(Path directory, LongSupplier time) throws IOException, SQLException {
+        this(directory, time, Smtp::send);
+    }
+
+    Gate(Path directory, LongSupplier time, Mailer mailer) throws IOException, SQLException {
+        this.directory = directory;
+        this.nanoTime = time;
+        this.mailer = mailer;
+        config = Settings.read(directory);
+        db = new Accounts(directory);
+    }
+
+    @Override public boolean isAuthenticated(UUID id) {
+        return sessions.stream().anyMatch(s -> s.id.equals(id) && !s.locked());
+    }
+
+    @Override public AutoCloseable onLogin(Consumer<LoginEvent> listener) {
+        listeners.add(Objects.requireNonNull(listener));
+        return () -> listeners.remove(listener);
+    }
+
+    public Session connect(UUID id, String name, String ip) {
+        return connect(id, name, ip, Identity.UNVERIFIED);
+    }
+
+    /** The host must only assert a verified identity after completing its own handshake. */
+    public synchronized Session connect(UUID id, String name, String ip, Identity identity) {
+        if (closed) throw new IllegalStateException("QLogin is closed");
+        Session session = new Session(id, name, ip);
+        sessions.add(session);
+        session.enqueue(() -> session.begin(Objects.requireNonNull(identity)));
+        return session;
+    }
+
+    /** Trusted console only. Use session.command for players, even operators. */
+    public CompletableFuture<String> console(String arguments) {
+        if (closed) throw new IllegalStateException("QLogin is closed");
+        return CompletableFuture.supplyAsync(() -> {
+            try {
+                return admin("Console", ("qlogin " + arguments).trim().split(" +"), true);
+            } catch (Exception failure) {
+                LOG.log(Level.SEVERE, "QLogin console operation failed", failure);
+                return config.text("error.unavailable");
+            }
+        }, worker);
+    }
+
+    @Override public synchronized void close() throws SQLException {
+        if (closed) return;
+        closed = true;
+        for (Session session : sessions) session.close();
+        listeners.clear();
+        mailWorker.shutdownNow();
+        worker.shutdown();
+        boolean interrupted = false;
+        try {
+            while (!worker.isTerminated()) {
+                try { worker.awaitTermination(1, TimeUnit.SECONDS); }
+                catch (InterruptedException e) { interrupted = true; }
+            }
+            db.close();
+        } finally {
+            if (interrupted) Thread.currentThread().interrupt();
+        }
+    }
+
+    private interface Action { void run() throws Exception; }
+
+    /** Only these labels are consumed by QLogin while locked. None are passed to the server. */
+    public static boolean allowed(String label) {
+        switch (label) {
+            case "login": case "log": case "l": case "register": case "reg": case "recover": return true;
+            default: return false;
+        }
+    }
+
+    public static boolean owns(String label) {
+        return allowed(label) || label.equals("logout") || label.equals("changepassword") ||
+                label.equals("changepw") || label.equals("cpw") || label.equals("loginmod") ||
+                label.equals("qlogin") || label.equals("account");
+    }
+
+    /** Each live connection has its own state. UUID lookups are never used for enforcement. */
+    public final class Session implements AutoCloseable {
+        private final UUID id;
+        private final String name;
+        private final String ip;
+        private final AtomicBoolean busy = new AtomicBoolean();
+        private final Queue<String> replies = new ArrayBlockingQueue<>(24);
+        private volatile long start = nanoTime.getAsLong();
+        private volatile boolean authenticated;
+        private volatile boolean disconnected;
+        private volatile String kick;
+        private volatile String hint;
+        private volatile LoginEvent pending;
+        private volatile Method awaitingCode;
+        private volatile String setupKey;
+        private volatile long setupUntil;
+        private volatile Challenge challenge;
+        private volatile long lastHint = -1;
+        private long lastDisplay = -1;
+        private String lastScreen = "";
+        private boolean displaying;
+
+        private Session(UUID id, String name, String ip) {
+            this.id = Objects.requireNonNull(id, "id");
+            this.name = Objects.requireNonNull(name, "name");
+            this.ip = Objects.requireNonNull(ip, "ip");
+        }
+
+        private void begin(Identity identity) throws SQLException {
+            if (banned()) return;
+            if (config.require_verified_identity && identity != Identity.ONLINE_MODE && identity != Identity.FLOODGATE) {
+                kick = config.text("identity.required");
+                return;
+            }
+            boolean exists = db.exists(id);
+            if (!exists && db.hasName(name)) {
+                kick = config.text("identity.conflict");
+                return;
+            }
+            if (identity == Identity.ONLINE_MODE && config.premium_auto_login) firstFactor(Method.ONLINE_MODE);
+            else if (identity == Identity.FLOODGATE && config.floodgate_auto_login) firstFactor(Method.FLOODGATE);
+            else {
+                hint = exists ? "login.registered" : "login.unregistered";
+                say(hint);
+            }
+        }
+
+        private boolean inactive() { return closed || disconnected || kick != null; }
+
+        /** Check before chat, commands, movement, inventory actions and interactions. */
+        public boolean locked() { return inactive() || !authenticated; }
+
+        @Override public synchronized void close() {
+            disconnected = true;
+            sessions.remove(this);
+            resetSecrets();
+            replies.clear();
+        }
+
+        private void resetSecrets() {
+            pending = null;
+            awaitingCode = null;
+            challenge = null;
+            setupKey = null;
+        }
+
+        private void say(String key, Object... args) {
+            if (!disconnected) replies.offer(config.text(key, args));
+        }
+
+        private synchronized void logout() {
+            authenticated = false;
+            resetSecrets();
+            replies.clear();
+            start = nanoTime.getAsLong();
+            lastHint = -1;
+            hint = "login.registered";
+        }
+
+        private void enqueue(Action action) {
+            try {
+                worker.execute(() -> {
+                    try {
+                        if (!inactive()) action.run();
+                    } catch (Exception failure) {
+                        kick = config.text("error.unavailable");
+                        LOG.log(Level.SEVERE, "QLogin operation failed", failure);
+                    }
+                });
+            } catch (RejectedExecutionException failure) {
+                kick = config.text("error.unavailable");
+                busy.set(false);
+            }
+        }
+
+        private synchronized LoginEvent commitLogin() {
+            if (pending == null || busy.get() || inactive()) return null;
+            LoginEvent event = pending;
+            pending = null;
+            authenticated = true;
+            hint = null;
+            return event;
+        }
+
+        public void tick(Consumer<String> send, Consumer<String> disconnect) {
+            tick(send, disconnect, (title, subtitle, bar) -> {});
+        }
+
+        /** Call once per host tick. No callbacks or game access occur on the SQLite or SMTP worker. */
+        public void tick(Consumer<String> send, Consumer<String> disconnect, LoginDisplay display) {
+            if (closed || disconnected) return;
+            Settings cfg = config;
+            long elapsed = TimeUnit.NANOSECONDS.toSeconds(nanoTime.getAsLong() - start);
+            boolean timed = cfg.kick_on_timeout && cfg.login_timeout_seconds > 0;
+            if (kick == null && !authenticated && timed && elapsed >= cfg.login_timeout_seconds) {
+                kick = cfg.text("login.timeout_kick");
+            }
+            if (kick != null) {
+                close();
+                disconnect.accept(kick);
+                return;
+            }
+            LoginEvent event = commitLogin();
+            if (event != null) {
+                if (cfg.show_title || cfg.show_action_bar) {
+                    display.show(cfg.show_title ? cfg.text("ui.success") : "",
+                            cfg.show_title ? cfg.text("ui.welcome", name) : "", "");
+                }
+                displaying = false;
+                lastScreen = "";
+                for (Consumer<LoginEvent> listener : listeners) {
+                    try { listener.accept(event); }
+                    catch (RuntimeException | LinkageError e) { LOG.log(Level.WARNING, "QLogin listener failed", e); }
+                }
+            }
+            for (String line; (line = replies.poll()) != null;) send.accept(line);
+            String currentHint = hint;
+            if (authenticated || currentHint == null) return;
+            if (cfg.reminder_seconds > 0 && elapsed > 0 && elapsed % cfg.reminder_seconds == 0 && elapsed != lastHint) {
+                lastHint = elapsed;
+                send.accept(cfg.text(currentHint));
+            }
+            if (elapsed == lastDisplay && lastScreen.equals(currentHint)) return;
+            lastDisplay = elapsed;
+            lastScreen = currentHint;
+            if (!cfg.show_title && !cfg.show_action_bar) {
+                if (displaying) display.show("", "", "");
+                displaying = false;
+                return;
+            }
+            String screen = currentHint.equals("login.unregistered") ? "register" :
+                    currentHint.equals("totp.prompt") ? "totp" : "login";
+            long left = cfg.login_timeout_seconds - elapsed;
+            String bar = timed ? cfg.text(left <= 10 ? "ui.urgent" : "ui.countdown", left) : cfg.text("ui.waiting");
+            if (timed && cfg.show_countdown_bar) {
+                int filled = (int) Math.min(12, Math.max(0, (left * 12 + cfg.login_timeout_seconds - 1) / cfg.login_timeout_seconds));
+                String meter = "▌▌▌▌▌▌▌▌▌▌▌▌";
+                bar = (left <= 10 ? "§c" : "§3") + meter.substring(0, filled) + "§8" + meter.substring(filled) + "  §r" + bar;
+            }
+            display.show(cfg.show_title ? cfg.text("ui." + screen) : "",
+                    cfg.show_title ? cfg.text("ui." + screen + "_hint") : "", cfg.show_action_bar ? bar : "");
+            displaying = true;
+        }
+
+        /** True consumes or blocks the command. Only false may continue through host dispatch. */
+        public boolean command(String raw, boolean admin) {
+            if (inactive()) return true;
+            String line = raw.startsWith("/") ? raw.substring(1) : raw;
+            String[] args = line.split(" +", -1);
+            String cmd = args[0].toLowerCase(Locale.ROOT);
+            if (!authenticated && !allowed(cmd)) {
+                if (replies.size() < 3) say("command.blocked");
+                return true;
+            }
+            if (!owns(cmd)) return locked();
+            if (line.length() > 1024 || line.indexOf('\n') >= 0 || line.indexOf('\r') >= 0) return true;
+            if (cmd.equals("logout")) {
+                logout();
+                say("logout.success");
+                say("login.registered");
+            } else if (pending == null && busy.compareAndSet(false, true)) {
+                enqueue(() -> {
+                    try { if (pending == null) execute(cmd, args, admin); }
+                    finally { busy.set(false); }
+                });
+            }
+            return true;
+        }
+
+        private boolean banned() throws SQLException {
+            if (db.banned(id) || throttle.banned(id, ip, nanoTime.getAsLong(), config.max_login_attempts)) {
+                kick = config.text("ban.ip_kick");
+                return true;
+            }
+            return false;
+        }
+
+        private void fail() {
+            int limit = config.max_login_attempts;
+            if (limit == 0) {
+                say("login.fail_unlimited");
+                return;
+            }
+            int count = throttle.fail(id, ip, nanoTime.getAsLong(), config.ban_duration_seconds);
+            if (count >= limit) kick = config.text("ban.too_many_attempts");
+            else say("login.fail", limit - count);
+        }
+
+        private void execute(String cmd, String[] args, boolean operator) throws SQLException {
+            if ((!authenticated && !allowed(cmd)) || banned()) return;
+            if (cmd.equals("recover")) {
+                recover(args);
+            } else if (cmd.equals("register") || cmd.equals("reg")) {
+                register(args);
+            } else if (allowed(cmd)) {
+                if (authenticated) say("login.already");
+                else login(args);
+            } else if (cmd.equals("qlogin") || cmd.equals("loginmod")) {
+                if (operator) replies.offer(admin(name, args, false));
+                else say("command.denied");
+            } else if (cmd.equals("account")) {
+                account(args);
+            } else {
+                changePassword(args);
+            }
+        }
+
+        private boolean valid(String value) {
+            if (config.valid(value)) return true;
+            say("register.password_length", config.password_min_length, config.password_max_length);
+            return false;
+        }
+
+        private void register(String[] args) throws SQLException {
+            if (db.exists(id) || db.hasName(name)) say("register.exists");
+            else if (args.length != 3) say("login.unregistered");
+            else if (!args[1].equals(args[2])) say("register.password_mismatch");
+            else if (valid(args[1])) {
+                db.register(id, name, args[1], ip);
+                if (!authenticated) finish(Method.REGISTRATION, false);
+                else say("register.success", name);
+            }
+        }
+
+        private void login(String[] args) throws SQLException {
+            Method method = awaitingCode;
+            if (method != null) {
+                if (args.length != 2) say("totp.prompt");
+                else if (db.consumeCode(id, args[1], System.currentTimeMillis())) finish(method, true);
+                else fail();
+            } else if (!db.exists(id)) say("login.unregistered");
+            else if (args.length != 2) say("login.registered");
+            else if (db.verify(id, args[1])) firstFactor(Method.PASSWORD);
+            else fail();
+        }
+
+        private void firstFactor(Method method) throws SQLException {
+            if (db.factor(id, "totp") != null) {
+                awaitingCode = method;
+                hint = "totp.prompt";
+                say(hint);
+            } else {
+                finish(method, false);
+            }
+        }
+
+        private void finish(Method method, boolean secondFactor) throws SQLException {
+            if (inactive()) return;
+            if (method != Method.REGISTRATION && db.exists(id)) db.success(id, name, ip);
+            throttle.success(id);
+            resetSecrets();
+            say(method == Method.REGISTRATION ? "register.success" : "login.success", name);
+            pending = new LoginEvent(id, name, method, secondFactor);
+        }
+
+        private boolean confirmPassword(String password) throws SQLException {
+            if (db.verify(id, password)) return true;
+            fail();
+            return false;
+        }
+
+        private void invalidateOthers() {
+            for (Session other : sessions) {
+                if (other != this && other.id.equals(id)) other.kick = config.text("account.changed");
+            }
+        }
+
+        private void changePassword(String[] args) throws SQLException {
+            if (args.length != 3) say("password.usage");
+            else if (args[1].equals(args[2])) say("password.same");
+            else if (valid(args[2]) && confirmPassword(args[1])) {
+                db.change(id, args[2]);
+                invalidateOthers();
+                resetSecrets();
+                say("password.change_success");
+            }
+        }
+
+        private void account(String[] args) throws SQLException {
+            if (!db.exists(id)) {
+                say("login.unregistered");
+                return;
+            }
+            if (args.length == 2 && args[1].equals("status")) {
+                say("account.status", db.factor(id, "email") != null, db.factor(id, "totp") != null);
+            } else if (args.length == 3 && args[1].equals("totp") && config.totp_enrollment) {
+                if (db.factor(id, "totp") != null) say("totp.exists");
+                else if (confirmPassword(args[2])) {
+                    setupKey = Totp.generate();
+                    setupUntil = nanoTime.getAsLong() + TimeUnit.MINUTES.toNanos(5);
+                    say("totp.setup", setupKey);
+                }
+            } else if (args.length == 3 && args[1].equals("confirm") && config.totp_enrollment) {
+                String key = setupKey;
+                if (key == null || nanoTime.getAsLong() - setupUntil >= 0 || db.factor(id, "totp") != null) {
+                    say("totp.expired");
+                    return;
+                }
+                long step = Totp.match(key, args[2], System.currentTimeMillis());
+                if (step < 0) { fail(); return; }
+                db.setFactor(id, "totp", key, step);
+                setupKey = null;
+                invalidateOthers();
+                say("totp.enabled");
+            } else if (args.length == 4 && args[1].equals("disable")) {
+                if (confirmPassword(args[2])) {
+                    if (!db.consumeCode(id, args[3], System.currentTimeMillis())) { fail(); return; }
+                    db.setFactor(id, "totp", null, -1);
+                    invalidateOthers();
+                    say("totp.disabled");
+                }
+            } else if (args.length == 4 && args[1].equals("email") && config.email_enabled) {
+                if (!Smtp.address(args[2])) say("email.invalid");
+                else if (confirmPassword(args[3])) deliver(args[2], false);
+            } else if (args.length == 3 && args[1].equals("verify") && config.email_enabled) {
+                Challenge proof = consume(args[2], false);
+                if (proof != null) {
+                    db.setFactor(id, "email", proof.address, -1);
+                    invalidateOthers();
+                    say("email.verified");
+                }
+            } else if (args.length == 3 && args[1].equals("unbind")) {
+                if (confirmPassword(args[2])) {
+                    db.setFactor(id, "email", null, -1);
+                    challenge = null;
+                    invalidateOthers();
+                    say("email.removed");
+                }
+            } else say("account.usage");
+        }
+
+        private void recover(String[] args) throws SQLException {
+            if (authenticated || !config.email_enabled) { say("email.unavailable"); return; }
+            if (args.length == 1) {
+                String address = db.factor(id, "email");
+                if (address == null) say("email.sent");
+                else deliver(address, true);
+            } else if (args.length == 4) {
+                if (!args[2].equals(args[3])) say("register.password_mismatch");
+                else if (valid(args[2]) && consume(args[1], true) != null) {
+                    db.change(id, args[2]);
+                    invalidateOthers();
+                    resetSecrets();
+                    hint = "login.registered";
+                    say("email.reset");
+                }
+            } else say("email.usage");
+        }
+
+        private void deliver(String address, boolean recovery) {
+            Settings settings = config;
+            long now = nanoTime.getAsLong();
+            if (!throttle.mail(id, ip, address, now, settings.email_cooldown_seconds)) {
+                say("email.cooldown");
+                return;
+            }
+            Challenge next = new Challenge(address, recovery, now, settings.email_code_seconds);
+            challenge = next;
+            String body = settings.text(recovery ? "email.recovery_body" : "email.bind_body",
+                    next.code, settings.email_code_seconds);
+            try {
+                mailWorker.execute(() -> {
+                    if (inactive() || challenge != next) return;
+                    try {
+                        mailer.send(settings, address, body);
+                        if (challenge == next) {
+                            next.sent = true;
+                            say(recovery ? "email.sent" : "email.confirm");
+                        }
+                    } catch (IOException | RuntimeException error) {
+                        if (challenge == next) say("email.unavailable");
+                        LOG.warning("QLogin email could not be sent. Check TLS, SMTP credentials and network access.");
+                    }
+                });
+            } catch (RejectedExecutionException full) {
+                challenge = null;
+                say("email.unavailable");
+            }
+        }
+
+        private Challenge consume(String code, boolean recovery) {
+            Challenge proof = challenge;
+            if (proof == null || proof.recovery != recovery || !proof.sent ||
+                    nanoTime.getAsLong() - proof.until >= 0 || proof.remaining <= 0) {
+                say("email.invalid_code");
+                return null;
+            }
+            if (!Totp.equal(proof.code, code)) {
+                proof.remaining--;
+                fail();
+                return null;
+            }
+            challenge = null;
+            return proof;
+        }
+    }
+
+    private String admin(String operator, String[] args, boolean console) throws SQLException {
+        if (args.length == 2 && args[1].equals("status")) {
+            long loggedIn = sessions.stream().filter(s -> !s.locked()).count();
+            return config.text("admin.status", loggedIn, sessions.size());
+        }
+        if (args.length == 2 && args[1].equals("reload")) {
+            try {
+                config = Settings.read(directory);
+                return config.text("admin.reload");
+            } catch (IOException e) { return config.text("admin.reload_fail"); }
+        }
+        if (args.length == 4 && args[1].equals("migrate") && console &&
+                (args[2].equals("preview") || args[2].equals("apply"))) {
+            if (!sessions.isEmpty()) return config.text("admin.empty");
+            try { return db.migrate(args[2].equals("apply"), args[3]); }
+            catch (IOException | SQLException e) { return config.text("admin.migration_failed"); }
+        }
+        if (args.length < 3) return config.text("admin.usage");
+        UUID target = db.find(args[2]);
+        if (target == null) return config.text("admin.unregister_not_found", args[2]);
+        if (args[1].equals("info") && args.length == 3) return db.info(target);
+        if (args[1].equals("lock") && args.length == 3) {
+            for (Session other : sessions) if (other.id.equals(target)) other.logout();
+            return config.text("admin.lock", args[2]);
+        }
+        if (args[1].equals("clear2fa") && args.length == 3 && console) {
+            db.setFactor(target, "totp", null, -1);
+            for (Session other : sessions) if (other.id.equals(target)) other.kick = config.text("account.changed");
+            return config.text("admin.cleared", args[2]);
+        }
+        if (args[1].equals("unregister") && args.length == 3) {
+            db.unregister(target);
+            for (Session other : sessions) if (other.id.equals(target)) other.kick = config.text("kick.unregistered");
+            return config.text("admin.unregister", args[2]);
+        }
+        if ((args[1].equals("reset") || args[1].equals("resetpassword")) && args.length == 4) {
+            if (!config.valid(args[3])) {
+                return config.text("register.password_length", config.password_min_length, config.password_max_length);
+            }
+            db.change(target, args[3]);
+            for (Session other : sessions) {
+                if (other.id.equals(target)) {
+                    other.logout();
+                    other.say("admin.reset_password_notify", operator);
+                }
+            }
+            return config.text("admin.reset_password", args[2]);
+        }
+        return config.text("admin.usage");
+    }
+}
