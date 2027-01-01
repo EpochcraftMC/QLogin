@@ -1,0 +1,58 @@
+# Optional integrations
+
+[Guides](README.md) · [Administration](administration.md) · [中文](zh-CN/README.md)
+
+Start on a private test server. Email and both automatic sign-in options are disabled by default. Change one option at a time and verify it with a new connection.
+
+## Java online mode and Bedrock players
+
+| Setting | When enabled |
+| --- | --- |
+| `premium_auto_login` | Use a Java identity verified by a server in online mode for the first factor. |
+| `floodgate_auto_login` | Use an identity confirmed by the local Floodgate API for the first factor. |
+| `require_verified_identity` | Deny entry without verified Java or Floodgate identity, including users who know a local password. |
+| `totp_enrollment` | Allow new authenticator enrollment. Existing second factors remain enforced even when enrollment is disabled. |
+
+1. Keep the identity switches off until the server handshake and forwarding setup are trusted. Changing online mode or Floodgate account linking can change UUIDs. Verify account ownership and name conflicts before a switch.
+2. For Java automatic sign-in, use an authenticating server with `online-mode=true` and verified profile UUIDs. An offline backend cannot establish a verified identity from a forwarded name alone.
+3. For Bedrock players, install a compatible Geyser setup. They can use the normal [player commands](players.md). To enable automatic sign-in, install Floodgate on the backend, set up trusted forwarding and verify that the local Floodgate API recognizes the player.
+4. Merge the chosen options into `loginmod.json`. This example opts in only to verified Floodgate identities for automatic sign-in and keeps password sign-in available for everyone else.
+
+   ```json
+   {
+     "premium_auto_login": false,
+     "floodgate_auto_login": true,
+     "require_verified_identity": false
+   }
+   ```
+
+5. Run `qlogin reload` and reconnect. Check a verified player, an ordinary connection and an account with an authenticator. Geyser detection alone should leave the normal prompt in place. A verified identity still requires an enrolled second factor.
+
+Enable `require_verified_identity` only if all intended users can meet that policy. Retain console access in case you need to turn it off.
+
+## Email binding and recovery
+
+Use a distinct SMTP account with a verified sender address. Confirm the provider supports authenticated submission using TLS with PLAIN or LOGIN authentication. The following values are placeholders. Replace them with your provider's actual settings.
+
+```json
+{
+  "email_enabled": true,
+  "smtp_host": "smtp.example.org",
+  "smtp_port": 465,
+  "smtp_security": "TLS",
+  "smtp_from": "noreply@example.org",
+  "smtp_username": "noreply@example.org",
+  "smtp_password_env": "QLOGIN_SMTP_PASSWORD",
+  "email_code_seconds": 300,
+  "email_cooldown_seconds": 60,
+  "login_timeout_seconds": 180
+}
+```
+
+1. Use your hosting panel or service manager to set the environment variable `QLOGIN_SMTP_PASSWORD` for the server process. Put only its **name** in the JSON file. Keep its value out of commands, screenshots and source control.
+2. For implicit TLS, use the provider's TLS port, often 465. For mandatory STARTTLS, use `"smtp_security": "STARTTLS"` and the provider's submission port, often 587. Use a host name covered by the certificate.
+3. Restart the server so it receives the environment variable. Check the log. A configuration reload alone cannot change an existing process environment.
+4. Follow [email binding](players.md#link-an-email-and-recover-a-password) with a test address. Confirm the account status, sign out, then request recovery and reset the test password.
+5. Check that the player must sign in again and that the previous recovery code no longer works. Preserve `qlogin.key` and include it in protected backups.
+
+A code is tied to its connection. Whichever expires first, the code or login deadline, controls how much time a player has. The cooldown applies to the account, IP and recipient. See [troubleshooting](troubleshooting.md) for missing mail.

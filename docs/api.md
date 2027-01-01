@@ -1,10 +1,12 @@
 # QLogin developer API
 
+[Guides](README.md) · [简体中文](zh-CN/developer.md)
+
 Compile against the QLogin core or the matching server JAR as a provided dependency. The server supplies QLogin at runtime. Do not bundle its classes in your integration. The API is in `epochcraft.cn.qlogin.api`. Both the mod and Paper share the same event data.
 
 ## Paper
 
-Declare `depend: [QLoginPaper]` in your plugin descriptor. Resolve the service after QLogin is enabled.
+Declare `depend: [QLoginPaper]` in your plugin descriptor. Resolve the service after QLogin is enabled. Import `epochcraft.cn.qlogin.api.QLoginApi` and use the following snippet in your plugin. A [full plugin class](zh-CN/developer.md#paper-或-spigot) is available in the Chinese guide.
 
 ```java
 QLoginApi api = getServer().getServicesManager().load(QLoginApi.class);

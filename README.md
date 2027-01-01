@@ -4,6 +4,19 @@
 
 Server-side sign-in for Fabric, Quilt, Forge, NeoForge and Paper. Players use the standard Minecraft title and action bar. They do not need a client mod.
 
+## Documentation
+
+[English guides](docs/README.md) · [简体中文教程](docs/zh-CN/README.md)
+
+| Start with | What you will find |
+| --- | --- |
+| [Install or upgrade](docs/installation.md) | Pick one server file, back up accounts and verify the first sign-in. |
+| [Player guide](docs/players.md) | Register, log in, change a password, link email or add an authenticator. |
+| [Administration](docs/administration.md) | Adjust the countdown, translate prompts and manage accounts. |
+| [Integrations](docs/integrations.md) | Configure SMTP, Java online mode, Geyser and Floodgate. |
+| [Migration](docs/migration.md) | Preview an AuthMe or CSV import, resolve rejected rows and roll back. |
+| [API](docs/api.md) · [Troubleshooting](docs/troubleshooting.md) | Handle login events and diagnose common setup problems. |
+
 ## Install
 
 1. Stop the server and back up the complete QLogin data directory, including `qlogin.key` if present.
