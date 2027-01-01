@@ -25,7 +25,7 @@ final class Migration {
     private final Set<UUID> ids = new HashSet<>();
     private final Set<String> names = new HashSet<>();
     private final List<Row> rows = new ArrayList<>();
-    private int conflicts, rejected, total;
+    private int conflicts, rejected, resetRequired, total;
 
     private static final class Row {
         UUID id;
@@ -45,7 +45,8 @@ final class Migration {
         else if (source.equals("authme") || source.equals("authme-offline")) {
             plan.authMe(folder.resolve("authme.db"), source.endsWith("-offline"));
         } else throw new IOException("Unsupported migration source");
-        String result = "eligible=" + plan.rows.size() + " existing=" + plan.conflicts + " rejected=" + plan.rejected;
+        String result = "eligible=" + plan.rows.size() + " existing=" + plan.conflicts +
+                " rejected=" + plan.rejected + " resetRequired=" + plan.resetRequired;
         if (!apply) return "Preview " + result;
         if (plan.rejected != 0 || plan.rows.isEmpty()) return "No changes. " + result;
         Path backupDir = Files.createDirectories(directory.resolve("backups"));
@@ -111,8 +112,12 @@ final class Migration {
     private void add(String rawId, String name, String hash, boolean offline, boolean protectedAccount)
             throws IOException, SQLException {
         if (++total > MAX_ROWS) throw new IOException("Split the import into smaller files");
-        if (protectedAccount || empty(name) || !name.matches("[a-zA-Z0-9_.-]{1,32}") ||
-                !Accounts.supportedHash(hash)) {
+        if (!Accounts.supportedHash(hash)) {
+            resetRequired++;
+            rejected++;
+            return;
+        }
+        if (protectedAccount || empty(name) || !name.matches("[a-zA-Z0-9_.-]{1,32}")) {
             rejected++;
             return;
         }

@@ -34,7 +34,7 @@ Use a unique password. Some game clients, proxies and server plugins keep chat o
 
 ## Server owners
 
-Run `qlogin status` in the console. Signed-in operators use `/qlogin` with the same subcommands. The [configuration and migration guide](core/src/main/resources/qlogin/CONFIG.md) covers settings, administration, account recovery, AuthMe, CSV, backups and rollback.
+Run `qlogin status` in the console. Signed-in operators use `/qlogin` with the same subcommands. The [configuration and migration guide](core/src/main/resources/qlogin/CONFIG.md) covers settings, administration, account recovery, AuthMe (SHA-256 and BCrypt), CSV, backups and rollback.
 
 - Set `language` to `zh_cn` for Simplified Chinese, or edit a file in `lang/`. Reload with `qlogin reload`.
 - Email recovery, Java online-mode auto-login and Floodgate auto-login start disabled. Geyser players can use normal commands. Automatic sign-in never replaces an enrolled authenticator.

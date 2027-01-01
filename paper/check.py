@@ -1,4 +1,5 @@
 """Check the unmodified release plugin against the available Spigot API releases."""
+import hashlib
 import json
 import os
 import subprocess
@@ -6,6 +7,7 @@ import sys
 import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from zipfile import ZipFile
 
 here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parent / 'tools'))
@@ -27,3 +29,18 @@ with tempfile.TemporaryDirectory() as folder:
     subprocess.run([JAVA, '--enable-native-access=ALL-UNNAMED', '-Djava.io.tmpdir=' + folder, '-cp',
                     os.pathsep.join(map(str, (target, plugin, apis[0]))),
                     'epochcraft.cn.qlogin.paper.listener.PaperTest', folder], check=True)
+
+# Compare unpacked entries across Maven hosts. Maven writes pom.properties
+# and the plugin's own text resources with the host's line endings.
+with ZipFile(plugin) as jar:
+    assert jar.testzip() is None
+    content = hashlib.sha256()
+    for name in sorted(jar.namelist()):
+        if name.endswith('/'):
+            continue
+        data = jar.read(name)
+        if name.endswith(('.properties', '.xml', '.txt', '.yml', '.md', '.json')):
+            data = data.replace(b'\r\n', b'\n')
+        content.update(name.encode() + b'\0' + hashlib.sha256(data).digest())
+    print('CONTENTS', plugin.name, content.hexdigest(), flush=True)
+print('PASS', plugin.name, hashlib.sha256(plugin.read_bytes()).hexdigest(), flush=True)

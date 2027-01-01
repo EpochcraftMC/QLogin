@@ -64,6 +64,24 @@ jobs:
           matrix=$(python3 tools/matrix.py)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
+      - name: Fetch and verify common Maven dependencies once
+        run: |
+          cd tools
+          python3 - <<'PY'
+          from prepare import LOCK, resolve
+          for key, (url, _) in LOCK.items():
+              if key.startswith("deps/") and url.startswith("https://repo.maven.apache.org/maven2/"):
+                  resolve(key)
+          PY
+      - uses: actions/upload-artifact@v5
+        with:
+          name: verified-library-inputs
+          path: .cache/deps/*.jar
+          include-hidden-files: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
   mod:
     name: ${{ matrix.loader }} / ${{ matrix.mc }}
     needs: plan
@@ -81,6 +99,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - uses: actions/download-artifact@v5
+        with:
+          name: verified-library-inputs
+          path: .cache/deps
       - name: Compile against the pinned server and loader, then verify jar
         run: python3 tools/build.py "${{ matrix.mc }}" "${{ matrix.loader }}"
       - name: Test registration, pre-login command restrictions and SQLite migration

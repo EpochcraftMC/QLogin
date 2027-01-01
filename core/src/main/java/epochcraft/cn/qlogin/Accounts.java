@@ -1,5 +1,6 @@
 package epochcraft.cn.qlogin;
 
+import at.favre.lib.crypto.bcrypt.BCrypt;
 import com.google.gson.Gson;
 
 import javax.crypto.SecretKeyFactory;
@@ -243,7 +244,8 @@ final class Accounts implements AutoCloseable {
             return match;
         }
         // Legacy accounts are upgraded only after a successful verification.
-        if (!(saved.startsWith("$SHA$") ? authMeMatches(password, saved) :
+        if (!(saved.startsWith("$2") ? bcryptMatches(password, saved) :
+                saved.startsWith("$SHA$") ? authMeMatches(password, saved) :
                 saved.contains(":") ? paperMatches(password, saved) : legacyMatches(password, saved, salt != null && salt.isEmpty() ? null : salt))) {
             recordFailure(id);
             return false;
@@ -289,10 +291,26 @@ final class Accounts implements AutoCloseable {
 
     static boolean supportedHash(String hash) {
         if (hash == null) return false;
+        if (hash.startsWith("$2")) {
+            // Bound the work on the single database worker before invoking the verifier.
+            return hash.matches("\\$2[aby]\\$(0[4-9]|1[0-4])\\$[./A-Za-z0-9]{53}");
+        }
         return hash.matches("\\$SHA\\$[0-9a-fA-F]{8,64}\\$[0-9a-fA-F]{64}") ||
                 hash.matches("[0-9a-fA-F]{32}:[0-9a-fA-F]{64}") ||
                 hash.matches("[0-9a-fA-F]{64}\\$[0-9a-fA-F]{64}") ||
                 hash.matches("pbkdf2\\$600000\\$[A-Za-z0-9+/]{32}\\$[A-Za-z0-9+/]{43}=");
+    }
+
+    private static boolean bcryptMatches(String password, String saved) {
+        if (!supportedHash(saved) || password.getBytes(StandardCharsets.UTF_8).length > 72) return false;
+        char[] input = password.toCharArray();
+        try {
+            return BCrypt.verifyer().verify(input, saved).verified;
+        } catch (IllegalArgumentException invalid) {
+            return false;
+        } finally {
+            java.util.Arrays.fill(input, '\0');
+        }
     }
 
     private static boolean authMeMatches(String password, String saved) {

@@ -20,6 +20,8 @@ public final class LoaderProbe implements PreLaunchEntrypoint {
                 if (!applied) throw new AssertionError("CommandTree mixin missing");
             }
             Class.forName("org.sqlite.JDBC",true,cl);
+            Class.forName("at.favre.lib.crypto.bcrypt.BCrypt",true,cl);
+            Class.forName("at.favre.lib.bytes.Bytes",true,cl);
             System.out.println("PASS QLogin real loader mixin check");
         } catch (Throwable failure) {
             failure.printStackTrace();

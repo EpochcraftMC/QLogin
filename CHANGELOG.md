@@ -16,7 +16,7 @@
 
 ## Server owners and developers
 
-- Manage accounts with `/qlogin`. Preview and apply AuthMe or compatible CSV imports from the server console with a destination backup and transactional writes.
+- Manage accounts with `/qlogin`. Preview and apply AuthMe (SHA-256 and BCrypt) or compatible CSV imports from the server console with a destination backup and transactional writes.
 - Opt in to verified online-mode Java or Floodgate sign-in. Standalone Geyser recognition does not grant automatic authentication.
 - Integrate using `QLoginApi`, `LoginEvent` or the synchronous Bukkit event. All QLogin runtime classes now use the `epochcraft.cn.qlogin` namespace.
 - Share one Java authentication core between the four mod loaders and Paper. Keep existing database paths and import old Paper configuration values on first upgrade.

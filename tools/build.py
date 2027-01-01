@@ -150,7 +150,8 @@ def build(mc, loader):
         path = output / (name+'.java')
         path.write_text(text,encoding='utf-8')
         sources.append(path)
-    libs = [mapped / 'server.jar',resolve('deps/gson.jar')]
+    bcrypt = [resolve('deps/bcrypt-0.10.2.jar'), resolve('deps/bytes-1.5.0.jar')]
+    libs = [mapped / 'server.jar', resolve('deps/gson.jar'), *bcrypt]
     libs += [resolve(key) for key in libraries(mc,loader)]
     bytecode = java_level(mc)
     if not legacy:
@@ -164,8 +165,13 @@ def build(mc, loader):
     for root in (classes, ROOT / 'core/src/main/resources'):
         for path in root.rglob('*'):
             if path.is_file():
-                files[path.relative_to(root).as_posix()] = path.read_bytes().replace(b'\r\n', b'\n') if path.suffix in ('.json', '.md') else path.read_bytes()
+                files[path.relative_to(root).as_posix()] = path.read_bytes().replace(b'\r\n', b'\n') if path.suffix in ('.json', '.md', '.txt') else path.read_bytes()
     files['META-INF/LICENSE-QLogin'] = (ROOT / 'LICENSE').read_bytes().replace(b'\r\n', b'\n')
+    for library in bcrypt:
+        with ZipFile(library) as jar:
+            for name in jar.namelist():
+                if name.startswith(('at/favre/lib/', 'META-INF/maven/at.favre.lib/')) and not name.endswith('/'):
+                    files[name] = jar.read(name)
     sqlite = resolve('deps/sqlite-3.55.0.0.jar')
     if loader == 'quilt' and version(mc)[:2] == (1, 17):
         asm = resolve('deps/tiny.jar')

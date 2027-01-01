@@ -119,6 +119,10 @@ public final class GateTest implements ModGate.Player {
         try (Accounts a=new Accounts(dir)) {
             check(a.exists(uuid) && a.find("TestPlayer").equals(uuid));
             check(!a.verify(uuid,"incorrect"));
+            UUID imported = UUID.randomUUID();
+            a.insert(imported, "Imported", "$2a$06$PiQp.CeKpqu5VD028iDKSuwbR/iSYqteilco55yTcsO50db682d2G", "");
+            check(!a.verify(imported, "wrong"));
+            check(a.verify(imported, "Example-User"));
             check(a.verify(uuid,"sample"));
             a.success(uuid,"TestPlayer","192.0.2.8");
             check(!a.info(uuid).contains(saved));

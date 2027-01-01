@@ -110,6 +110,42 @@ class MigrationTest {
         }
     }
 
+    @Test void authMeBcryptIsVerifiedBeforeUpgradeAndUnrecognizedRowsRequireReset() throws Exception {
+        Files.createDirectory(directory.resolve("import"));
+        String sample = "$2a$06$PiQp.CeKpqu5VD028iDKSuwbR/iSYqteilco55yTcsO50db682d2G";
+        try (Connection src = open("import/authme.db"); Statement st = src.createStatement()) {
+            st.execute("CREATE TABLE authme(uuid TEXT,username TEXT,password TEXT)");
+            st.execute("INSERT INTO authme VALUES('" + id + "','Alex','" + sample + "')");
+        }
+        try (Accounts db = new Accounts(directory)) {
+            assertTrue(db.migrate(false, "authme").contains("eligible=1"));
+            assertTrue(db.migrate(true, "authme").startsWith("Imported"));
+            assertFalse(db.verify(id, "wrong"));
+            assertFalse(db.verify(id, String.join("", java.util.Collections.nCopies(73, "x"))));
+            try (Connection check = open("players.db"); Statement st = check.createStatement()) {
+                try (ResultSet rs = st.executeQuery("SELECT password_hash FROM players")) {
+                    assertTrue(rs.next());
+                    assertEquals(sample, rs.getString(1));
+                }
+                assertTrue(db.verify(id, "Example-User"));
+                try (ResultSet rs = st.executeQuery("SELECT password_hash FROM players")) {
+                    assertTrue(rs.next());
+                    assertTrue(rs.getString(1).startsWith("pbkdf2$600000$"));
+                }
+            }
+            for (String prefix : new String[]{"$2b$", "$2y$"}) {
+                UUID other = UUID.randomUUID();
+                db.insert(other, "User" + prefix.charAt(2), prefix + sample.substring(4), "");
+                assertTrue(db.verify(other, "Example-User"));
+            }
+            assertFalse(Accounts.supportedHash(sample.replace("$06$", "$30$")));
+            Files.write(directory.resolve("import/accounts.csv"), Arrays.asList("uuid,username,password_hash",
+                    UUID.randomUUID() + ",Unknown,unsupported"), StandardCharsets.UTF_8);
+            assertTrue(db.migrate(true, "csv").contains("resetRequired=1"));
+            assertFalse(db.hasName("Unknown"));
+        }
+    }
+
     @Test void rollsBackAnInterruptedImport() throws Exception {
         Files.createDirectory(directory.resolve("import"));
         Files.write(directory.resolve("import/accounts.csv"), Arrays.asList("uuid,username,password_hash",

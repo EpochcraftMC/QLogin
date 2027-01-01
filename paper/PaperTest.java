@@ -49,6 +49,18 @@ public final class PaperTest {
             session.tick(s -> {}, kicks::add);
             check(!session.locked() && kicks.isEmpty());
         }
+        Files.createDirectories(dir.resolve("import"));
+        UUID imported = UUID.randomUUID();
+        Files.write(dir.resolve("import/accounts.csv"), java.util.Arrays.asList("uuid,username,password_hash",
+                imported + ",Steve,$2y$06$PiQp.CeKpqu5VD028iDKSuwbR/iSYqteilco55yTcsO50db682d2G"));
+        try (Gate gate = new Gate(dir)) {
+            check(gate.console("migrate apply csv").get(30, TimeUnit.SECONDS).startsWith("Imported"));
+            Gate.Session session = gate.connect(imported, "Steve", "192.0.2.9");
+            check(session.command("/login Example-User", false));
+            gate.console("status").get(30, TimeUnit.SECONDS);
+            session.tick(s -> {}, kicks::add);
+            check(!session.locked() && kicks.isEmpty());
+        }
         check(Files.exists(dir.resolve("lang/zh_cn.json")));
         System.out.println("PASS Paper command policy, SQLite, login event, logout and persisted password");
     }
