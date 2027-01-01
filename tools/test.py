@@ -1,4 +1,4 @@
-"""Run SQLite and login tests using the classes actually packed in a release jar."""
+"""Test the actual release mod with SQLite, sign-in state and optional identity bridges."""
 import os
 import subprocess
 import sys
@@ -8,6 +8,9 @@ from prepare import JAVA, JAVAC, ROOT, resolve
 
 jar = Path(sys.argv[1]).resolve()
 with tempfile.TemporaryDirectory() as tmp:
-    cp = os.pathsep.join(map(str,[jar, resolve('deps/gson.jar'),tmp]))
-    subprocess.run([JAVAC,'-encoding','UTF-8','-proc:none','-cp',cp,'-d',tmp,ROOT/'tests/GateTest.java'], check=True)
-    subprocess.run([JAVA,'-cp',cp,'top.chenray.qlogin.GateTest'], cwd=tmp, check=True, timeout=90)
+    cp = os.pathsep.join(map(str, [jar, resolve('deps/gson.jar'), tmp]))
+    tests = [ROOT / 'tests/GateTest.java', *(ROOT / 'tests/identity').glob('*.java')]
+    subprocess.run([JAVAC, '-encoding', 'UTF-8', '-proc:none', '-cp', cp, '-d', tmp, *tests], check=True)
+    for name in ('GateTest', 'IdentityTest'):
+        subprocess.run([JAVA, '--enable-native-access=ALL-UNNAMED', '-Djava.io.tmpdir=' + tmp, '-cp', cp,
+                        'epochcraft.cn.qlogin.' + name], cwd=tmp, check=True, timeout=120)

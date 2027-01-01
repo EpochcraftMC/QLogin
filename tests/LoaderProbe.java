@@ -7,7 +7,7 @@ public final class LoaderProbe implements PreLaunchEntrypoint {
     @Override public void onPreLaunch() {
         try {
             ClassLoader cl = getClass().getClassLoader();
-            Class<?> gate = Class.forName("top.chenray.qlogin.Gate$Player",false,cl);
+            Class<?> gate = Class.forName("epochcraft.cn.qlogin.ModGate$Player",false,cl);
             Class<?> handler = Class.forName(System.getProperty("check.handler"),false,cl);
             if (!gate.isAssignableFrom(handler)) throw new AssertionError("Connection mixin missing");
             String tree = System.getProperty("check.commands");

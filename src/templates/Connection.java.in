@@ -1,6 +1,6 @@
-package top.chenray.qlogin.mixin;
+package epochcraft.cn.qlogin.mixin;
 
-import top.chenray.qlogin.Gate;
+import epochcraft.cn.qlogin.ModGate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -10,7 +10,7 @@ import java.util.UUID;
 
 /** Key the session by this connection, never by a cached login flag for the UUID. */
 @Mixin(value=@HANDLER@.class, remap=false)
-public abstract class Connection implements Gate.Player {
+public abstract class Connection implements ModGate.Player {
     @Unique private volatile boolean qlogin$admin;
 
     @Unique private @PLAYER@ qlogin$player() {
@@ -20,6 +20,10 @@ public abstract class Connection implements Gate.Player {
     @Override public UUID qlogin$id() { return qlogin$player().@ID@(); }
     @Override public String qlogin$name() { return qlogin$player().@NAME@(); }
     @Override public String qlogin$ip() { return qlogin$player().@IP@(); }
+    @Override public boolean qlogin$online() { return @ONLINE@; }
+    @Override public void qlogin$display(String title, String subtitle, String actionBar) {
+        @DISPLAY@
+    }
     @Override public boolean qlogin$admin() { return qlogin$admin; }
     @Override public void qlogin$say(String text) { qlogin$player().@SEND@(@LITERAL@@SENDER@); }
     @Override public void qlogin$kick(String text) { ((@HANDLER@)(Object)this).@DISCONNECT@(@LITERAL@); }
@@ -27,12 +31,12 @@ public abstract class Connection implements Gate.Player {
     @Inject(method="@TICK@", at=@At("HEAD"), remap=false)
     private void qlogin$tick(CallbackInfo ci) {
         qlogin$admin = @ADMIN@;
-        Gate.tick(this,this);
+        ModGate.tick(this,this);
     }
 
     @Inject(method="@LEAVE@", at=@At("HEAD"), remap=false)
     private void qlogin$leave(CallbackInfo ci) {
-        Gate.leave(this);
+        ModGate.leave(this);
     }
 
     @Inject(method="@CHAT@", at=@At("HEAD"), cancellable=true, remap=false)
@@ -44,6 +48,6 @@ public abstract class Connection implements Gate.Player {
 
     @INTERACTIONS@
     private void qlogin$restrict(CallbackInfo ci) {
-        if (Gate.locked(this)) ci.cancel();
+        if (ModGate.locked(this)) ci.cancel();
     }
 }

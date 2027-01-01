@@ -12,3 +12,10 @@ __pycache__/
 .DS_Store
 Thumbs.db
 run/
+.gradle/
+*.db
+*.db-*
+*.key
+*.log
+*.env
+!gradle/wrapper/gradle-wrapper.jar

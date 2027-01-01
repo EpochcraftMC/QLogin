@@ -23,7 +23,10 @@ class Symbols:
             name = classes.get(runtime) if names else original.rsplit('/', 1)[-1]
             if name not in (HANDLER, COMMON, PLAYER, 'Player', 'Component', 'Entity', 'TextComponent', 'Commands',
                             'ServerboundChatPacket', 'ServerboundChatCommandPacket', 'ServerboundChatCommandSignedPacket',
-                            'PermissionSet', 'Permissions', 'CommandSourceStack'):
+                            'PermissionSet', 'Permissions', 'CommandSourceStack', 'MinecraftServer', 'Level',
+                            'ClientboundSetTitlesPacket', 'ClientboundSetTitlesPacket$Type',
+                            'ClientboundSetTitlesAnimationPacket', 'ClientboundSetTitleTextPacket',
+                            'ClientboundSetSubtitleTextPacket', 'ClientboundSetActionBarTextPacket'):
                 continue
             aliases = {value: label for label, value in names[name][1].items()} if names else {}
             members = []
@@ -49,6 +52,30 @@ class Symbols:
         desc = '(L' + self.data[packet][0] + ';)V' if packet else None
         member = self.member(HANDLER, label, match=lambda d: d == desc if desc else d.endswith(')V'))
         return ''.join(member)
+
+
+def display(s, literal, v):
+    connection = '((' + s.cls(HANDLER) + ')(Object)this)'
+    label = s.member(COMMON if COMMON in s.data else HANDLER, 'send',
+                     match=lambda desc: desc.count(';') == 1 and desc.endswith(')V'))[0]
+
+    def packet(name, args):
+        return f'{connection}.{label}(new {s.cls(name)}({args}));'
+
+    parts = [('SUBTITLE', 'subtitle', 'ClientboundSetSubtitleTextPacket'),
+             ('TITLE', 'title', 'ClientboundSetTitleTextPacket'),
+             ('ACTIONBAR', 'actionBar', 'ClientboundSetActionBarTextPacket')]
+    legacy = 'ClientboundSetTitlesPacket'
+    statements = [packet(legacy if v < (1, 17) else 'ClientboundSetTitlesAnimationPacket', '0, 30, 5')]
+    for kind, value, modern in parts:
+        text = literal.replace('(text)', '(' + value + ')')
+        if v < (1, 17):
+            enum = legacy + '$Type'
+            field = s.cls(enum).replace('$', '.') + '.' + s.member(enum, kind, 'F')[0]
+            statements.append(packet(legacy, field + ', ' + text))
+        else:
+            statements.append(packet(modern, text))
+    return '\n        '.join(statements)
 
 
 def generate(base, mc, loader):
@@ -77,25 +104,37 @@ def generate(base, mc, loader):
             continue
         packets.append(f'''@Inject(method="{s.target(method,packet)}", at=@At("HEAD"), cancellable=true, remap=false)
     private void qlogin{chr(36)}{method}({s.cls(packet)} packet, CallbackInfo ci) {{
-        if (Gate.command(this,packet.{s.method(packet,'command')}(),qlogin$admin())) ci.cancel();
+        if (ModGate.command(this,packet.{s.method(packet,'command')}(),qlogin$admin())) ci.cancel();
     }}''')
-    guard = 'if (Gate.locked(this)) ci.cancel();'
+    guard = 'if (ModGate.locked(this)) ci.cancel();'
     if v < (1, 19):
         guard = ('String raw = packet.' + s.method('ServerboundChatPacket', 'getMessage') + '();\n' +
-                 '        if (raw.startsWith("/") ? Gate.command(this,raw.substring(1),qlogin$admin()) : Gate.locked(this)) ci.cancel();')
+                 '        if (raw.startsWith("/") ? ModGate.command(this,raw.substring(1),qlogin$admin()) : ModGate.locked(this)) ci.cancel();')
     restrict = ['handleMovePlayer','handleMoveVehicle','handlePlayerAction','handleUseItemOn','handleUseItem',
                 'handleInteract','handleContainerClick','handleSetCreativeModeSlot']
-    if s.member(HANDLER, 'handleCustomCommandSuggestions', optional=True):
-        restrict.append('handleCustomCommandSuggestions')
+    for name in ('handleCustomCommandSuggestions', 'handleSetCarriedItem', 'handlePlayerCommand',
+                 'handlePlayerInput', 'handleSwing', 'handleEditBook', 'handleSignUpdate', 'handlePlaceRecipe',
+                 'handleContainerButtonClick', 'handleSelectTrade', 'handleRenameItem', 'handlePickItem',
+                 'handleSetBeaconPacket', 'handleSetCommandBlock', 'handleSetCommandMinecart',
+                 'handleSetJigsawBlock', 'handleSetStructureBlock', 'handleTeleportToEntityPacket'):
+        if s.member(HANDLER, name, optional=True):
+            restrict.append(name)
     targets = ',\n        '.join('"' + s.target(method) + '"' for method in restrict)
     disconnect = s.member(COMMON if COMMON in s.data else HANDLER, 'disconnect',
                           match=lambda d: d == '(L'+s.data['Component'][0]+';)V')[0]
+    if v < (1, 14, 4):
+        server = 'qlogin$player().' + s.member(PLAYER, 'server', 'F')[0]
+    elif s.member('Entity', 'getServer', optional=True):
+        server = 'qlogin$player().' + s.method('Entity', 'getServer') + '()'
+    else:
+        server = 'qlogin$player().' + s.method('Entity', 'level') + '().' + s.method('Level', 'getServer') + '()'
+    online = server + '.' + s.method('MinecraftServer', 'usesAuthentication') + '()'
     files = {'Connection': render('Connection', {
         'HANDLER':s.cls(HANDLER), 'FIELD':s.member(HANDLER,'player','F')[0], 'PLAYER':s.cls(PLAYER),
         'ID':s.method('Entity','getUUID'), 'NAME':s.method('Entity','getScoreboardName'),
         'IP':s.method(PLAYER,'getIpAddress'), 'ADMIN':admin, 'SEND':send,
         'SENDER':', new UUID(0L,0L)' if 'java/util/UUID' in desc else '',
-        'LITERAL':literal, 'DISCONNECT':disconnect,
+        'ONLINE':online, 'DISPLAY':display(s, literal, v), 'LITERAL':literal, 'DISCONNECT':disconnect,
         'TICK':s.target('tick'), 'LEAVE':s.target('onDisconnect'), 'PACKETS':'\n\n    '.join(packets),
         'CHAT':s.target('handleChat','ServerboundChatPacket'), 'CHAT_CLASS':s.cls('ServerboundChatPacket'),
         'CHAT_CHECK':guard,

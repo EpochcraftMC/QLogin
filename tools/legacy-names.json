@@ -1,5 +1,18 @@
 {
   "cal-12": {
+    "ClientboundSetTitlesPacket": [
+      "net/minecraft/unmapped/C_6007900",
+      {}
+    ],
+    "ClientboundSetTitlesPacket$Type": [
+      "net/minecraft/unmapped/C_6007900$C_1676504",
+      {
+        "ACTIONBAR": "f_4573355",
+        "CLEAR": "f_3155365",
+        "SUBTITLE": "f_5400428",
+        "TITLE": "f_6980180"
+      }
+    ],
     "Component": [
       "net/minecraft/unmapped/C_9550253",
       {}
@@ -11,6 +24,12 @@
         "getUUID": "m_2013188",
         "hasPermissions": "m_3648734",
         "sendMessage": "m_3031403"
+      }
+    ],
+    "MinecraftServer": [
+      "net/minecraft/server/MinecraftServer",
+      {
+        "usesAuthentication": "m_7314394"
       }
     ],
     "ServerGamePacketListenerImpl": [
@@ -29,6 +48,7 @@
         "handleUseItemOn": "m_6339371",
         "onDisconnect": "m_9172354",
         "player": "f_6617279",
+        "send": "m_3258329",
         "tick": "m_1976244"
       }
     ],
@@ -37,7 +57,8 @@
       {
         "getIpAddress": "m_3595163",
         "hasPermissions": "m_3648734",
-        "sendMessage": "m_3031403"
+        "sendMessage": "m_3031403",
+        "server": "f_1088264"
       }
     ],
     "ServerboundChatPacket": [
@@ -52,6 +73,19 @@
     ]
   },
   "cal-13": {
+    "ClientboundSetTitlesPacket": [
+      "net/minecraft/unmapped/C_6007900",
+      {}
+    ],
+    "ClientboundSetTitlesPacket$Type": [
+      "net/minecraft/unmapped/C_6007900$C_1676504",
+      {
+        "ACTIONBAR": "f_4573355",
+        "CLEAR": "f_3155365",
+        "SUBTITLE": "f_5400428",
+        "TITLE": "f_6980180"
+      }
+    ],
     "CommandSourceStack": [
       "net/minecraft/unmapped/C_1630803",
       {
@@ -78,6 +112,12 @@
         "sendMessage": "m_3031403"
       }
     ],
+    "MinecraftServer": [
+      "net/minecraft/server/MinecraftServer",
+      {
+        "usesAuthentication": "m_7314394"
+      }
+    ],
     "ServerGamePacketListenerImpl": [
       "net/minecraft/unmapped/C_1567607",
       {
@@ -93,6 +133,7 @@
         "handleUseItemOn": "m_6339371",
         "onDisconnect": "m_9172354",
         "player": "f_6617279",
+        "send": "m_1665345",
         "tick": "m_1976244"
       }
     ],
@@ -100,7 +141,8 @@
       "net/minecraft/unmapped/C_3292284",
       {
         "getIpAddress": "m_3595163",
-        "sendMessage": "m_3031403"
+        "sendMessage": "m_3031403",
+        "server": "f_1088264"
       }
     ],
     "ServerboundChatPacket": [
@@ -115,6 +157,19 @@
     ]
   },
   "inter": {
+    "ClientboundSetTitlesPacket": [
+      "net/minecraft/class_2762",
+      {}
+    ],
+    "ClientboundSetTitlesPacket$Type": [
+      "net/minecraft/class_2762$class_2763",
+      {
+        "ACTIONBAR": "field_12627",
+        "CLEAR": "field_12633",
+        "SUBTITLE": "field_12632",
+        "TITLE": "field_12630"
+      }
+    ],
     "CommandSourceStack": [
       "net/minecraft/class_2168",
       {
@@ -142,6 +197,12 @@
         "tick": "method_5773"
       }
     ],
+    "MinecraftServer": [
+      "net/minecraft/server/MinecraftServer",
+      {
+        "usesAuthentication": "method_3828"
+      }
+    ],
     "ServerGamePacketListenerImpl": [
       "net/minecraft/class_3244",
       {
@@ -158,6 +219,8 @@
         "handleUseItemOn": "method_12046",
         "onDisconnect": "method_10839",
         "player": "field_14140",
+        "send": "method_14364",
+        "server": "field_14148",
         "tick": "method_18784"
       }
     ],
@@ -167,6 +230,7 @@
         "disconnect": "method_14231",
         "getIpAddress": "method_14209",
         "sendMessage": "method_9203",
+        "server": "field_13995",
         "tick": "method_5773"
       }
     ],
@@ -182,6 +246,19 @@
     ]
   },
   "legacy-12": {
+    "ClientboundSetTitlesPacket": [
+      "net/minecraft/class_2585",
+      {}
+    ],
+    "ClientboundSetTitlesPacket$Type": [
+      "net/minecraft/class_2585$class_2586",
+      {
+        "ACTIONBAR": "field_15349",
+        "CLEAR": "field_11686",
+        "SUBTITLE": "field_11684",
+        "TITLE": "field_11683"
+      }
+    ],
     "Component": [
       "net/minecraft/class_1982",
       {}
@@ -193,6 +270,12 @@
         "getUUID": "method_6099",
         "hasPermissions": "method_3333",
         "sendMessage": "method_5505"
+      }
+    ],
+    "MinecraftServer": [
+      "net/minecraft/server/MinecraftServer",
+      {
+        "usesAuthentication": "method_2984"
       }
     ],
     "ServerGamePacketListenerImpl": [
@@ -211,6 +294,7 @@
         "handleUseItemOn": "method_7947",
         "onDisconnect": "method_7456",
         "player": "field_8928",
+        "send": "method_8166",
         "tick": "method_2053"
       }
     ],
@@ -219,7 +303,8 @@
       {
         "getIpAddress": "method_2163",
         "hasPermissions": "method_3333",
-        "sendMessage": "method_5505"
+        "sendMessage": "method_5505",
+        "server": "field_2824"
       }
     ],
     "ServerboundChatPacket": [
@@ -234,6 +319,19 @@
     ]
   },
   "legacy-13": {
+    "ClientboundSetTitlesPacket": [
+      "net/minecraft/class_2585",
+      {}
+    ],
+    "ClientboundSetTitlesPacket$Type": [
+      "net/minecraft/class_2585$class_2586",
+      {
+        "ACTIONBAR": "field_15349",
+        "CLEAR": "field_11686",
+        "SUBTITLE": "field_11684",
+        "TITLE": "field_11683"
+      }
+    ],
     "CommandSourceStack": [
       "net/minecraft/class_3915",
       {
@@ -260,6 +358,12 @@
         "sendMessage": "method_5505"
       }
     ],
+    "MinecraftServer": [
+      "net/minecraft/server/MinecraftServer",
+      {
+        "usesAuthentication": "method_2984"
+      }
+    ],
     "ServerGamePacketListenerImpl": [
       "net/minecraft/class_2107",
       {
@@ -275,6 +379,7 @@
         "handleUseItemOn": "method_7947",
         "onDisconnect": "method_7456",
         "player": "field_8928",
+        "send": "method_8166",
         "tick": "method_2053"
       }
     ],
@@ -282,7 +387,8 @@
       "net/minecraft/class_798",
       {
         "getIpAddress": "method_2163",
-        "sendMessage": "method_5505"
+        "sendMessage": "method_5505",
+        "server": "field_2824"
       }
     ],
     "ServerboundChatPacket": [

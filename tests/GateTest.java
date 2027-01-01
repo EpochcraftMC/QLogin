@@ -1,4 +1,4 @@
-package top.chenray.qlogin;
+package epochcraft.cn.qlogin;
 
 import java.nio.file.*;
 import java.nio.charset.StandardCharsets;
@@ -8,13 +8,17 @@ import java.util.*;
 import java.util.function.BooleanSupplier;
 
 /** Execute in a temporary working directory with the packaged driver and language files. */
-public final class GateTest implements Gate.Player {
+public final class GateTest implements ModGate.Player {
     final UUID uuid = UUID.randomUUID();
     final List<String> replies = new ArrayList<>();
+    final List<String> screens = new ArrayList<>();
+    final List<epochcraft.cn.qlogin.api.LoginEvent> events = new ArrayList<>();
     String kicked;
     public UUID qlogin$id() { return uuid; }
     public String qlogin$name() { return "TestPlayer"; }
     public String qlogin$ip() { return "192.0.2.8"; }
+    public boolean qlogin$online() { return false; }
+    public void qlogin$display(String t, String sub, String bar) { screens.add(t + " " + sub + " " + bar); }
     public boolean qlogin$admin() { return true; }
     public void qlogin$say(String s) { replies.add(s); }
     public void qlogin$kick(String s) { kicked=s; }
@@ -26,7 +30,7 @@ public final class GateTest implements Gate.Player {
     void until(Object key,BooleanSupplier done) throws Exception {
         long end=System.nanoTime()+15_000_000_000L;
         do {
-            Gate.tick(key,this);
+            ModGate.tick(key,this);
             if (done.getAsBoolean()) return;
             Thread.sleep(10);
         } while (System.nanoTime() < end);
@@ -34,44 +38,52 @@ public final class GateTest implements Gate.Player {
     }
 
     void checkLocked(Object key) {
-        check(Gate.locked(key));
-        for (String name:new String[]{"help","say","loginmod","logout","changepassword","loginextra",""}) {
+        check(ModGate.locked(key));
+        for (String name:new String[]{"help","say","qlogin","loginmod","logout","account","changepassword","loginextra","minecraft:help","other:login",""}) {
             check(!Gate.allowed(name));
-            check(Gate.command(key,name,true));
+            check(ModGate.command(key,name,true));
         }
     }
 
     void session() throws Exception {
+        AutoCloseable listener = ModGate.api().onLogin(events::add);
         Object key=new Object();
         checkLocked(key);
         until(key,() -> !replies.isEmpty());
+        check(screens.stream().anyMatch(line -> line.contains("/register") && line.contains("remaining")));
         checkLocked(key);
-        check(Gate.command(key,"reg test-registration test-registration",false));
-        until(key,() -> !Gate.locked(key));
-        check(!Gate.command(key,"help",false));
-        check(Gate.command(key,"logout",false));
+        check(ModGate.command(key,"reg test-registration test-registration",false));
+        until(key,() -> !ModGate.locked(key));
+        check(!ModGate.command(key,"help",false));
+        check(events.size() == 1 && events.get(0).getPlayerId().equals(uuid));
+        check(ModGate.api().isAuthenticated(uuid));
+        check(ModGate.command(key,"logout",false));
         checkLocked(key);
-        Gate.leave(key);
+        ModGate.leave(key);
         checkLocked(key);
         Object next=new Object();
         replies.clear();
         until(next,() -> !replies.isEmpty());
         checkLocked(next);
-        check(Gate.command(next,"login test-registration",false));
-        until(next,() -> !Gate.locked(next));
-        check(!Gate.command(next,"help",false));
+        check(ModGate.command(next,"login test-registration",false));
+        until(next,() -> !ModGate.locked(next));
+        check(!ModGate.command(next,"help",false));
+        check(events.size() == 2 && !events.get(1).hasSecondFactor());
+        listener.close();
         replies.clear();
-        check(Gate.command(next,"loginmod reload",false));
+        check(ModGate.command(next,"loginmod reload",false));
         until(next,() -> !replies.isEmpty());
-        check(replies.get(0).contains("权限"));
+        check(replies.get(0).contains("Permission denied"));
         replies.clear();
-        check(Gate.command(next,"loginmod status",true));
+        check(ModGate.command(next,"loginmod status",true));
         until(next,() -> !replies.isEmpty());
         check(replies.get(0).contains("QLogin"));
-        check(Gate.command(next,"logout",false));
+        check(ModGate.command(next,"logout",false));
         checkLocked(next);
-        Gate.leave(next);
+        ModGate.leave(next);
         checkLocked(next);
+        check(!ModGate.api().isAuthenticated(uuid));
+        check(kicked == null);
         System.out.println("PASS registration, login, admin check, logout, reconnect and pre-login restrictions");
     }
 

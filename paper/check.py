@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -22,5 +23,7 @@ subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '-d', target,
                 here / 'CheckApi.java', here / 'PaperTest.java', '-classpath',
                 os.pathsep.join(map(str, (asm, plugin, apis[0])))], check=True)
 subprocess.run([JAVA, '-cp', os.pathsep.join(map(str, (asm, target))), 'CheckApi', plugin, *apis], check=True)
-subprocess.run([JAVA, '-cp', os.pathsep.join(map(str, (target, plugin, apis[0]))),
-                'top.chenray.qlogin.paper.listener.PaperTest'], check=True)
+with tempfile.TemporaryDirectory() as folder:
+    subprocess.run([JAVA, '--enable-native-access=ALL-UNNAMED', '-Djava.io.tmpdir=' + folder, '-cp',
+                    os.pathsep.join(map(str, (target, plugin, apis[0]))),
+                    'epochcraft.cn.qlogin.paper.listener.PaperTest', folder], check=True)

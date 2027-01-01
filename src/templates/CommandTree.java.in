@@ -1,6 +1,6 @@
-package top.chenray.qlogin.mixin;
+package epochcraft.cn.qlogin.mixin;
 
-import top.chenray.qlogin.Gate;
+import epochcraft.cn.qlogin.ModGate;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Final;
@@ -21,14 +21,14 @@ public abstract class CommandTree {
     }
 
     @Unique private static int qlogin$console(Object sender,String name,String args) {
-        if (!name.equals("loginmod") || !(sender instanceof @SOURCE@)) return 0;
+        if (!(name.equals("loginmod") || name.equals("qlogin")) || !(sender instanceof @SOURCE@)) return 0;
         @SOURCE@ source = (@SOURCE@) sender;
         if (source.@ENTITY@() != null || !(@PRIVILEGED@)) return 0;
-        return Gate.console(args);
+        return ModGate.console(args);
     }
 
     @Unique private static <S> void qlogin$register(CommandDispatcher<S> dispatcher) {
-        for (String name : new String[]{"login","l","log","register","reg","logout","changepassword","cpw","changepw","loginmod"}) {
+        for (String name : new String[]{"login","l","log","register","reg","logout","changepassword","cpw","changepw","loginmod","qlogin","recover","account"}) {
             if (dispatcher.getRoot().getChild(name) != null) continue;
             dispatcher.register(LiteralArgumentBuilder.<S>literal(name).executes(ctx -> qlogin$console(ctx.getSource(),name,""))
                 .then(RequiredArgumentBuilder.<S,String>argument("args",StringArgumentType.greedyString())

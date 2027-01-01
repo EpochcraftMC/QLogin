@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a problem with QLogin or the authentication library.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Remove passwords, tokens, IP addresses and player identifiers.
+        Keep account databases and unredacted server logs private.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Affected platform
+      options:
+        - Core library
+        - Fabric
+        - Quilt
+        - Forge
+        - NeoForge
+        - Paper or Spigot
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: QLogin version or commit
+      placeholder: Release number, JAR filename or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include your Java version, operating system and any relevant server and loader versions.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Give the shortest sequence that reproduces the problem with a test account.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log excerpt
+      description: Paste only the lines needed to understand the error. Remove sensitive information first.
+      render: text

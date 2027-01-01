@@ -62,5 +62,6 @@ import com.mojang.brigadier.arguments.StringArgumentType;'''
         'ADMIN': 'p.func_70003_b(4,"loginmod")' if classic else 'p.func_195051_bN().func_197034_c(4)',
         'UUID': ', new UUID(0L,0L)' if v >= (1,16) else '',
         'KICK': 'func_147360_c(line)' if v < (1,12) else 'func_194028_b(new '+text+'(line))',
-        'POSITION': ','.join('player.'+k for k in fields), 'X': 'player.' + fields[0], 'Z': 'player.' + fields[2],
+        'TITLE': 'net.minecraft.network.play.server.' + ('SPacketTitle' if v < (1,14) else 'STitlePacket'),
+        'Y': 'player.' + fields[1], 'POSITION': ','.join('player.'+k for k in fields), 'X': 'player.' + fields[0], 'Z': 'player.' + fields[2],
     })

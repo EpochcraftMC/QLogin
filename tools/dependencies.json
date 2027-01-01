@@ -1079,9 +1079,9 @@
     "https://maven.quiltmc.org/repository/release/org/quiltmc/quilt-loader/0.30.2/quilt-loader-0.30.2.jar",
     "273033b1e92793e87f4800b02c6f3d8a89e14cbb71a8087a1f008837f24ab945"
   ],
-  "deps/sqlite.jar": [
-    "https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.43.0.0/sqlite-jdbc-3.43.0.0.jar",
-    "50524b16b649fb03f81df6e61dec69911b8849e6943c61b85faa24e49bfd98fc"
+  "deps/sqlite-3.55.0.0.jar": [
+    "https://repo.maven.apache.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar",
+    "e3c658125a6faf6399baa84bb4418c739f4eab8266be9648c0c1a0df97ec2c0f"
   ],
   "deps/tiny.jar": [
     "https://maven.fabricmc.net/net/fabricmc/tiny-remapper/0.14.0/tiny-remapper-0.14.0-fat.jar",

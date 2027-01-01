@@ -55,7 +55,7 @@ def bundle(mc, paper, output):
                 with ZipFile(io.BytesIO(data)) as jar:
                     names = jar.namelist()
                     main = 'paper/QLoginPaper' if loader == 'paper' else 'LoginMod'
-                    if 'top/chenray/qlogin/' + main + '.class' not in names or 'org/sqlite/JDBC.class' not in names:
+                    if 'epochcraft/cn/qlogin/' + main + '.class' not in names or 'org/sqlite/JDBC.class' not in names:
                         raise ValueError('Incomplete jar: ' + name)
                     if any(n.startswith(('dev/qlogincheck/', 'net/minecraft/', 'com/mojang/')) for n in names):
                         raise ValueError('Unexpected test or game classes in ' + name)

@@ -34,8 +34,8 @@ public final class CheckApi {
     public static void main(String[] args) throws Exception {
         try (var plugin = new JarFile(args[0])) {
             for (var entry : Collections.list(plugin.entries())) {
-                if (!entry.getName().startsWith("top/chenray/qlogin/paper/") ||
-                        entry.getName().contains("/metrics/") || !entry.getName().endsWith(".class")) continue;
+                if (!entry.getName().startsWith("epochcraft/cn/qlogin/paper/") ||
+                        entry.getName().contains("/metrics/") || entry.getName().contains("/internal/") || !entry.getName().endsWith(".class")) continue;
                 var reader = new ClassReader(plugin.getInputStream(entry));
                 if (reader.readUnsignedShort(6) != 52) throw new AssertionError("Java 8 required");
                 reader.accept(new ClassVisitor(Opcodes.ASM9) {

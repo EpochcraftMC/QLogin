@@ -1,18 +1,55 @@
-package top.chenray.qlogin.paper.listener;
+package epochcraft.cn.qlogin.paper.listener;
 
-import top.chenray.qlogin.paper.PasswordHasher;
+import epochcraft.cn.qlogin.Gate;
+import epochcraft.cn.qlogin.api.LoginEvent;
+import epochcraft.cn.qlogin.api.QLoginApi;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.TimeUnit;
 
+/** Runs against the actual shaded plugin and private temporary SQLite database. */
 public final class PaperTest {
-    public static void main(String[] args) {
-        for (String label : new String[]{"login","l","log","register","reg"}) {
-            if (PlayerListener.preLoginCommand(label) == null) throw new AssertionError(label);
+    private static void check(boolean ok) {
+        if (!ok) throw new AssertionError();
+    }
+    public static void main(String[] args) throws Exception {
+        Path dir = Paths.get(args[0]);
+        for (String label : new String[]{"login","l","log","register","reg","recover"}) {
+            check(Gate.allowed(label));
         }
-        for (String label : new String[]{"loginmod","logout","changepassword","help","", "loginextra","/"}) {
-            if (PlayerListener.preLoginCommand(label) != null) throw new AssertionError(label);
+        for (String label : new String[]{"qlogin","loginmod","logout","changepassword","help","",
+                "loginextra","/","account","minecraft:login"}) {
+            check(!Gate.allowed(label));
         }
-        String stored = PasswordHasher.createPasswordHash("sample");
-        if (!PasswordHasher.verifyPassword("sample", stored)) throw new AssertionError();
-        if (PasswordHasher.verifyPassword("incorrect", stored)) throw new AssertionError();
-        System.out.println("PASS Paper command policy and stored password compatibility");
+        UUID id = UUID.randomUUID();
+        List<LoginEvent> events = new ArrayList<>();
+        List<String> kicks = new ArrayList<>();
+        try (Gate gate = new Gate(dir)) {
+            QLoginApi api = gate;
+            api.onLogin(events::add);
+            Gate.Session session = gate.connect(id, "Alex", "192.0.2.8");
+            check(session.command("/qlogin status", true) && session.locked());
+            check(session.command("/reg paper-test paper-test", false));
+            gate.console("status").get(30, TimeUnit.SECONDS);
+            check(session.locked());
+            session.tick(s -> {}, kicks::add);
+            check(events.size() == 1 && api.isAuthenticated(id) && !session.locked());
+            check(session.command("/logout", false) && session.locked());
+            check(session.command("help", true));
+            session.close();
+        }
+        try (Gate gate = new Gate(dir)) {
+            Gate.Session session = gate.connect(id, "Alex", "192.0.2.8");
+            check(session.command("/login paper-test", false));
+            gate.console("status").get(30, TimeUnit.SECONDS);
+            session.tick(s -> {}, kicks::add);
+            check(!session.locked() && kicks.isEmpty());
+        }
+        check(Files.exists(dir.resolve("lang/zh_cn.json")));
+        System.out.println("PASS Paper command policy, SQLite, login event, logout and persisted password");
     }
 }

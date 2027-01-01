@@ -1,192 +1,181 @@
-minecraft,loader,build_dependency,mapping,game_java,jar_target_java,version,ci_build,ci_checks,loader_prelaunch,additional_local_checks,fml_mixin,file,legacy_branch,ci_job,contents_sha256
-1.8,Forge,1.8-11.14.4.1577,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.8.jar,v1.8-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825749,b0d11d5f68ed12f7d64bb5a3ffa0e40de53d5af36f36b6754b40c560f63437bf
-1.8.8,Forge,1.8.8-11.15.0.1655,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.8.8.jar,v1.8.8-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825876,f1f65d76bbcc4de38e8ff2dc29b2fcd9aef00eeeec8a643abcdbdec5d24dcb6b
-1.8.9,Forge,1.8.9-11.15.1.2318-1.8.9,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.8.9.jar,v1.8.9-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825673,b21dd71b355df691aa661c9dd00aff01e4143d830c040cef09081f142bb30b69
-1.9,Forge,1.9-12.16.1.1938-1.9.0,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.9.jar,v1.9-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825669,75560b8a43af8397c841c1f5c6f18283ddd62f5dc8833a6f699bc0392eed93cc
-1.9.4,Forge,1.9.4-12.17.0.2317-1.9.4,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.9.4.jar,v1.9.4-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825705,f85f545e7d5f2d98cdd5fdfb609e668cbbd63f9cde896e595b927f2eb03184db
-1.10,Forge,1.10-12.18.0.2000-1.10.0,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.10.jar,v1.10-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825756,0b1e8d4e4ce05532ebd361500367c719b5d8ceee4cda132dbbc134f1df07baa2
-1.10.2,Forge,1.10.2-12.18.3.2511,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.10.2.jar,v1.10.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825670,b009d37d895d318e6256f03340248aca033e7cb042de62a38a59062d6282a44c
-1.11,Forge,1.11-13.19.1.2199,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.11.jar,v1.11-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825833,63389597e09ad83674d10932e8c72c88b37c8b49af9cd2cc426b7070f34894e2
-1.11.2,Forge,1.11.2-13.20.1.2588,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.11.2.jar,v1.11.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825820,079757f7f7d53bfd81ac22f58cda9909cb5d35460281215cfebe6a7ac3a469eb
-1.12,Forge,1.12-14.21.1.2443,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.12.jar,v1.12-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825761,09097f000d588d7c634d7be960281047ebe40a3d076b8dfb57fc184298b365f0
-1.12.1,Forge,1.12.1-14.22.1.2485,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.12.1.jar,v1.12.1-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825792,c3c7c5cd383591ee5f69479ae2dbc03fe289c2384f04a19d1ebec229316204bc
-1.12.2,Fabric,0.20.1,Legacy Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.12.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825890,5971a4e39dad68ae3055fae239cd5ad28f81377acf4a3c9b69c59a951a36ae72
-1.12.2,Quilt,0.30.2,Ornithe Calamus,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.12.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825783,babe20ee315d7d8fe82692097e32476ab32535364b0bbbd137fa1ae8bb23bc7e
-1.12.2,Forge,1.12.2-14.23.5.2864,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite | auth regression on Java 8,,QLogin-1.1.0-forge-1.12.2.jar,v1.12.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825835,9b4046f4fed5569cd0c89b04968b24bac6f9d1090228a76f27e412ebe82d52b2
-1.13,Fabric,0.20.1,Ornithe Calamus,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.13.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826028,65ce5aa1c0324097932bf6c00787ce7229cf14a5047c960f357e66883e6fb353
-1.13,Quilt,0.30.2,Ornithe Calamus,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.13.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826003,ac061448b18566481693e2114999c93e74be94cef98ee512750c352de7a119c8
-1.13.1,Fabric,0.20.1,Ornithe Calamus,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.13.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826012,8a8485b795a8d33bd2796d9f07cff777c852618a33e72cc9803b307490f37c4d
-1.13.1,Quilt,0.30.2,Ornithe Calamus,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.13.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826041,8db6bcc48e69d9ce8a3ca51d0cb5b9e37f2dfcc5afbfc2be2a8e00644f648a6e
-1.13.2,Fabric,0.20.1,Legacy Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.13.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826010,342f19cee9e0d07568e03c9943f90159f80f5e978ab38f7cb7fc1b20114a7b1b
-1.13.2,Quilt,0.30.2,Ornithe Calamus,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.13.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825949,247c4d453443d246beec8ade8ff1dc7baa1f85ee3f4cdbfdfd5fbbb2e23580b9
-1.13.2,Forge,1.13.2-25.0.223,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.13.2.jar,v1.13.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825930,40b5bf74464a033c33deefaaa8fd470037c26fb79843dbb6f05c8bc8f2ee99e2
-1.14,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.14.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826031,e0d8338d07dde84a19d7973df3c6daeef45638303ac421975bea4ea13206f568
-1.14,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.14.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905825956,0f7b59ae25360aafe323d46a0d5f82c65eed172d3e223aa27e9f4646c2f77804
-1.14.1,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.14.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826142,a0af7473ce75dac32d3f1c22b62d52d99e3be4ea52107ec5464df0b554de1c2d
-1.14.1,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.14.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826066,7dd84c7bc887b3a50ffdcc1c5a27090ce1d8843a1af3f1113ff340aeec64f399
-1.14.2,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.14.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905826068,5cc9da3c4d5186daec4c352181e9cfaa542c4d8dc85ee419629c06b4c59768f1
-1.14.2,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.14.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828471,ed06d2d6eac3ad7f62281f13b218dce53b231b3e1b6ee253fc2baef9c2cd972e
-1.14.2,Forge,1.14.2-26.0.63,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.14.2.jar,v1.14.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828363,42eff132d8dda51e1350be6202391c7aba0d9fa4af5ce64107273a1de7bd7e9e
-1.14.3,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.14.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828525,09589ffb3bc030492a50f15bb4c1ae7d81dc650ed7157d29e76a8695a83c016a
-1.14.3,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.14.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828586,dbb38f425c1ccf9e81ef48b3b8b0f66d4f902e506a8f494161cf4179a6486a33
-1.14.3,Forge,1.14.3-27.0.60,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.14.3.jar,v1.14.3-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828578,7e2a07aacb81113272472458dbd9a855e8eec7bf97f7365de562650cc67a6469
-1.14.4,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.14.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828569,ae55691c691ce56ef5f98f85de44a87511e757712238a7b7ae989772b8699902
-1.14.4,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.14.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828609,d79881b7f5d7767dc16b6f9d71adc1eb606dd30acd8cbd1f7a9e8d67d345926b
-1.14.4,Forge,1.14.4-28.2.30,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.14.4.jar,v1.14.4-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828813,1094b9aa7a2943fff67b3f62b7ee55bd8a544e2b095db9663dfc9d64bbbb2975
-1.15,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.15.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828806,2a54cc9ea9de5cefb0cfb4366ccd75c888ba07a1774f76d3a062f2469983591a
-1.15,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.15.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905828974,1a45bab5782a7ba1984d6750232e40ed2d592bb645997ed0aa5b121f7f3f11b0
-1.15,Forge,1.15-29.0.4,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.15.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830277,b4994ff68d5e748699e018a3b2500f4545c003f17ff7e0bbd8bf6a3d7ac79d7c
-1.15.1,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.15.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830394,6b11ba33a913993fc5d2f4a2e5c0ed9ef0d71f55febe91ae3a63960a74da6850
-1.15.1,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.15.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830422,e26e71ca8fb8c909d18307a32c64576c82117f8ba480f923a9b0b29062aee618
-1.15.1,Forge,1.15.1-30.0.51,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.15.1.jar,v1.15.1-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830569,e8c3e642cdbfff6cc10dfa047f9fdc8caf480155480e37751fdd21c92b110ce4
-1.15.2,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.15.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830663,122c5faa7445bc4d7e3ef34ba5620cd448d2f1e5dbb9789469f7b101ab2ff8a9
-1.15.2,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.15.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830544,23a6240bcf40ab0e9aae4e31413f46b02d443ffbd285793527adc715866a0514
-1.15.2,Forge,1.15.2-31.2.62,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.15.2.jar,v1.15.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830570,2d4eaa580eb0eeffb3c7297baeb5eedd1df7d3a38089c7858289f1e2cee81f52
-1.16,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.16.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830786,583b58c9241425575bcddb40f3a9ebae4cd4b8b95383f76b9b0197c9af3b8818
-1.16,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.16.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830743,191d170219d9bc9faa2da9359ada8210dbbeb7861126aea4d6d1164ead53a020
-1.16.1,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.16.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905830895,9e1bc857073f203a1ab8ad4d4b42bde11c87e745d57559848b43337ec2af479c
-1.16.1,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.16.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905832272,5b9e259597498085649e25b18f112af5620ab5d75d42763a548cee266b78a428
-1.16.1,Forge,1.16.1-32.0.108,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.16.1.jar,v1.16.1-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905832507,a56489ff7dbd8c4a51b623421980459c091cfbee7c0343d326f548b9ea7dc7b5
-1.16.2,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.16.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905832630,4f84a9354149054f7d328e5dfc5a0ca401dd6a49c172d913bde85dc3b785a046
-1.16.2,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.16.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905832669,1e3ab8bf74cb8be357db264cc084df8bb7c51f68c2e01d1ba6689ae01e2c4f55
-1.16.2,Forge,1.16.2-33.0.61,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.16.2.jar,v1.16.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905832715,75008e14d492200cf96f975dc47c70d0ce4727020318bb021f0947f5abb5a70c
-1.16.3,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.16.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905832829,58a4ac31cb1cd74c0c96e6ef83b1c99491fbf71d5b6eb219d9d38346a123d1e4
-1.16.3,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.16.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905833061,b3c252b03a349edef69bf6cd712f2ecaec5d465527080cefaafd2d240c268e43
-1.16.3,Forge,1.16.3-34.1.42,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.16.3.jar,v1.16.3-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905833126,0fa63059ca70a8b7450a47ca1f5a5970307251c65318a8b4acd1d3f6c476270d
-1.16.4,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.16.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905833049,2177b4b032e5984f75b8507d4f28f4f0a51a53b2da6b04b7691e20d3c17cac8e
-1.16.4,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.16.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905833172,46b38fdf31ead2b4ea2784606f69677a4f6b121cbfbe7cca2b2602296be8d481
-1.16.4,Forge,1.16.4-35.1.37,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.16.4.jar,v1.16.4-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905834399,0d7cb687edf6f2331c0fdcd39458df726ccc085e522e06cb3b2f60d22930a545
-1.16.5,Fabric,0.20.1,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.16.5.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163909621536,5907fbfb2cab193b9a1ead8c045e2b699226e9f433eab7e18c04381df37e1de5
-1.16.5,Quilt,0.30.2,Fabric Intermediary,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.16.5.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905834598,ad83e46860e2be2ee3ab95add0ff29644625494479d4f1b527c88a66853028a5
-1.16.5,Forge,1.16.5-36.2.42,MCP SRG,8,8,1.1.0,success,auth + commands + 2 SQLite schemas,not tested,Java 8 class + event signatures + SQLite,,QLogin-1.1.0-forge-1.16.5.jar,v1.16.5-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905834716,4bcd24017dcbde389a9136163156b0e8cc6a8a448e43a358f9f5dcdb0efdbcd2
-1.17,Fabric,0.20.1,Fabric Intermediary,16,16,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.17.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905834731,1a2edb0aee4690bd49c51a99bf6bfb4201400e6a30a83e1927ab8798326d7456
-1.17,Quilt,0.30.2,Fabric Intermediary,16,16,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.17.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905834711,70bbde21f8b4a44de5ff74936047e5ad4f754ff9b3d4de98fb9afcc88600d371
-1.17.1,Fabric,0.20.1,Fabric Intermediary,16,16,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.17.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905834866,61b92ba426c07d08cf7e02a3615cf7518f231ba4d103b9101a66999a295fad1e
-1.17.1,Quilt,0.30.2,Fabric Intermediary,16,16,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.17.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905835019,8a29416672d016fe9431d11b410433a5cfc4bd337f03178585ed79bb4db24b56
-1.17.1,Forge,1.17.1-37.1.1,Mojang classes + SRG members,16,16,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,auth regression on Java 16,mixin-0.8.4,QLogin-1.1.0-forge-1.17.1.jar,v1.17.1-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905835024,a50b34d452072a6747c4c8e846b78037be87317ceed05c421f120630917a49e4
-1.18,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.18.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905835092,f518787b3fef690621f87bbc646c6a861be5dba29bb7a74609a2f9d973572e52
-1.18,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.18.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905836272,3136baa346c945867890eb0691bbbda88294731271368b3fa6b90d8ef85306ab
-1.18,Forge,1.18-38.0.17,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.18.jar,v1.18-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905836646,04805b0e35696609b8b5fcc5082864fac9243d7e1d6abe07b97b280255080ee7
-1.18.1,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.18.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905836933,9deb55c12e0759562fea2e0c18484f0298c96486a68be46ecd35b353c261c73a
-1.18.1,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.18.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905836953,6e57da47d6b8c50e11055bc78f8c4b0c5f32719254514efa5efb7733485cd53b
-1.18.1,Forge,1.18.1-39.1.2,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.18.1.jar,v1.18.1-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905836994,c8d4f7e2799c0d0cdd7c17b03d3380f527e80912700a7fb87b684d989704f2c1
-1.18.2,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.18.2.jar,v1.18.2-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905837057,0e7bf52829d0668f6b84d30f68a77b4a89c5a367cfaec43591bbc0f66cb98ce4
-1.18.2,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.18.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905837042,92c4b8f2b3c138b9b49b15f0744a5a18edbb275fb0f278ab29cfd4b3235171a5
-1.18.2,Forge,1.18.2-40.3.12,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.18.2.jar,v1.18.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905837387,048b7cf460bfffa3c35ee7a507dee2cb3b3e8559c6e6ddb3d444fe840bb76205
-1.19,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.19.jar,v1.19-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905837542,72248ff91fe1c00d5b0c0ed24f8db1dd51d717f312678e23a3347f9043056452
-1.19,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.19.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905837495,39a1a7ab33c025def2fe846cda6ecacc5041ae8568a4bb38c187458be40f1945
-1.19,Forge,1.19-41.1.0,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.19.jar,v1.19-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905838304,887e8185bbfaee06722fd3b3ea62d660de5cf25631801664582198d613ecb05d
-1.19.1,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.19.1.jar,v1.19.1-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905839003,bb28d024ec3246261888a15bd3ef111bea910d32d518c6e1fd9611ab04b2f887
-1.19.1,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.19.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905839200,dc45e7e3f0fdccfdafb20a5e538c1b3ec177c60e3ec5c03e525314f5db1a7a90
-1.19.1,Forge,1.19.1-42.0.9,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.19.1.jar,v1.19.1-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905839485,acce5b2babbc264cd2a97117ff9d4dec3407ebefb26cf2650138744b9db626d6
-1.19.2,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.19.2.jar,v1.19.2-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905839373,52182c2d2017f5949da5b49705f5954a217c11fbffc44f37d8753dbcac606176
-1.19.2,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.19.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905839438,45545b9f0a2dbe53ec9bdec8d16ed824df4ab40dd9853731cdfdd1d0df126eb5
-1.19.2,Forge,1.19.2-43.5.2,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.19.2.jar,v1.19.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905839410,b147ed4bc028a70e5f7f576dc213403b23e71f75490bc983e12e3f61a2f5e9e8
-1.19.3,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.19.3.jar,v1.19.3-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905840192,68c3c3f803fbc97da1674bdfd750642f107be03abc8223d9741eed0e47e46f79
-1.19.3,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.19.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905840432,1faddd477a2629532111fa1b2c448ca43b36b9a42bd7d13a3abadc108cc8c848
-1.19.3,Forge,1.19.3-44.1.23,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.19.3.jar,v1.19.3-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905840497,f3af4696ccd2e122ba1d2a27cfaf9ae0192e5b20a1c85d2afe89b925b634a738
-1.19.4,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.19.4.jar,v1.19.4-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905840623,db20e8a13bc16979c9b641b27f433499f836b17e2752198b98f76c9f4ce86139
-1.19.4,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.19.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905841142,89ad326e9c930135f912d06ccf90c338d6b8f65f74d5f587a591c29f36d613e8
-1.19.4,Forge,1.19.4-45.4.5,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.19.4.jar,v1.19.4-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905841302,1702a9b9a933a3adf8347974db3b520d6bab72936a8a9f8aa9e3d087da036d95
-1.20,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.20.jar,v1.20-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905841576,06975cb46c25feeb5a883f06e1e3485d56b84109dcec0b06d3b6f5a9c48caae0
-1.20,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.20.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905841803,bd42fd605f89d689a20aaa4dca566ba44ff2820ae324c948a484cf9425d0fc8c
-1.20,Forge,1.20-46.0.14,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.20.jar,v1.20-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905841664,54fa93882be683becb8237ea624fff04996052a53594ce75e62dc202b3447360
-1.20.1,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.20.1.jar,v1.20.1-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905841932,3ee597b121987ab865f78bbeb75fc1e4e97541e3976ca6cd022bea66379152c8
-1.20.1,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.20.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905842204,ad171b89b7fda553295b55c9c6edd23e3786df3f3a7274e1d60e5e4b1529237d
-1.20.1,Forge,1.20.1-47.4.32,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.20.1.jar,v1.20.1-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905842322,08f86a586deb7e231139936c190c82054d602ddb3e7b632e4fee6bbe533e56bd
-1.20.1,NeoForge,1.20.1-47.1.106,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,auth regression on Java 17,mixin-0.8.5,QLogin-1.1.0-neoforge-1.20.1.jar,v1.20.1-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905842455,3972e77007903cbb382ab37d8834aca2717f1e383e86ce1c7fe4ff9a9e78f619
-1.20.2,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.20.2.jar,v1.20.2-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905842594,71379f7b4e6a3b0b3b37479ca2226ab1e00061d955872425caf8f179649d8acc
-1.20.2,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.20.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905843012,bc4e2638bb8512ae6b6cbcd68d0e325c4e94f714acfbdd4c905b549df4b7dcef
-1.20.2,Forge,1.20.2-48.1.0,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.20.2.jar,v1.20.2-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905843201,01b65c89d0a189b0852fe1e1e77c38e36f7ad731c0418d0d5077e081b8b0e425
-1.20.2,NeoForge,20.2.93,Mojang,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-neoforge-1.20.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905843623,68d827530621aeffbb0b71ce6749cc7cf08aa258b06ebd45d53ceef83c1a1887
-1.20.3,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.20.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905844081,df89a0d25ea2a64b12c01f09bcc862a77b555ee90898e3a84b8a3cd9c2a45272
-1.20.3,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.20.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905844121,26ae1b77ee092b17e4d886f1e60f326fc801176a84105d9276baea51eea6efca
-1.20.3,Forge,1.20.3-49.0.2,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.20.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905844254,9f049e99399db5fa3a28e156ad8dfa25214fad343660d7aee4e1a0e44c80714e
-1.20.3,NeoForge,20.3.8-beta,Mojang,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-neoforge-1.20.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905844483,c2b85a755b296332eeeec1f6f6ebd5d79df1aada5a54e0cb14c8f90313383473
-1.20.4,Fabric,0.20.1,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.20.4.jar,v1.20.4-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905844648,a64452b95c9c1d42807231ad420eb323072d36ee8f6cdd75a9b3bd6730340529
-1.20.4,Quilt,0.30.2,Fabric Intermediary,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.20.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905844760,d940d0a093c2b295e35ba13a473fe10a1302097ada45ddfe644ef9eb9c3e9884
-1.20.4,Forge,1.20.4-49.2.13,Mojang classes + SRG members,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.20.4.jar,v1.20.4-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905844967,96741f5b7def2187ac9f3b1e6043599bade7de71949ea05dfa90d91bee37ddf5
-1.20.4,NeoForge,20.4.253,Mojang,17,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.13.4+mixin.0.8.5,QLogin-1.1.0-neoforge-1.20.4.jar,v1.20.4-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905845240,f6ab8559d9739d76237cc222c8a85158f7d4bd86f59a240180fe4d810f0c7b07
-1.20.5,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.20.5.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905845402,eaec8ae88352a3ab4790b7b1d49a8f3bb2631f4e61ca97d0386828673aa15ba9
-1.20.5,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.20.5.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905845818,0e061d9d853c0c6bc89b2711713e4206624050c404484f9ba88f9816050af45e
-1.20.5,NeoForge,20.5.21-beta,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.13.1+mixin.0.8.5,QLogin-1.1.0-neoforge-1.20.5.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905846274,58dfda2c1b7cf98ce87ba87df077e12bd9e9122d0a21cf47f83bc496cfbdbfe7
-1.20.6,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.20.6.jar,v1.20.6-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905846351,8f3f7808ff7e611f257411942b0faf5cb7b636069b62fb279abe5276d7dbaa12
-1.20.6,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.20.6.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905846359,a174020599cfb3b6e9feccaa1461f8baf45f2738f5ba353e02314d1a12243fcc
-1.20.6,Forge,1.20.6-50.2.17,Mojang,21,17,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.5,QLogin-1.1.0-forge-1.20.6.jar,v1.20.6-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905846626,2b540e5857e554e873e608fe2a45c40d2a704c4f63db3f43e2c992956390dff3
-1.20.6,NeoForge,20.6.144,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.13.4+mixin.0.8.5,QLogin-1.1.0-neoforge-1.20.6.jar,v1.20.6-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905846856,a4adf8b66eb1fd0ad547be80c6d5d2ac5af9bde7bd8678639acd7364f9ec0b18
-1.21,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.jar,v1.21-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905846817,dd729d02080e5c5d0b2fd0ee8181e919d446e75bafe3db9ca3da6b3fe290a516
-1.21,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905846935,12416d007d9ab2de64d239a590f398694d5cf1ccf87e902ef094d8aa54968861
-1.21,Forge,1.21-51.0.33,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.jar,v1.21-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905847369,9d911cf491b39ab0a4e96526ac9c96dbcc128e8e3f5708e14a59fb57ee2fb5c4
-1.21,NeoForge,21.0.167,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.14.0+mixin.0.8.6,QLogin-1.1.0-neoforge-1.21.jar,v1.21-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905847430,5d9866c844465c99c55f59bac297edd7d0f51c8c2279b87ddb5c47995d2f4981
-1.21.1,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.1.jar,v1.21.1-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905847712,38d5360864c498328ec87114bfad69b2f80005ec8e0700c5679e63ffa1275190
-1.21.1,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,auth regression on Java 21,,QLogin-1.1.0-quilt-1.21.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905848227,7906b639cd80ad744f43805aa865a655094743fa6a342ed8e55bb0af8692db5a
-1.21.1,Forge,1.21.1-52.1.24,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.1.jar,v1.21.1-forge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905848387,95f54040ad4a86968fa31aca67880c59b0c8e911eea2ff95c82cd06237bb169a
-1.21.1,NeoForge,21.1.269,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.16.4+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.1.jar,v1.21.1-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905848369,dd009834d735244e7133a561df1337ab28beb1f94610d8ba93d529af8b1cb87c
-1.21.2,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905848606,4f7ab957c8a310580a4916e50fbf65e81b181af15835485f8adb402af702b3ff
-1.21.2,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905848732,7dd824918d30988380193198c3ccb661fe1d57b3a2a30a7b70860cd0e8456367
-1.21.2,NeoForge,21.2.1-beta,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.15.2+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905848988,faff1db646b1cc8dd160a5ee3078e9a5cc2d1bc45731c5f656e86f297cbfa547
-1.21.3,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905849026,203efc2de7db89673ee7ef822e6cc177d60188959bdad47b563926cb438cc270
-1.21.3,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905849427,8a2c09d4d6f8e0022948075b7b770c9c1b27d870520906f7c5825dfbd80b7233
-1.21.3,Forge,1.21.3-53.1.16,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905849629,4268d1dc64ae0d9cb3407ea101b300757c25150d358166836da09d60e4f17d63
-1.21.3,NeoForge,21.3.100,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.15.2+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905849793,72880a80514d1457701e1f6a3446e4e8e859769f5c157f87ff0f601b3b646cd1
-1.21.4,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905850475,b40f8430b1bacc7dcd0c2e5bf2c856a76d1dbd13f44d4a63c416cfda6f7ef56b
-1.21.4,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905850757,7539627cd65c321bd50222dc4a98446ea7256974fdba3b4fe52fd1b79452feab
-1.21.4,Forge,1.21.4-54.1.22,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905850912,a3be3fbee83682102beda00dca3ec1c2a99814fb728774d6e606c0100bc2ec28
-1.21.4,NeoForge,21.4.161,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.15.2+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.4.jar,v1.21.4-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905850917,4a78c4373d48dcc21e57f2f18ea02d9b0aba68c587a5d477ed185ec1c7ce4525
-1.21.5,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.5.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905851085,e7eaad239854d5766e6f2ead45270014a4148a102ab2250be873b1cb97c8260f
-1.21.5,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.5.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905851239,640af6047e07446283f05af9dff197f15f5bb6397187e392f97de38004be469a
-1.21.5,Forge,1.21.5-55.1.18,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.5.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905851397,ffd5b7f1283a557d9dcc15b211dca78c29655ed729abe42f6dc3b4a5e69b7578
-1.21.5,NeoForge,21.5.101,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.15.2+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.5.jar,v1.21.5-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905851445,93af546e549b33206fd32bd2ce493c23d2c436c0d7f76d889573062a9a3731ac
-1.21.6,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.6.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905851638,ac8a591b28fb3fbc78ce6012fbd773f4eabf62258590c41057bd472c80bbd9a3
-1.21.6,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.6.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905851925,dda6dd7cb3f23b709b01afb6818790b0889e7bdf17ef452ed099ce82e3fb15cd
-1.21.6,Forge,1.21.6-56.0.9,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.6.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905852348,100513c63381bff82584fd82e9def900d346a0fbfbc5527dfb002edd888261f6
-1.21.6,NeoForge,21.6.20-beta,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.15.2+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.6.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905852744,0ab012c204f45c22db7859d2a6d69a7154372296910a0963e214e53e4a7a70a5
-1.21.7,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.7.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905853009,92181fbb27730d120a27fdbdaaaffda1c0c42825259a2a6b24d42a3e49b8d414
-1.21.7,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.7.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905853120,53759f85c06624c336993f25b599b9343abfeed2d8f1cbfa542ade15dea4b287
-1.21.7,Forge,1.21.7-57.0.3,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.7.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905853269,73ef0f5251a8a9daa264f7f8b3a2c9baf218079a1dc0010cdc9fcb85e9998278
-1.21.7,NeoForge,21.7.25-beta,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.15.2+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.7.jar,v1.21.7-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905853301,991ee2b6b8d78a7a9375ec19ba78c45ac45accacbc9c3b0eb9f804db2fbb0f17
-1.21.8,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.8.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905853478,f6630e8a3013933eafa9abf8120fc68a52b8ff02e2f1e85e36113a8f944fb03e
-1.21.8,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.8.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905853637,4543607f13cb3ecae6da3f60e13490aee4b74ce1ca1c920601f6df53a3608477
-1.21.8,Forge,1.21.8-58.1.26,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.8.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905853787,d968afc507d6695927fd3baf2f95b6f78b1915645fa6f3cced9953f751772b0f
-1.21.8,NeoForge,21.8.57,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.15.2+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.8.jar,v1.21.8-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905853960,c2328c21c9c37a5211906b9e3f4bdbe73ddceb4f9576e0cde934ddcbf1e22b3a
-1.21.9,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.9.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905854272,4de4720a2952241269df9303b315097c014e545e3c0ef809bd4e658b3e4e3a8b
-1.21.9,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.9.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905854891,14200f338cf39260b20dd23fb03217daf10f707604d050a51b5bd09f3c6c242e
-1.21.9,Forge,1.21.9-59.0.5,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.9.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905855005,c598f89a1e434b84b573d2cf3392a7b565959424ffea885b1f53a653c61ca80a
-1.21.9,NeoForge,21.9.16-beta,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.16.4+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.9.jar,v1.21.9-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905855283,a90c88a345658444ccd13c95e0e2948a4962f40cca6cef9e4462b964e68cc238
-1.21.10,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.10.jar,v1.21.10-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905855419,2e673229de9b3575845fcb95f62d4557152940e94035a69959d61d371a8811f8
-1.21.10,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.10.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905855660,405d088f13159f1ad34a35890a4f616c0c9132459f2659872f8bc56c0b00f33d
-1.21.10,Forge,1.21.10-60.1.18,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.10.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905855620,fe6615ae0243e9f035aaa98cf3c134aed8bfb9a1ee60d6e86249372d9eb06e3c
-1.21.10,NeoForge,21.10.64,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.16.5+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.10.jar,v1.21.10-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905855880,5ee43c55bdd4a988c8da89e6a4f382f5bf78dd0643538345a7bbf908840e3de0
-1.21.11,Fabric,0.20.1,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-1.21.11.jar,v1.21.11-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905856111,c73cbe9d119a6e90862ced2970687977dedd2b1e0d1154ee31ea8e41f9090c06
-1.21.11,Quilt,0.30.2,Fabric Intermediary,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-1.21.11.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905856402,a1580a47760c5aa554e0a0c58396f97c5722cfd0ce1e2662536463d0e01e7f40
-1.21.11,Forge,1.21.11-61.2.7,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-1.21.11.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905856450,0266b55c9ee838a740619d7cc757c2c93770cacb9912cc8d1c672a781ef38a39
-1.21.11,NeoForge,21.11.48,Mojang,21,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.16.5+mixin.0.8.7,QLogin-1.1.0-neoforge-1.21.11.jar,v1.21.11-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905857150,1f7fe98805ada8cc966e2413f092dcd7f3da95a4d12cd0daed435c91424232f4
-26.1,Fabric,0.20.1,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-26.1.jar,v1.26.1-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905857220,748f119bb0ed4cb4bc2c63561ac0a5d5191749aae60f8d9c60e22d800675b217
-26.1,Quilt,0.30.2,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-26.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905857578,b92a33d89841dbb84f36b1aaa3ab2b21b91c3c251570eec521a0b2a816996d11
-26.1,Forge,26.1-62.0.9,Mojang,25,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-26.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905857736,cd06fad029587dbf1d2f1651c3e9ee8dd50d8b6b9677af99b630e774e9eeb800
-26.1,NeoForge,26.1.0.19-beta,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.17.0+mixin.0.8.7,QLogin-1.1.0-neoforge-26.1.jar,v1.26.1-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905857728,c0a936a8661a118097df3f8e161c16179501d3bc4112ef4f7d96667f8662082c
-26.1.1,Fabric,0.20.1,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-26.1.1.jar,v1.26.1.1-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905857687,0f08f617b1f33e5b35cc963df9a8c14df84391afae7c7eeb772df750fc73ebae
-26.1.1,Quilt,0.30.2,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-26.1.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905858031,53e7b723d75f98cdde48fcde7dc2d04603b1134d676020a67b6687ed3bb0e968
-26.1.1,Forge,26.1.1-63.0.2,Mojang,25,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-26.1.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905858171,85069308661339ae76696114bf484f83ec1fc62224265a14dfa054f91ebb2c7b
-26.1.1,NeoForge,26.1.1.15-beta,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.17.0+mixin.0.8.7,QLogin-1.1.0-neoforge-26.1.1.jar,v1.26.1.1-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905858478,022562a48dbe55cfd76c904498f21dc5a79ddf518321afbf21b43f1272cd10aa
-26.1.2,Fabric,0.20.1,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-26.1.2.jar,v1.26.1.2-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905858638,8113eb43af5f33a871f5656ed64633438a28c2cb39597c1d6188664a0896cc8d
-26.1.2,Quilt,0.30.2,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-26.1.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905859402,7aebc1286d28b8722371e1dd7ed505ea6c7c001b5134a5aebc3801e2e5f8762b
-26.1.2,Forge,26.1.2-64.1.9,Mojang,25,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-26.1.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905859521,cb649e7f97518ee72610ad87651909cd41d0ad3bd9091ac5e412e7d613531fe0
-26.1.2,NeoForge,26.1.2.130,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.17.4+mixin.0.8.7,QLogin-1.1.0-neoforge-26.1.2.jar,v1.26.1.2-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905859647,645b294c6880aa249d78c566d03f7bc243c5f00afa7d2edf347afe0edb331015
-26.2,Fabric,0.20.1,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-26.2.jar,v1.26.2-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905859774,98348e5ac8ee1df70187c1958863845ba4bf23e33280a2e62701533745831535
-26.2,Quilt,0.30.2,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-26.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905859788,e2445eccb4cc388418f79bf7f96d80b59b5b34d61c483c463c5e07c22494ba13
-26.2,Forge,26.2-65.1.11,Mojang,25,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-26.2.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905859898,7716e3bf3f6089cfa1f2279323aa55df84b45398a06759b4733b5f291679524e
-26.2,NeoForge,26.2.0.95,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.17.4+mixin.0.8.7,QLogin-1.1.0-neoforge-26.2.jar,v1.26.2-neoforge,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905860262,beb654560201facf74f154a3e7f73872c62dec995283abead2792ddfe3af4867
-26.3,Fabric,0.20.1,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-26.3.jar,v1.26.3-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905860319,84aca921f7df45a7c952a26917a50de1c7b38d6ef7860c70a2ed417675e7b1fe
-26.3,Quilt,0.30.2,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-26.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905860520,24631acb2b7348e20b33d5b1fec441d2629d573138747426a5737327c17d2c44
-26.3,Forge,26.3-66.1.14,Mojang,25,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-26.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163909622027,00635a22658ba90ff0cc490748d2c43b35060b793d8bc50189daa7b47642daea
-26.3,NeoForge,26.3.0.119,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.17.5+mixin.0.8.7,QLogin-1.1.0-neoforge-26.3.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905861573,52685b0b269c9165f551f4df25c02831b224cd060c858d721be32483cc54399f
-26.4,Fabric,0.20.1,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-fabric-26.4.jar,v1.26.4-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905861684,eea35aade27dab302bfbc67e70c29dec078bca29d8e377d84c7eb3cc96f55b8c
-26.4,Quilt,0.30.2,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-26.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905861941,191fd586edd463d10bb517653e5a5e3551446a3d6d300e0cd83006729c718d94
-26.4,Forge,26.4-67.0.8,Mojang,25,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-26.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905861958,50be376f8fb7adee73c7f8a81d49db7cdd2d358f8e85dfdbd10d9fa7e787fdb7
-26.4,NeoForge,26.4.0.34-beta,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.17.5+mixin.0.8.7,QLogin-1.1.0-neoforge-26.4.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905861861,ca8bbdfa4e4190a2e0843adac9c584ee8064d1b54ee094ec0a32eb0b6a87c1cb
-26.4.1,Fabric,0.20.1,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,auth regression on Java 25,,QLogin-1.1.0-fabric-26.4.1.jar,v1.26.4.1-fabric,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905861961,9f812f4b0209ee94b0af7191220db43b3b20848d19a936637af57a113d718118
-26.4.1,Quilt,0.30.2,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,CI pass,,,QLogin-1.1.0-quilt-26.4.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905862295,5ab588f0accb939cfae14e62fa86e2d4fe7409ae35a3e9804c1c4d472f37c48a
-26.4.1,Forge,26.4.1-68.0.4,Mojang,25,21,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,mixin-0.8.7,QLogin-1.1.0-forge-26.4.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905862491,f17659a37c2f3e13266153e0545ee75136393d06616db433fe94a6f11b7b1d89
-26.4.1,NeoForge,26.4.1.7-beta,Mojang,25,25,1.1.0,success,auth + commands + 2 SQLite schemas,local pass,,sponge-mixin-0.17.5+mixin.0.8.7,QLogin-1.1.0-neoforge-26.4.1.jar,,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905862711,b37b8b630fb4d2f6fa9362bd4be74552f4f5ceaadb07752c37cd4f8f75702869
-1.12.2-26.4.1,Paper,Spigot API 1.12.2-R0.1-SNAPSHOT,Bukkit API,server dependent,8,1.1.0,success,password + command allowlist + 53 APIs,not tested,Java 8 commands + passwords + SQLite,,QLogin-Paper-1.12.2-26.4.1-1.1.0.jar,paper-plugin,https://github.com/EpochcraftMC/QLogin/actions/runs/52940646667/job/163905729272,0aaebef4d7096508f53cc05b0b869173aa6586ecb90ce14cd5080cffe94d01ae
+minecraft,loader,build_dependency,mapping,game_java,version,file
+1.12.2,Fabric,0.20.1,Legacy Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.12.2.jar
+1.12.2,Quilt,0.30.2,Ornithe Calamus,8,1.2.0,QLogin-1.2.0-quilt-1.12.2.jar
+1.12.2,Forge,1.12.2-14.23.5.2864,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.12.2.jar
+1.13,Fabric,0.20.1,Ornithe Calamus,8,1.2.0,QLogin-1.2.0-fabric-1.13.jar
+1.13,Quilt,0.30.2,Ornithe Calamus,8,1.2.0,QLogin-1.2.0-quilt-1.13.jar
+1.13.1,Fabric,0.20.1,Ornithe Calamus,8,1.2.0,QLogin-1.2.0-fabric-1.13.1.jar
+1.13.1,Quilt,0.30.2,Ornithe Calamus,8,1.2.0,QLogin-1.2.0-quilt-1.13.1.jar
+1.13.2,Fabric,0.20.1,Legacy Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.13.2.jar
+1.13.2,Quilt,0.30.2,Ornithe Calamus,8,1.2.0,QLogin-1.2.0-quilt-1.13.2.jar
+1.13.2,Forge,1.13.2-25.0.223,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.13.2.jar
+1.14,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.14.jar
+1.14,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.14.jar
+1.14.1,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.14.1.jar
+1.14.1,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.14.1.jar
+1.14.2,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.14.2.jar
+1.14.2,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.14.2.jar
+1.14.2,Forge,1.14.2-26.0.63,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.14.2.jar
+1.14.3,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.14.3.jar
+1.14.3,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.14.3.jar
+1.14.3,Forge,1.14.3-27.0.60,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.14.3.jar
+1.14.4,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.14.4.jar
+1.14.4,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.14.4.jar
+1.14.4,Forge,1.14.4-28.2.30,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.14.4.jar
+1.15,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.15.jar
+1.15,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.15.jar
+1.15,Forge,1.15-29.0.4,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.15.jar
+1.15.1,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.15.1.jar
+1.15.1,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.15.1.jar
+1.15.1,Forge,1.15.1-30.0.51,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.15.1.jar
+1.15.2,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.15.2.jar
+1.15.2,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.15.2.jar
+1.15.2,Forge,1.15.2-31.2.62,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.15.2.jar
+1.16,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.16.jar
+1.16,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.16.jar
+1.16.1,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.16.1.jar
+1.16.1,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.16.1.jar
+1.16.1,Forge,1.16.1-32.0.108,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.16.1.jar
+1.16.2,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.16.2.jar
+1.16.2,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.16.2.jar
+1.16.2,Forge,1.16.2-33.0.61,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.16.2.jar
+1.16.3,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.16.3.jar
+1.16.3,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.16.3.jar
+1.16.3,Forge,1.16.3-34.1.42,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.16.3.jar
+1.16.4,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.16.4.jar
+1.16.4,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.16.4.jar
+1.16.4,Forge,1.16.4-35.1.37,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.16.4.jar
+1.16.5,Fabric,0.20.1,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-fabric-1.16.5.jar
+1.16.5,Quilt,0.30.2,Fabric Intermediary,8,1.2.0,QLogin-1.2.0-quilt-1.16.5.jar
+1.16.5,Forge,1.16.5-36.2.42,MCP SRG,8,1.2.0,QLogin-1.2.0-forge-1.16.5.jar
+1.17,Fabric,0.20.1,Fabric Intermediary,16,1.2.0,QLogin-1.2.0-fabric-1.17.jar
+1.17,Quilt,0.30.2,Fabric Intermediary,16,1.2.0,QLogin-1.2.0-quilt-1.17.jar
+1.17.1,Fabric,0.20.1,Fabric Intermediary,16,1.2.0,QLogin-1.2.0-fabric-1.17.1.jar
+1.17.1,Quilt,0.30.2,Fabric Intermediary,16,1.2.0,QLogin-1.2.0-quilt-1.17.1.jar
+1.17.1,Forge,1.17.1-37.1.1,Mojang classes + SRG members,16,1.2.0,QLogin-1.2.0-forge-1.17.1.jar
+1.18,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.18.jar
+1.18,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.18.jar
+1.18,Forge,1.18-38.0.17,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.18.jar
+1.18.1,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.18.1.jar
+1.18.1,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.18.1.jar
+1.18.1,Forge,1.18.1-39.1.2,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.18.1.jar
+1.18.2,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.18.2.jar
+1.18.2,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.18.2.jar
+1.18.2,Forge,1.18.2-40.3.12,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.18.2.jar
+1.19,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.19.jar
+1.19,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.19.jar
+1.19,Forge,1.19-41.1.0,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.19.jar
+1.19.1,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.19.1.jar
+1.19.1,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.19.1.jar
+1.19.1,Forge,1.19.1-42.0.9,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.19.1.jar
+1.19.2,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.19.2.jar
+1.19.2,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.19.2.jar
+1.19.2,Forge,1.19.2-43.5.2,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.19.2.jar
+1.19.3,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.19.3.jar
+1.19.3,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.19.3.jar
+1.19.3,Forge,1.19.3-44.1.23,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.19.3.jar
+1.19.4,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.19.4.jar
+1.19.4,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.19.4.jar
+1.19.4,Forge,1.19.4-45.4.5,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.19.4.jar
+1.20,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.20.jar
+1.20,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.20.jar
+1.20,Forge,1.20-46.0.14,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.20.jar
+1.20.1,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.20.1.jar
+1.20.1,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.20.1.jar
+1.20.1,Forge,1.20.1-47.4.32,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.20.1.jar
+1.20.1,NeoForge,1.20.1-47.1.106,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-neoforge-1.20.1.jar
+1.20.2,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.20.2.jar
+1.20.2,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.20.2.jar
+1.20.2,Forge,1.20.2-48.1.0,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.20.2.jar
+1.20.2,NeoForge,20.2.93,Mojang,17,1.2.0,QLogin-1.2.0-neoforge-1.20.2.jar
+1.20.3,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.20.3.jar
+1.20.3,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.20.3.jar
+1.20.3,Forge,1.20.3-49.0.2,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.20.3.jar
+1.20.3,NeoForge,20.3.8-beta,Mojang,17,1.2.0,QLogin-1.2.0-neoforge-1.20.3.jar
+1.20.4,Fabric,0.20.1,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-fabric-1.20.4.jar
+1.20.4,Quilt,0.30.2,Fabric Intermediary,17,1.2.0,QLogin-1.2.0-quilt-1.20.4.jar
+1.20.4,Forge,1.20.4-49.2.13,Mojang classes + SRG members,17,1.2.0,QLogin-1.2.0-forge-1.20.4.jar
+1.20.4,NeoForge,20.4.253,Mojang,17,1.2.0,QLogin-1.2.0-neoforge-1.20.4.jar
+1.20.5,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.20.5.jar
+1.20.5,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.20.5.jar
+1.20.5,NeoForge,20.5.21-beta,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.20.5.jar
+1.20.6,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.20.6.jar
+1.20.6,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.20.6.jar
+1.20.6,Forge,1.20.6-50.2.17,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.20.6.jar
+1.20.6,NeoForge,20.6.144,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.20.6.jar
+1.21,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.jar
+1.21,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.jar
+1.21,Forge,1.21-51.0.33,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.jar
+1.21,NeoForge,21.0.167,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.jar
+1.21.1,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.1.jar
+1.21.1,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.1.jar
+1.21.1,Forge,1.21.1-52.1.24,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.1.jar
+1.21.1,NeoForge,21.1.269,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.1.jar
+1.21.2,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.2.jar
+1.21.2,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.2.jar
+1.21.2,NeoForge,21.2.1-beta,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.2.jar
+1.21.3,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.3.jar
+1.21.3,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.3.jar
+1.21.3,Forge,1.21.3-53.1.16,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.3.jar
+1.21.3,NeoForge,21.3.100,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.3.jar
+1.21.4,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.4.jar
+1.21.4,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.4.jar
+1.21.4,Forge,1.21.4-54.1.22,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.4.jar
+1.21.4,NeoForge,21.4.161,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.4.jar
+1.21.5,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.5.jar
+1.21.5,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.5.jar
+1.21.5,Forge,1.21.5-55.1.18,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.5.jar
+1.21.5,NeoForge,21.5.101,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.5.jar
+1.21.6,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.6.jar
+1.21.6,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.6.jar
+1.21.6,Forge,1.21.6-56.0.9,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.6.jar
+1.21.6,NeoForge,21.6.20-beta,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.6.jar
+1.21.7,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.7.jar
+1.21.7,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.7.jar
+1.21.7,Forge,1.21.7-57.0.3,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.7.jar
+1.21.7,NeoForge,21.7.25-beta,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.7.jar
+1.21.8,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.8.jar
+1.21.8,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.8.jar
+1.21.8,Forge,1.21.8-58.1.26,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.8.jar
+1.21.8,NeoForge,21.8.57,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.8.jar
+1.21.9,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.9.jar
+1.21.9,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.9.jar
+1.21.9,Forge,1.21.9-59.0.5,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.9.jar
+1.21.9,NeoForge,21.9.16-beta,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.9.jar
+1.21.10,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.10.jar
+1.21.10,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.10.jar
+1.21.10,Forge,1.21.10-60.1.18,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.10.jar
+1.21.10,NeoForge,21.10.64,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.10.jar
+1.21.11,Fabric,0.20.1,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-fabric-1.21.11.jar
+1.21.11,Quilt,0.30.2,Fabric Intermediary,21,1.2.0,QLogin-1.2.0-quilt-1.21.11.jar
+1.21.11,Forge,1.21.11-61.2.7,Mojang,21,1.2.0,QLogin-1.2.0-forge-1.21.11.jar
+1.21.11,NeoForge,21.11.48,Mojang,21,1.2.0,QLogin-1.2.0-neoforge-1.21.11.jar
+26.1,Fabric,0.20.1,Mojang,25,1.2.0,QLogin-1.2.0-fabric-26.1.jar
+26.1,Quilt,0.30.2,Mojang,25,1.2.0,QLogin-1.2.0-quilt-26.1.jar
+26.1,Forge,26.1-62.0.9,Mojang,25,1.2.0,QLogin-1.2.0-forge-26.1.jar
+26.1,NeoForge,26.1.0.19-beta,Mojang,25,1.2.0,QLogin-1.2.0-neoforge-26.1.jar
+26.1.1,Fabric,0.20.1,Mojang,25,1.2.0,QLogin-1.2.0-fabric-26.1.1.jar
+26.1.1,Quilt,0.30.2,Mojang,25,1.2.0,QLogin-1.2.0-quilt-26.1.1.jar
+26.1.1,Forge,26.1.1-63.0.2,Mojang,25,1.2.0,QLogin-1.2.0-forge-26.1.1.jar
+26.1.1,NeoForge,26.1.1.15-beta,Mojang,25,1.2.0,QLogin-1.2.0-neoforge-26.1.1.jar
+26.1.2,Fabric,0.20.1,Mojang,25,1.2.0,QLogin-1.2.0-fabric-26.1.2.jar
+26.1.2,Quilt,0.30.2,Mojang,25,1.2.0,QLogin-1.2.0-quilt-26.1.2.jar
+26.1.2,Forge,26.1.2-64.1.9,Mojang,25,1.2.0,QLogin-1.2.0-forge-26.1.2.jar
+26.1.2,NeoForge,26.1.2.130,Mojang,25,1.2.0,QLogin-1.2.0-neoforge-26.1.2.jar
+26.2,Fabric,0.20.1,Mojang,25,1.2.0,QLogin-1.2.0-fabric-26.2.jar
+26.2,Quilt,0.30.2,Mojang,25,1.2.0,QLogin-1.2.0-quilt-26.2.jar
+26.2,Forge,26.2-65.1.11,Mojang,25,1.2.0,QLogin-1.2.0-forge-26.2.jar
+26.2,NeoForge,26.2.0.95,Mojang,25,1.2.0,QLogin-1.2.0-neoforge-26.2.jar
+26.3,Fabric,0.20.1,Mojang,25,1.2.0,QLogin-1.2.0-fabric-26.3.jar
+26.3,Quilt,0.30.2,Mojang,25,1.2.0,QLogin-1.2.0-quilt-26.3.jar
+26.3,Forge,26.3-66.1.14,Mojang,25,1.2.0,QLogin-1.2.0-forge-26.3.jar
+26.3,NeoForge,26.3.0.119,Mojang,25,1.2.0,QLogin-1.2.0-neoforge-26.3.jar
+26.4,Fabric,0.20.1,Mojang,25,1.2.0,QLogin-1.2.0-fabric-26.4.jar
+26.4,Quilt,0.30.2,Mojang,25,1.2.0,QLogin-1.2.0-quilt-26.4.jar
+26.4,Forge,26.4-67.0.8,Mojang,25,1.2.0,QLogin-1.2.0-forge-26.4.jar
+26.4,NeoForge,26.4.0.34-beta,Mojang,25,1.2.0,QLogin-1.2.0-neoforge-26.4.jar
+26.4.1,Fabric,0.20.1,Mojang,25,1.2.0,QLogin-1.2.0-fabric-26.4.1.jar
+26.4.1,Quilt,0.30.2,Mojang,25,1.2.0,QLogin-1.2.0-quilt-26.4.1.jar
+26.4.1,Forge,26.4.1-68.0.4,Mojang,25,1.2.0,QLogin-1.2.0-forge-26.4.1.jar
+26.4.1,NeoForge,26.4.1.7-beta,Mojang,25,1.2.0,QLogin-1.2.0-neoforge-26.4.1.jar
+1.12.2 - 26.4.1,Paper,Spigot API 1.12.2,Bukkit,8+ per server,1.2.0,QLogin-Paper-1.12.2-26.4.1-1.2.0.jar

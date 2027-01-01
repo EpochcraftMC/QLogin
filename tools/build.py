@@ -13,7 +13,7 @@ import mixins
 from prepare import INDEX, ROOT, JAVAC, JAVA_HOME, digest, libraries, prepare, resolve, version
 
 RELEASE = (ROOT / 'VERSION').read_text().strip()
-PKG = 'top/chenray/qlogin'
+PKG = 'epochcraft/cn/qlogin'
 FML_MIXINS = json.loads((ROOT / 'tools/fml-mixins.json').read_text(encoding='utf-8'))
 
 
@@ -57,7 +57,7 @@ def metadata(mc, loader, entry, mixin_names, bytecode):
     desc = f'Server-side login and registration for Minecraft {mc} ({loader})'
     if mixin_names:
         files['qlogin.mixins.json'] = json_bytes({
-            'required': True, 'package': 'top.chenray.qlogin.mixin', 'minVersion':'0.8',
+            'required': True, 'package': 'epochcraft.cn.qlogin.mixin', 'minVersion':'0.8',
             'compatibilityLevel': 'JAVA_' + str(bytecode),
             'server': sorted(mixin_names), 'injectors': {'defaultRequire': 1}
         })
@@ -65,13 +65,13 @@ def metadata(mc, loader, entry, mixin_names, bytecode):
         files['fabric.mod.json'] = json_bytes({
             'schemaVersion': 1, 'id':'qlogin', 'name':'QLogin', 'version':RELEASE, 'description':desc,
             'authors':['aqing'], 'license':'MIT', 'environment':'server',
-            'entrypoints':{'main':['top.chenray.qlogin.LoginMod']}, 'mixins':['qlogin.mixins.json'],
+            'entrypoints':{'main':['epochcraft.cn.qlogin.LoginMod']}, 'mixins':['qlogin.mixins.json'],
             'depends': {'minecraft': '='+mc, 'java':'>='+str(java_level(mc)), 'fabricloader':'>=0.14.0'}
         })
         if loader == 'quilt':
             files['quilt.mod.json'] = json_bytes({
                 'schema_version':1,
-                'quilt_loader':{'group':'top.chenray', 'id':'qlogin', 'version':RELEASE,
+                'quilt_loader':{'group':'epochcraft.cn', 'id':'qlogin', 'version':RELEASE,
                     'metadata':{'name':'QLogin','description':desc,'license':'MIT','contributors':{'aqing':'Owner'}},
                     'intermediate_mappings':'net.fabricmc:intermediary',
                     'depends':[{'id':'minecraft','versions':'='+mc},{'id':'quilt_loader','versions':'>=0.20.0'}]},
@@ -114,7 +114,7 @@ side="SERVER"
 
 
 def entrypoint(loader, mc):
-    header='package top.chenray.qlogin;\n'
+    header='package epochcraft.cn.qlogin;\n'
     if loader in ('fabric','quilt'):
         return header + '''public final class LoginMod implements net.fabricmc.api.ModInitializer {
     @Override public void onInitialize() {
@@ -141,7 +141,8 @@ def build(mc, loader):
     if classes.exists():
         shutil.rmtree(classes)
     classes.mkdir(parents=True)
-    sources = sorted((ROOT / 'src/main/java').rglob('*.java'))
+    sources = sorted(file for module in ('core', 'adapters/shared', 'adapters/mod')
+                     for file in (ROOT / module / 'src/main/java').rglob('*.java'))
     legacy = loader == 'forge' and version(mc) < (1,17)
     adapters = {} if legacy else mixins.generate(mapped,mc,loader)
     main = forge.generate(mc,RELEASE) if legacy else entrypoint(loader,mc)
@@ -160,11 +161,12 @@ def build(mc, loader):
                     '-proc:none','-Xlint:-options','--release',str(bytecode), '-cp',
                     os.pathsep.join(map(str,libs)), '-d', classes, *sources],check=True)
     files = metadata(mc, loader, entry, adapters.keys(), bytecode)
-    for root in (classes, ROOT / 'src/main/resources'):
+    for root in (classes, ROOT / 'core/src/main/resources'):
         for path in root.rglob('*'):
             if path.is_file():
-                files[path.relative_to(root).as_posix()] = path.read_bytes().replace(b'\r\n', b'\n') if path.suffix=='.json' else path.read_bytes()
-    sqlite = resolve('deps/sqlite.jar')
+                files[path.relative_to(root).as_posix()] = path.read_bytes().replace(b'\r\n', b'\n') if path.suffix in ('.json', '.md') else path.read_bytes()
+    files['META-INF/LICENSE-QLogin'] = (ROOT / 'LICENSE').read_bytes().replace(b'\r\n', b'\n')
+    sqlite = resolve('deps/sqlite-3.55.0.0.jar')
     dist = ROOT / 'dist'
     dist.mkdir(exist_ok=True)
     result = dist / f'QLogin-{RELEASE}-{loader}-{mc}.jar'
@@ -178,8 +180,9 @@ def build(mc, loader):
     with ZipFile(result) as z:
         assert z.testzip() is None
         assert len(z.namelist())==len(set(z.namelist()))
-        for name in [PKG+'/LoginMod.class',PKG+'/Gate.class',PKG+'/Accounts.class','org/sqlite/JDBC.class',
-                     'assets/qlogin/lang/zh_cn.json','assets/qlogin/lang/en_us.json',*files]:
+        for name in [PKG+'/LoginMod.class',PKG+'/Gate.class',PKG+'/Accounts.class',PKG+'/ModGate.class',
+                     PKG+'/api/QLoginApi.class',PKG+'/api/LoginEvent.class','org/sqlite/JDBC.class',
+                     'qlogin/zh_cn.json','qlogin/en_us.json',*files]:
             assert name in z.namelist(),name
         assert not any(n.startswith(('net/minecraft/', 'com/mojang/')) for n in z.namelist())
         # Compare class and resource contents even if the OS zlib versions differ.
