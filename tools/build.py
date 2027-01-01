@@ -167,6 +167,15 @@ def build(mc, loader):
                 files[path.relative_to(root).as_posix()] = path.read_bytes().replace(b'\r\n', b'\n') if path.suffix in ('.json', '.md') else path.read_bytes()
     files['META-INF/LICENSE-QLogin'] = (ROOT / 'LICENSE').read_bytes().replace(b'\r\n', b'\n')
     sqlite = resolve('deps/sqlite-3.55.0.0.jar')
+    if loader == 'quilt' and version(mc)[:2] == (1, 17):
+        asm = resolve('deps/tiny.jar')
+        subprocess.run([JAVA_HOME / 'java', '-XX:ActiveProcessorCount=2', '-cp', asm,
+                        ROOT / 'tools/DriverLogging.java', sqlite, output], check=True)
+        for path in (output / 'org/sqlite/util').glob('LoggerFactory*.class'):
+            files[path.relative_to(output).as_posix()] = path.read_bytes()
+        files['META-INF/QLogin-sqlite-logging.txt'] = (
+            b"QLogin relocates sqlite-jdbc's optional SLF4J references for Quilt 1.17.x.\n"
+            b"The JDBC driver uses its built-in JDK logging implementation.\n")
     dist = ROOT / 'dist'
     dist.mkdir(exist_ok=True)
     result = dist / f'QLogin-{RELEASE}-{loader}-{mc}.jar'
@@ -174,7 +183,7 @@ def build(mc, loader):
         for name in sorted(files, key=lambda n:(n!='META-INF/MANIFEST.MF',n)):
             put(z,name,files[name])
         for name in sorted(driver.namelist()):
-            if name.endswith('/') or not name.startswith(('org/sqlite/','META-INF/services/java.sql.Driver','META-INF/maven/org.xerial/')):
+            if name in files or name.endswith('/') or not name.startswith(('org/sqlite/','META-INF/services/java.sql.Driver','META-INF/maven/org.xerial/')):
                 continue
             put(z,name,driver.read(name))
     with ZipFile(result) as z:
