@@ -2,7 +2,7 @@
 
 [简体中文教程](zh-CN/README.md) · [Previous release 1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1) · [Report a problem](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
 
-These guides cover the candidate on the [development branch](https://github.com/EpochcraftMC/QLogin/tree/update/qlogin-1.2.2). For the previous release read the [1.2.1 guides](https://github.com/EpochcraftMC/QLogin/tree/1.2.1/docs).
+Download a matching JAR from [QLogin 1.2.2](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.2). For a walkthrough with examples for all five platforms, see [中文快速上手](zh-CN/quick-start.md). The [1.2.1 guides](https://github.com/EpochcraftMC/QLogin/tree/1.2.1/docs) cover the previous release.
 
 QLogin runs on the Minecraft server. A player sees a title, a command hint and a countdown. After the player completes the required steps, QLogin unlocks that connection. A client mod is unnecessary.
 

@@ -1,4 +1,4 @@
-# 核对 QLogin 1.2.2 候选包
+# 核对 QLogin 1.2.2 发布包
 
 [使用教程](README.md) · [升级与回退](upgrade-1.2.2.md) · [英文验收记录](../acceptance.md) · [1.2.1 历史记录](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/zh-CN/verification.md)
 

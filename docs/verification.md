@@ -1,4 +1,4 @@
-# Verify a QLogin 1.2.2 candidate
+# Verify a QLogin 1.2.2 download
 
 [简体中文](zh-CN/verification.md) · [Issue acceptance](acceptance.md) · [Upgrade and rollback](upgrade-1.2.2.md) · [Historical 1.2.1 results](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/verification.md)
 

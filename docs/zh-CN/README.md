@@ -2,7 +2,9 @@
 
 [English](../README.md) · [上一正式版 1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1) · [版本支持表](../support-matrix.csv) · [提交问题](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
 
-本分支对应 1.2.2 候选包。在 [GitHub Actions 构建记录](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048) 下载 `QLogin-packages`，解压其中的 `QLogin-1.2.2-all.7z`。本次只编译打包，未执行测试。版本支持表列出了全部 180 个文件及其 SHA-256。使用旧版时请阅读 [1.2.1 教程](https://github.com/EpochcraftMC/QLogin/tree/1.2.1/docs/zh-CN)。
+**第一次开服请看[中文快速上手](quick-start.md)**，其中包括插件和四种模组的下载示例、安装目录、文件校验和首次登录步骤。
+
+从 [GitHub 正式版](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.2) 下载与你的服务端匹配的一个 JAR。[本次构建](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048)仅编译打包，未执行测试。版本支持表列出 180 个安装包及其 SHA-256。使用旧版时请阅读 [1.2.1 教程](https://github.com/EpochcraftMC/QLogin/tree/1.2.1/docs/zh-CN)。
 
 QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标题显示当前步骤，副标题给出命令，物品栏上方显示剩余时间。服主可以在语言文件中修改这些提示。
 
@@ -32,7 +34,7 @@ QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标�
 | NeoForge 1.21.1 | `QLogin-1.2.2-neoforge-1.21.1.jar` | `mods/` |
 | Paper 或 Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.2.jar` | `plugins/` |
 
-本版覆盖 1.12.2 至 26.4.1，具体组合以版本支持表为准。旧版 Fabric 和 Quilt 要核对映射列，启动器可能需要 Legacy Fabric Intermediary 或 Ornithe Calamus。Paper 共检查了 53 份 Spigot API，1.16 没有独立的 API 检查结果。
+本版覆盖 1.12.2 至 26.4.1，具体组合以版本支持表为准。旧版 Fabric 和 Quilt 要核对映射列，启动器可能需要 Legacy Fabric Intermediary 或 Ornithe Calamus。通用插件的目标清单不含 1.16，本次构建未运行 Spigot API 检查。
 
 ### 第二步，安装或升级
 

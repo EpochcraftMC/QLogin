@@ -2,7 +2,7 @@
 
 [Guides](README.md) · [Player commands](players.md) · [中文](zh-CN/README.md)
 
-Choose the `QLogin-packages` artifact of a full build-only 1.2.2 [Actions run](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2). Match the run and file digest in the [matrix](support-matrix.csv). For a server on 1.2.1 follow the [upgrade and restore guide](upgrade-1.2.2.md). Previous installers are on [GitHub Releases](https://github.com/EpochcraftMC/QLogin/releases).
+Download one matching server JAR from [QLogin 1.2.2](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.2). Check the file digest in the [matrix](support-matrix.csv). For a server on 1.2.1 follow the [upgrade and restore guide](upgrade-1.2.2.md). The [release build](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048) skipped tests.
 
 ## Choose one server file
 

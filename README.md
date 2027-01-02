@@ -4,7 +4,9 @@
 
 Server-side sign-in for Fabric, Quilt, Forge, NeoForge and Paper. Players use the standard Minecraft title and action bar. They do not need a client mod.
 
-**Development build.** The [1.2.2 changes](CHANGELOG.md) include a grouped account menu, optional one-time recovery after a verified timeout, additional offline migration formats and stricter command handling. Download `QLogin-packages` from [build 53306199048](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048) and extract `QLogin-1.2.2-all.7z`. The 180 [server packages](docs/support-matrix.csv) were compiled without tests. The matrix records their SHA-256 checksums.
+[Download QLogin 1.2.2](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.2) · [中文快速上手](docs/zh-CN/quick-start.md)
+
+The [1.2.2 release](CHANGELOG.md) adds a grouped account menu, optional one-time recovery after a verified timeout, more offline migration formats and stricter command handling. Choose one of the 180 [server packages](docs/support-matrix.csv) and verify its SHA-256. [Build 53306199048](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048) compiled the packages without running tests.
 
 Before upgrading, stop the server and back up the complete QLogin data directory, including the database and its matching key.
 
