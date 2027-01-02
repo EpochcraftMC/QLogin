@@ -2,6 +2,8 @@
 
 [Guides](README.md) · [Back up or roll back](installation.md#roll-back) · [中文](zh-CN/README.md)
 
+See the [13-source compatibility review](migration-sources.md) before preparing a copy.
+
 For an existing QLogin installation, follow [the upgrade instructions](installation.md#upgrade-from-qlogin-11). The importer below is for another login provider.
 
 ## Prepare a private migration

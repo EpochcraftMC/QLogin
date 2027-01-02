@@ -4,6 +4,19 @@
 
 原有 QLogin 用户直接按[升级步骤](README.md#安装与升级)操作。下面以其他登录方案迁入 QLogin 为例。
 
+## 13 个来源的支持情况
+
+请先核对[来源版本、字段、身份规则和验收记录](../migration-sources.md)。目前仅 AuthMe 的部分 SQLite 格式通过原生迁移验证。能自行整理成 CSV 并不代表 QLogin 已支持该产品的所有数据。
+
+| 来源 | 状态 | 使用限制 |
+| --- | --- | --- |
+| AuthMeReloaded 6.1.0 | 部分支持 | Paper 构建 2795，离线 SQLite，SHA256、BCRYPT 和 BCRYPT2Y。其他账号体系和 MySQL 未实测 |
+| LibreLogin、LibreLoginNext、OpeNLogin | 待核验 | 需核对代理身份、大小写、二步验证和邮箱 |
+| HLogin、nLogin | 不支持 | 缺少对应版本的可验证完整导出及样本 |
+| AuthCore、EasyAuth、DirectAuth、MixAuth、LoongAuth、SimpleAuth、BeaconAuth | 待核验 | 已查阅存储与身份字段，尚无原生适配器 |
+
+在 Minecraft 1.21.11 的 Paper、Fabric、Quilt、Forge、NeoForge 测试服上，分别使用上面三种 AuthMe 格式执行了共 15 组导入验证。每组都检查了原始名字、离线 UUID、源文件未变、原密码可登录及登录后密码存储升级。未测试外部权限插件或真实基岩版身份。
+
 ## 准备数据
 
 1. 停止原服务器，备份原登录系统和目标 QLogin 的完整数据目录。先在隔离的测试服演练。
