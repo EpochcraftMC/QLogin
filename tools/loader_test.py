@@ -10,7 +10,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 from mixins import Symbols, HANDLER
-from prepare import ROOT, JAVA, JAVAC, LOCK, prepare, namespace, resolve, version
+from prepare import ROOT, JAVA, JAVAC, LOCK, prepare, namespace, resolve
 
 
 def check(mc, loader, release, folder):
@@ -53,8 +53,7 @@ def check(mc, loader, release, folder):
         entry = 'dev/qlogincheck/LoaderProbe.class'
         z.write(folder / entry, entry)
     options = ['-Dcheck.handler=' + names.cls(HANDLER), '-Dcheck.entity=' + names.cls('Entity')]
-    if version(mc) >= (1,13):
-        options.append('-Dcheck.commands=' + names.cls('Commands'))
+    options.append('-Dcheck.commands=' + names.cls('Commands'))
     cmd = [JAVA, '-Xmx1500m', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true', *options,
            '-cp', os.pathsep.join(map(str,cp)), info['mainClass']['server'], '--help']
     result = subprocess.run(cmd, cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)

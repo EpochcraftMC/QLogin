@@ -152,7 +152,12 @@ def generate(base, mc, loader):
         'CHAT_CHECK':guard,
         'INTERACTIONS':'@Inject(method={\n        '+targets+'\n    }, at=@At("HEAD"), cancellable=true, remap=false)',
     })}
-    if v >= (1,13):
+    if v < (1,13):
+        files['LegacyConsole'] = render('LegacyConsole', {
+            'COMMANDS':s.cls('Commands'), 'SENDER':s.cls('CommandSourceStack'), 'SERVER':s.cls('MinecraftServer'),
+            'EXECUTE':''.join(s.member('Commands','executeCommand')),
+        })
+    else:
         field = s.member('Commands','dispatcher','F',optional=True)
         if field:
             dispatcher = field[0]

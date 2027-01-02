@@ -13,6 +13,16 @@
         "TITLE": "f_6980180"
       }
     ],
+    "CommandSourceStack": [
+      "net/minecraft/unmapped/C_1730529",
+      {}
+    ],
+    "Commands": [
+      "net/minecraft/unmapped/C_6466407",
+      {
+        "executeCommand": "m_9274967"
+      }
+    ],
     "Component": [
       "net/minecraft/unmapped/C_9550253",
       {}
@@ -299,6 +309,16 @@
         "CLEAR": "field_11686",
         "SUBTITLE": "field_11684",
         "TITLE": "field_11683"
+      }
+    ],
+    "CommandSourceStack": [
+      "net/minecraft/class_1061",
+      {}
+    ],
+    "Commands": [
+      "net/minecraft/class_981",
+      {
+        "executeCommand": "method_3310"
       }
     ],
     "Component": [

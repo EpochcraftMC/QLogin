@@ -1,0 +1,23 @@
+package epochcraft.cn.qlogin.mixin;
+
+import epochcraft.cn.qlogin.ModGate;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** Before Brigadier, the dedicated server itself is the local console sender. */
+@Mixin(value=@COMMANDS@.class, remap=false)
+public abstract class LegacyConsole {
+    @Inject(method="@EXECUTE@", at=@At("HEAD"), cancellable=true, remap=false)
+    private void qlogin$console(@SENDER@ sender, String raw, CallbackInfoReturnable<Integer> result) {
+        if (!(sender instanceof @SERVER@)) return;
+        String line = raw.trim();
+        if (line.startsWith("/")) line = line.substring(1);
+        int end = line.indexOf(' ');
+        String name = end < 0 ? line : line.substring(0, end);
+        if (name.equals("qlogin") || name.equals("loginmod")) {
+            result.setReturnValue(ModGate.console(end < 0 ? "" : line.substring(end + 1).trim()));
+        }
+    }
+}
