@@ -199,8 +199,7 @@ def clear_mount(server, client):
     time.sleep(.45)
 
 
-def exercise(server, client, plugin, operator, password, key, record):
-    ordinary = 'QTest' + secrets.token_hex(3)
+def exercise(server, client, plugin, operator, ordinary, password, key, record):
     original, changed = secrets.token_hex(10), secrets.token_hex(10)
     def check(phase, who, locked):
         print('Checking', phase, flush=True)
@@ -306,13 +305,16 @@ def main(host):
     with tempfile.TemporaryDirectory(prefix='qlogin-') as temp:
         folder = Path(temp)
         operator = 'QTest' + secrets.token_hex(3)
+        ordinary = 'QTest' + secrets.token_hex(3)
+        while ordinary == operator:
+            ordinary = 'QTest' + secrets.token_hex(3)
         password, key = secrets.token_hex(10), secrets.token_bytes(20)
-        start, installed, build = setup(folder, host, jar, operator, password, key)
+        start, installed, build = setup(folder, host, jar, operator, ordinary, password, key)
         record['build'] = build
         print('Starting isolated world', host, build, flush=True)
         with running(folder, start) as (server, client, proxy):
             plugin = host in ('paper', 'leaf')
-            markers = exercise(server, client, plugin, operator, password, key, record)
+            markers = exercise(server, client, plugin, operator, ordinary, password, key, record)
             print('Checking private operator reset', flush=True)
             time.sleep(1.1)
             client.expect('connect ' + operator, 'SPAWNED', 60)

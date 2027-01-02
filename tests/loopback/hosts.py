@@ -99,17 +99,16 @@ def legacy_forge(folder, vanilla):
 
     def fetch(name):
         path = 'world/legacy/' + name
-        mirrors = ['https://repo.maven.apache.org/maven2/', 'https://libraries.minecraft.net/',
-                   'https://maven.minecraftforge.net/']
-        # LaunchWrapper uses the original folder name. These artifacts are published under modules.
+        # Keep LaunchWrapper's original paths. Maven Central uses the Scala modules
+        # group and the unmodified 1.0.2 version for the two continuations artifacts.
+        central = name.replace('1.0.2_mc', '1.0.2')
         if name.startswith(('org/scala-lang/scala-xml_', 'org/scala-lang/scala-swing_',
                             'org/scala-lang/scala-parser-combinators_')):
-            mirrors.insert(0, 'https://repo.maven.apache.org/maven2/org/scala-lang/modules/')
-        if '_mc/' in name:
-            mirrors.reverse()
-        for url in mirrors:
-            coordinate = name.removeprefix('org/scala-lang/') if url.endswith('/modules/') else name
-            LOCK[path] = (url + coordinate, libraries[name])
+            central = name.replace('org/scala-lang/', 'org/scala-lang/modules/', 1)
+        for url in ('https://repo.maven.apache.org/maven2/' + central,
+                    'https://libraries.minecraft.net/' + name,
+                    'https://maven.minecraftforge.net/' + name):
+            LOCK[path] = (url, libraries[name])
             try:
                 jar = resolve(path)
             except subprocess.CalledProcessError:
@@ -144,7 +143,7 @@ def fml(folder, host, vanilla):
     return start, installer.name, INDEX[MC][host]
 
 
-def setup(folder, host, jar, name, password, key):
+def setup(folder, host, jar, name, ordinary, password, key):
     vanilla = resolve('mc/' + MC + '.jar')
     plugin = host in ('paper', 'leaf')
     if plugin:
@@ -155,7 +154,7 @@ def setup(folder, host, jar, name, password, key):
         start, _, build = fml(folder, host, vanilla)
     level = 'flat' if MC == '1.12.2' else 'minecraft\\:flat'
     (folder / 'server.properties').write_text(
-        f'server-ip=127.0.0.1\nserver-port={PORT}\nonline-mode=false\nenforce-secure-profile=false\n'
+        f'server-ip=127.0.0.1\nserver-port={PORT}\nwhite-list=true\nonline-mode=false\nenforce-secure-profile=false\n'
         'management-server-enabled=false\nenable-rcon=false\nenable-query=false\nenable-command-block=false\nspawn-protection=0\n'
         f'allow-nether=false\nlevel-type={level}\nlevel-seed=100\nview-distance=4\n'
         'simulation-distance=4\nmax-players=3\ndifficulty=peaceful\npause-when-empty-seconds=-1\n')
@@ -168,6 +167,6 @@ def setup(folder, host, jar, name, password, key):
     (config / 'loginmod.json').write_text('{"login_timeout_seconds":180,"reminder_seconds":0}')
     cp = os.pathsep.join(map(str, [jar, resolve('deps/gson.jar'), folder / 'seed']))
     subprocess.run([JAVAC, '-proc:none', '-cp', cp, '-d', folder / 'seed', HERE / 'Seed.java'], check=True)
-    subprocess.run([JAVA, '-cp', cp, 'epochcraft.cn.qlogin.Seed', config, name], check=True, timeout=60,
+    subprocess.run([JAVA, '-cp', cp, 'epochcraft.cn.qlogin.Seed', config, name, ordinary, folder], check=True, timeout=60,
                    env=dict(os.environ, FIXTURE_PASSWORD=password, FIXTURE_SEED=base64.b32encode(key).decode('ascii')))
     return start, installed, build
