@@ -16,6 +16,13 @@ public final class LegacyProbe {
             if(m.getDeclaredAnnotations().length>0 && m.getParameterCount()==1)events.remove(m.getName());
         }
         if(!events.isEmpty())throw new AssertionError("Missing hooks "+events);
+        if(args.length > 0 && args[0].equals("1.12.2")) {
+            Class<?> command=Class.forName("epochcraft.cn.qlogin.LoginMod$AuthCommand",false,cl);
+            Method permission=command.getDeclaredMethod("func_184882_a",
+                    Class.forName("net.minecraft.server.MinecraftServer",false,cl),
+                    Class.forName("net.minecraft.command.ICommandSender",false,cl));
+            if(permission.getReturnType()!=boolean.class)throw new AssertionError("Legacy command gate missing");
+        }
         if(!Gate.allowed("login") || Gate.allowed("loginmod") || !ModGate.locked(new Object()))throw new AssertionError();
         Class.forName("org.sqlite.JDBC");
         try(Connection c=DriverManager.getConnection("jdbc:sqlite::memory:"); Statement st=c.createStatement()){
