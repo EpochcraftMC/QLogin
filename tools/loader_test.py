@@ -54,6 +54,7 @@ def check(mc, loader, release, folder):
         z.write(folder / entry, entry)
     options = ['-Dcheck.handler=' + names.cls(HANDLER), '-Dcheck.entity=' + names.cls('Entity')]
     options.append('-Dcheck.commands=' + names.cls('Commands'))
+    options.append('-Dcheck.transport=' + names.cls('Connection'))
     cmd = [JAVA, '-Xmx1500m', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true', *options,
            '-cp', os.pathsep.join(map(str,cp)), info['mainClass']['server'], '--help']
     result = subprocess.run(cmd, cwd=folder, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=240)

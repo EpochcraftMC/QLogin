@@ -1,0 +1,18 @@
+package epochcraft.cn.qlogin.mixin;
+
+import epochcraft.cn.qlogin.ModGate;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+
+import java.net.SocketAddress;
+
+@Mixin(value=@OWNER@.class, remap=false)
+public abstract class Peer implements ModGate.PeerSource {
+    @Shadow(remap=false) @Final private @NETWORK@ @SOCKET@;
+
+    @Override public SocketAddress qlogin$peer() {
+        Object network = @SOCKET@;
+        return network instanceof ModGate.PeerSource ? ((ModGate.PeerSource) network).qlogin$peer() : null;
+    }
+}

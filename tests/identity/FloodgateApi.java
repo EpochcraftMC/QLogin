@@ -12,5 +12,5 @@ public final class FloodgateApi {
         return new FloodgateApi();
     }
     public boolean isFloodgatePlayer(UUID id) { return present; }
-    public Object getPlayer(UUID id) { return connected ? new Object() : null; }
+    public Object getPlayer(UUID id) { return connected ? new org.geysermc.floodgate.api.player.FloodgatePlayer(id) : null; }
 }

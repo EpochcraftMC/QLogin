@@ -34,6 +34,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
     private final LongSupplier nanoTime;
     private final Accounts db;
     private final ResetRequest reset;
+    private final ReconnectWindow reconnect = new ReconnectWindow();
     private final Set<Session> sessions = ConcurrentHashMap.newKeySet();
     private final CopyOnWriteArrayList<Consumer<LoginEvent>> listeners = new CopyOnWriteArrayList<>();
     private final ThreadPoolExecutor worker = executor("QLogin SQLite", 128);
@@ -87,18 +88,52 @@ public final class Gate implements QLoginApi, AutoCloseable {
     }
 
     /** The host must only assert a verified identity after completing its own handshake. */
-    public synchronized Session connect(UUID id, String name, String ip, Identity identity) {
+    public Session connect(UUID id, String name, String ip, Identity identity) {
+        return connect(id, name, ip, identity, null);
+    }
+
+    boolean acceptsDirectPeers() {
+        Settings policy = config;
+        return policy.reconnect_trusted_direct && policy.reconnect_grace_minutes > 0;
+    }
+
+    synchronized Session connect(UUID id, String name, String ip, Identity identity, VerifiedPeer proof) {
         if (closed) throw new IllegalStateException("QLogin is closed");
-        Session session = new Session(id, name, ip);
+        Objects.requireNonNull(identity);
+        Session session;
         synchronized (sessions) {
+            VerifiedPeer peer = acceptsDirectPeers() && proof != null && proof.accepts(id, ip, identity) ? proof : null;
+            session = new Session(id, name, ip, peer);
+            for (Session other : sessions) {
+                if (other.id.equals(id)) {
+                    // Concurrent connections cannot transfer or issue a grant, in either direction.
+                    other.revoked = true;
+                    session.revoked = true;
+                }
+            }
+            session.grant = reconnect.take(id, name, peer, nanoTime.getAsLong());
             if (migrating) {
                 session.kick = config.text("error.unavailable");
                 return session;
             }
             sessions.add(session);
         }
-        session.enqueue(() -> session.begin(Objects.requireNonNull(identity)));
+        session.enqueue(() -> session.begin(identity));
         return session;
+    }
+
+    private void revokeReconnect(UUID id) {
+        synchronized (sessions) {
+            reconnect.revoke(id);
+            for (Session session : sessions) if (id.equals(session.id)) session.revoked = true;
+        }
+    }
+
+    private void clearReconnect() {
+        synchronized (sessions) {
+            reconnect.clear();
+            for (Session session : sessions) session.revoked = true;
+        }
     }
 
     /** Trusted console only. Use session.command for players, even operators. */
@@ -117,6 +152,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
     @Override public synchronized void close() throws SQLException {
         if (closed) return;
         closed = true;
+        clearReconnect();
         for (Session session : sessions) session.close();
         listeners.clear();
         mailWorker.shutdownNow();
@@ -164,6 +200,11 @@ public final class Gate implements QLoginApi, AutoCloseable {
         private final UUID id;
         private final String name;
         private final String ip;
+        private final VerifiedPeer peer;
+        private final Settings policy;
+        private volatile boolean revoked;
+        private ReconnectWindow.Grant grant;
+        private boolean mayIssue;
         private final AtomicBoolean busy = new AtomicBoolean();
         private final Queue<String> replies = new ArrayBlockingQueue<>(24);
         private volatile long start = nanoTime.getAsLong();
@@ -181,7 +222,9 @@ public final class Gate implements QLoginApi, AutoCloseable {
         private String lastScreen = "";
         private boolean displaying;
 
-        private Session(UUID id, String name, String ip) {
+        private Session(UUID id, String name, String ip, VerifiedPeer peer) {
+            this.peer = peer;
+            this.policy = config;
             this.id = Objects.requireNonNull(id, "id");
             this.name = Objects.requireNonNull(name, "name");
             this.ip = Objects.requireNonNull(ip, "ip");
@@ -199,7 +242,8 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 kick = config.text("identity.conflict");
                 return;
             }
-            if (identity == Identity.ONLINE_MODE && config.premium_auto_login) firstFactor(Method.ONLINE_MODE);
+            if (exists && grantValid() && id.equals(db.find(name))) firstFactor(Method.RECONNECT);
+            else if (identity == Identity.ONLINE_MODE && config.premium_auto_login) firstFactor(Method.ONLINE_MODE);
             else if (identity == Identity.FLOODGATE && config.floodgate_auto_login) firstFactor(Method.FLOODGATE);
             else {
                 hint = exists ? "login.registered" : "login.unregistered";
@@ -212,9 +256,24 @@ public final class Gate implements QLoginApi, AutoCloseable {
         /** Check before chat, commands, movement, inventory actions and interactions. */
         public boolean locked() { return inactive() || !authenticated; }
 
-        @Override public synchronized void close() {
-            disconnected = true;
-            sessions.remove(this);
+        private boolean grantValid() {
+            return grant != null && !revoked && policy == config && grant.current(nanoTime.getAsLong());
+        }
+
+        @Override public void close() { end(false); }
+
+        /** Only the server adapter may signal an observed transport timeout. Never infer it from chat or kick text. */
+        public void closeAfterTimeout() { end(true); }
+
+        private synchronized void end(boolean timedOut) {
+            if (disconnected) return;
+            synchronized (sessions) {
+                if (timedOut && !locked() && !busy.get() && !revoked && mayIssue && peer != null && policy == config) {
+                    reconnect.issue(peer, name, nanoTime.getAsLong(), policy.reconnect_grace_minutes);
+                }
+                disconnected = true;
+                sessions.remove(this);
+            }
             resetSecrets();
             replies.clear();
         }
@@ -231,7 +290,9 @@ public final class Gate implements QLoginApi, AutoCloseable {
         }
 
         private synchronized void logout() {
+            revokeReconnect(id);
             authenticated = false;
+            mayIssue = false;
             resetSecrets();
             replies.clear();
             start = nanoTime.getAsLong();
@@ -257,11 +318,27 @@ public final class Gate implements QLoginApi, AutoCloseable {
 
         private synchronized LoginEvent commitLogin() {
             if (pending == null || busy.get() || inactive()) return null;
-            LoginEvent event = pending;
-            pending = null;
-            authenticated = true;
-            hint = null;
-            return event;
+            synchronized (sessions) {
+                LoginEvent event = pending;
+                if (event == null || inactive()) return null;
+                if (event.getMethod() == Method.RECONNECT && !grantValid()) {
+                    restartLogin();
+                    return null;
+                }
+                pending = null;
+                grant = null;
+                mayIssue = event.getMethod() == Method.PASSWORD || event.getMethod() == Method.REGISTRATION;
+                authenticated = true;
+                hint = null;
+                return event;
+            }
+        }
+
+        private void restartLogin() {
+            resetSecrets();
+            replies.clear();
+            hint = "login.registered";
+            say(hint);
         }
 
         public void tick(Consumer<String> send, Consumer<String> disconnect) {
@@ -272,6 +349,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         public void tick(Consumer<String> send, Consumer<String> disconnect, LoginDisplay display) {
             if (closed || disconnected) return;
             Settings cfg = config;
+            synchronized (sessions) { reconnect.expire(nanoTime.getAsLong()); }
             long elapsed = TimeUnit.NANOSECONDS.toSeconds(nanoTime.getAsLong() - start);
             boolean timed = cfg.kick_on_timeout && cfg.login_timeout_seconds > 0;
             if (kick == null && !authenticated && timed && elapsed >= cfg.login_timeout_seconds) {
@@ -409,6 +487,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         private void login(String[] args) throws SQLException {
             Method method = awaitingCode;
             if (method != null) {
+                if (method == Method.RECONNECT && !grantValid()) { restartLogin(); return; }
                 if (args.length != 2) say("totp.prompt");
                 else if (db.consumeCode(id, args[1], System.currentTimeMillis())) finish(method, true);
                 else fail();
@@ -430,6 +509,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
 
         private void finish(Method method, boolean secondFactor) throws SQLException {
             if (inactive()) return;
+            if (method == Method.RECONNECT && !grantValid()) { restartLogin(); return; }
             if (method != Method.REGISTRATION && db.exists(id)) db.success(id, name, ip);
             throttle.success(id);
             resetSecrets();
@@ -444,6 +524,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         }
 
         private void invalidateOthers() {
+            revokeReconnect(id);
             reset.revoke(id);
             for (Session other : sessions) {
                 if (other != this && other.id.equals(id)) other.kick = config.text("account.changed");
@@ -590,7 +671,11 @@ public final class Gate implements QLoginApi, AutoCloseable {
         }
         if (args.length == 2 && args[1].equals("reload")) {
             try {
-                config = Settings.read(directory);
+                Settings next = Settings.read(directory);
+                synchronized (sessions) {
+                    config = next;
+                    clearReconnect();
+                }
                 reset.close();
                 db.discardPreview();
                 return config.text("admin.reload");
@@ -605,6 +690,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 }
                 migrating = true;
             }
+            if (args[2].equals("apply")) clearReconnect();
             try { return db.migrate(args[2].equals("apply"), args[3]); }
             catch (IOException | SQLException | RuntimeException e) { return config.text("admin.migration_failed"); }
             finally {
@@ -622,17 +708,20 @@ public final class Gate implements QLoginApi, AutoCloseable {
         if (target == null) return config.text("admin.unregister_not_found", args[2]);
         if (args[1].equals("info") && args.length == 3) return db.info(target);
         if (args[1].equals("lock") && args.length == 3) {
+            revokeReconnect(target);
             reset.revoke(target);
             for (Session other : sessions) if (other.id.equals(target)) other.logout();
             return config.text("admin.lock", args[2]);
         }
         if (args[1].equals("clear2fa") && args.length == 3 && console) {
+            revokeReconnect(target);
             reset.revoke(target);
             db.setFactor(target, "totp", null, -1);
             for (Session other : sessions) if (other.id.equals(target)) other.kick = config.text("account.changed");
             return config.text("admin.cleared", args[2]);
         }
         if (args[1].equals("unregister") && args.length == 3) {
+            revokeReconnect(target);
             reset.revoke(target);
             db.unregister(target);
             for (Session other : sessions) if (other.id.equals(target)) other.kick = config.text("kick.unregistered");
@@ -652,6 +741,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         try {
             UUID id = db.find(name);
             if (id != null) {
+                revokeReconnect(id);
                 result = reset.handle(db, config, id, name, nanoTime.getAsLong());
                 if (result == ResetRequest.Result.CHANGED) {
                     for (Session session : sessions) {

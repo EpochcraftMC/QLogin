@@ -21,7 +21,9 @@ class Symbols:
             header, _, body = block.partition('\n')
             original, runtime = header.removeprefix('C ').split()
             name = classes.get(runtime) if names else original.rsplit('/', 1)[-1]
-            if name not in (HANDLER, COMMON, PLAYER, 'Player', 'Component', 'Entity', 'TextComponent', 'Commands',
+            if name == 'Connection' and not names and original != 'net/minecraft/network/Connection':
+                continue  # the JSON-RPC server also has a Connection class
+            if name not in (HANDLER, COMMON, PLAYER, 'Connection', 'Player', 'Component', 'Entity', 'TextComponent', 'Commands',
                             'ServerboundChatPacket', 'ServerboundChatCommandPacket', 'ServerboundChatCommandSignedPacket',
                             'PermissionSet', 'Permissions', 'CommandSourceStack', 'MinecraftServer', 'Level',
                             'ClientboundSetTitlesPacket', 'ClientboundSetTitlesPacket$Type',
@@ -135,7 +137,20 @@ def generate(base, mc, loader):
         return s.member('Entity', 'get' + axis.upper(), match=lambda d: d == '()D')[0] + '()'
 
     mount = s.member('Entity', 'startRiding', match=lambda d: d.endswith('Z)Z'))
-    files = {'Riding': render('Riding', {
+    owner = COMMON if COMMON in s.data else HANDLER
+
+    def field_of(cls, descriptor):
+        (symbol,) = (symbol for kind, _, symbol, desc, flags in s.data[cls][1]
+                     if kind == 'F' and desc == descriptor and not flags & 8)
+        return symbol
+
+    files = {'Transport': render('Transport', {
+        'NETWORK': s.cls('Connection'), 'GET_LISTENER': s.method('Connection', 'getPacketListener'),
+        'CHANNEL': field_of('Connection', 'Lio/netty/channel/Channel;'),
+    }), 'Peer': render('Peer', {
+        'OWNER': s.cls(owner), 'NETWORK': s.cls('Connection'),
+        'SOCKET': field_of(owner, 'L' + s.data['Connection'][0] + ';'),
+    }), 'Riding': render('Riding', {
         'ENTITY': s.cls('Entity'), 'MOUNT': ''.join(mount), 'PLAYER': s.cls(PLAYER),
         'CONNECTION': s.member(PLAYER, 'connection', 'F')[0],
     }), 'Connection': render('Connection', {

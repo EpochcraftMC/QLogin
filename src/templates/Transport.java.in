@@ -1,0 +1,31 @@
+package epochcraft.cn.qlogin.mixin;
+
+import epochcraft.cn.qlogin.ModGate;
+import io.netty.channel.Channel;
+import io.netty.channel.ChannelHandlerContext;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.net.SocketAddress;
+
+/** Observe the physical socket and transport exception, never a player-supplied disconnect message. */
+@Mixin(value=@NETWORK@.class, remap=false)
+public abstract class Transport implements ModGate.PeerSource {
+    @Shadow(remap=false) private Channel @CHANNEL@;
+
+    @Override public SocketAddress qlogin$peer() {
+        return @CHANNEL@ == null ? null : @CHANNEL@.remoteAddress();
+    }
+
+    @Inject(method="exceptionCaught(Lio/netty/channel/ChannelHandlerContext;Ljava/lang/Throwable;)V",
+            at=@At("HEAD"), remap=false)
+    private void qlogin$timeout(ChannelHandlerContext ctx, Throwable error, CallbackInfo ci) {
+        if (ctx.channel() == @CHANNEL@ && error != null &&
+                "io.netty.handler.timeout.ReadTimeoutException".equals(error.getClass().getName())) {
+            ModGate.timedOut(((@NETWORK@)(Object)this).@GET_LISTENER@());
+        }
+    }
+}

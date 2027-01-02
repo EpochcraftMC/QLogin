@@ -19,6 +19,8 @@ import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 
 import java.io.IOException;
+import java.lang.ref.WeakReference;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -34,6 +36,7 @@ import java.util.logging.Level;
 public final class QLoginPaper extends JavaPlugin {
     private static final String UNAVAILABLE = "QLogin unavailable. Contact the server owner.";
     private final Map<Player, Gate.Session> sessions = Collections.synchronizedMap(new IdentityHashMap<>());
+    private final Map<Player, InetAddress> ingress = new IdentityHashMap<>();
     private final VehicleGuard vehicles = new VehicleGuard(this::locked, player -> {
         forget(player);
         player.kickPlayer(UNAVAILABLE);
@@ -78,6 +81,14 @@ public final class QLoginPaper extends JavaPlugin {
 
     public boolean ready() { return gate != null; }
 
+    /** Keep the login socket only until this exact Player instance joins. */
+    public void ingress(Player player, InetAddress raw, InetAddress presented) {
+        if (raw == null || !raw.equals(presented)) return;
+        ingress.put(player, raw);
+        WeakReference<Player> pending = new WeakReference<>(player);
+        getServer().getScheduler().runTaskLater(this, () -> ingress.remove(pending.get()), 1200L);
+    }
+
     public void begin(Player player) {
         forget(player);
         Gate service = gate;
@@ -87,16 +98,20 @@ public final class QLoginPaper extends JavaPlugin {
         }
         InetSocketAddress address = player.getAddress();
         String ip = address == null || address.getAddress() == null ? "unknown" : address.getAddress().getHostAddress();
-        Gate.Session session = service.connect(player.getUniqueId(), player.getName(), ip,
-                IdentityResolver.resolve(player.getUniqueId(), getServer().getOnlineMode()));
+        Gate.Session session = IdentityResolver.open(service, player.getUniqueId(), player.getName(), ip,
+                getServer().getOnlineMode(), ingress.remove(player));
         sessions.put(player, session);
         vehicles.check(player);
     }
 
-    public void forget(Player player) {
+    public void forget(Player player) { quit(player, false); }
+
+    public void quit(Player player, boolean timeout) {
         vehicles.forget(player);
         Gate.Session session = sessions.remove(player);
-        if (session != null) session.close();
+        if (session == null) return;
+        if (timeout) session.closeAfterTimeout();
+        else session.close();
     }
 
     private void tick() {
@@ -152,6 +167,7 @@ public final class QLoginPaper extends JavaPlugin {
         Gate service = gate;
         gate = null;
         sessions.clear();
+        ingress.clear();
         vehicles.clear();
         getServer().getServicesManager().unregisterAll(this);
         if (service != null) {

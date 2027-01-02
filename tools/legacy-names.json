@@ -27,6 +27,12 @@
       "net/minecraft/unmapped/C_9550253",
       {}
     ],
+    "Connection": [
+      "net/minecraft/unmapped/C_4354908",
+      {
+        "getPacketListener": "m_6651435"
+      }
+    ],
     "Entity": [
       "net/minecraft/unmapped/C_0539808",
       {
@@ -127,6 +133,12 @@
       "net/minecraft/unmapped/C_9550253",
       {}
     ],
+    "Connection": [
+      "net/minecraft/unmapped/C_4354908",
+      {
+        "getPacketListener": "m_6651435"
+      }
+    ],
     "Entity": [
       "net/minecraft/unmapped/C_0539808",
       {
@@ -224,6 +236,12 @@
     "Component": [
       "net/minecraft/class_2561",
       {}
+    ],
+    "Connection": [
+      "net/minecraft/class_2535",
+      {
+        "getPacketListener": "method_10744"
+      }
     ],
     "Entity": [
       "net/minecraft/class_1297",
@@ -325,6 +343,12 @@
       "net/minecraft/class_1982",
       {}
     ],
+    "Connection": [
+      "net/minecraft/class_1957",
+      {
+        "getPacketListener": "method_7404"
+      }
+    ],
     "Entity": [
       "net/minecraft/class_864",
       {
@@ -424,6 +448,12 @@
     "Component": [
       "net/minecraft/class_1982",
       {}
+    ],
+    "Connection": [
+      "net/minecraft/class_1957",
+      {
+        "getPacketListener": "method_7404"
+      }
     ],
     "Entity": [
       "net/minecraft/class_864",

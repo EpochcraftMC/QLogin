@@ -10,6 +10,14 @@ public final class LoaderProbe implements PreLaunchEntrypoint {
             Class<?> gate = Class.forName("epochcraft.cn.qlogin.ModGate$Player",false,cl);
             Class<?> handler = Class.forName(System.getProperty("check.handler"),false,cl);
             if (!gate.isAssignableFrom(handler)) throw new AssertionError("Connection mixin missing");
+            Class<?> peer = Class.forName("epochcraft.cn.qlogin.ModGate$PeerSource",false,cl);
+            Class<?> network = Class.forName(System.getProperty("check.transport"),false,cl);
+            if (!peer.isAssignableFrom(handler) || !peer.isAssignableFrom(network))
+                throw new AssertionError("Transport or socket identity mixin missing");
+            boolean timeouts = false;
+            for (java.lang.reflect.Method method : network.getDeclaredMethods())
+                if (method.getName().contains("qlogin$timeout")) timeouts = true;
+            if (!timeouts) throw new AssertionError("Transport timeout hook missing");
             Class<?> entity = Class.forName(System.getProperty("check.entity"),false,cl);
             boolean riding = false;
             for (java.lang.reflect.Method method : entity.getDeclaredMethods()) {

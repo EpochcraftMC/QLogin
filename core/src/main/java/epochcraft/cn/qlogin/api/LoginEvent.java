@@ -4,7 +4,7 @@ import java.util.UUID;
 
 /** One notification per completed sign-in. Data is immutable and excludes addresses and secrets. */
 public final class LoginEvent {
-    public enum Method { REGISTRATION, PASSWORD, ONLINE_MODE, FLOODGATE }
+    public enum Method { REGISTRATION, PASSWORD, ONLINE_MODE, FLOODGATE, RECONNECT }
 
     private final UUID playerId;
     private final String name;

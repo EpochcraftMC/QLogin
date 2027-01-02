@@ -18,9 +18,26 @@ public final class PlayerListener implements Listener {
         if (!plugin.ready()) event.disallow(PlayerLoginEvent.Result.KICK_OTHER, "QLogin unavailable.");
     }
 
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void recordAddress(PlayerLoginEvent event) {
+        if (event.getResult() == PlayerLoginEvent.Result.ALLOWED)
+            plugin.ingress(event.getPlayer(), event.getRealAddress(), event.getAddress());
+    }
+
     @EventHandler(priority = EventPriority.LOWEST)
     public void join(PlayerJoinEvent event) { plugin.begin(event.getPlayer()); }
 
     @EventHandler(priority = EventPriority.LOWEST)
-    public void quit(PlayerQuitEvent event) { plugin.forget(event.getPlayer()); }
+    public void quit(PlayerQuitEvent event) {
+        plugin.quit(event.getPlayer(), timedOut(event));
+    }
+
+    static boolean timedOut(Object event) {
+        try {
+            Object reason = event.getClass().getMethod("getReason").invoke(event);
+            return reason instanceof Enum<?> && ((Enum<?>) reason).name().equals("TIMED_OUT");
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError unavailable) {
+            return false; // Spigot and old forks have no reliable timeout signal.
+        }
+    }
 }

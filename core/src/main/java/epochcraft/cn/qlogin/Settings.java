@@ -38,6 +38,8 @@ final class Settings {
     boolean premium_auto_login = false;
     boolean floodgate_auto_login = false;
     boolean require_verified_identity = false;
+    int reconnect_grace_minutes = 0;
+    boolean reconnect_trusted_direct = false;
     boolean totp_enrollment = true;
     boolean email_enabled = false;
     String smtp_host = "";
@@ -74,6 +76,10 @@ final class Settings {
             if (raw == null) throw new IOException("Missing QLogin configuration");
             if (raw.has("config-version") && !"1".equals(raw.get("config-version").toString()))
                 throw new IOException("Unsupported QLogin configuration version");
+            if (raw.has("reconnect_grace_minutes") && !raw.get("reconnect_grace_minutes").toString().matches("[0-5]"))
+                throw new IOException("Expected an integer grace period between 0 and 5 minutes");
+            if (raw.has("reconnect_trusted_direct") && !raw.get("reconnect_trusted_direct").toString().matches("true|false"))
+                throw new IOException("Expected a boolean trusted direct connection setting");
             Settings s = JSON.fromJson(raw, Settings.class);
             s.legacyConfig = !raw.has("config-version");
             if (s.password_min_length < 1 || s.password_max_length < s.password_min_length ||

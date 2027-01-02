@@ -16,6 +16,10 @@ import java.util.logging.Logger;
 
 /** Mod host for both the packet mixins and the older Forge event adapter. */
 public final class ModGate {
+    public interface PeerSource {
+        java.net.SocketAddress qlogin$peer();
+    }
+
     public interface Player {
         UUID qlogin$id();
         String qlogin$name();
@@ -79,10 +83,13 @@ public final class ModGate {
     private static final class Connection {
         final UUID id;
         final Gate.Session session;
-        Connection(Player player, Gate gate) {
+        Connection(Object key, Player player, Gate gate) {
             id = player.qlogin$id();
-            session = gate.connect(id, player.qlogin$name(), player.qlogin$ip(),
-                    IdentityResolver.resolve(id, player.qlogin$online()));
+            java.net.SocketAddress raw = gate.acceptsDirectPeers() && key instanceof PeerSource
+                    ? ((PeerSource) key).qlogin$peer() : null;
+            session = IdentityResolver.open(gate, id, player.qlogin$name(), player.qlogin$ip(),
+                    player.qlogin$online(), raw instanceof java.net.InetSocketAddress
+                            ? ((java.net.InetSocketAddress) raw).getAddress() : null);
         }
     }
 
@@ -98,7 +105,7 @@ public final class ModGate {
             player.qlogin$kick("QLogin unavailable. Contact the server owner.");
             return;
         }
-        Connection connection = SESSIONS.computeIfAbsent(key, ignored -> new Connection(player, gate));
+        Connection connection = SESSIONS.computeIfAbsent(key, ignored -> new Connection(key, player, gate));
         if (!connection.id.equals(player.qlogin$id())) {
             leave(key);
             return;
@@ -114,6 +121,12 @@ public final class ModGate {
     public static boolean command(Object key, String line, boolean admin) {
         Connection connection = key == null ? null : SESSIONS.get(key);
         return connection == null || connection.session.command(line, admin);
+    }
+
+    /** Only a Netty read timeout on this exact handler may end a session with grace. */
+    public static void timedOut(Object key) {
+        Connection connection = key == null ? null : SESSIONS.get(key);
+        if (connection != null) connection.session.closeAfterTimeout();
     }
 
     public static void leave(Object key) {
