@@ -1,8 +1,8 @@
-# QLogin 1.2.1 候选版验收指南
+# QLogin 1.2.1 验收指南
 
 [使用教程](README.md) · [升级与回退](upgrade-1.2.1.md) · [English](../verification.md) · [私密报告](../../SECURITY.md)
 
-本页记录开发分支的候选版，尚未正式发布。[本次构建](https://github.com/EpochcraftMC/QLogin/actions/runs/53261709549)对应[提交 9952a420a](https://github.com/EpochcraftMC/QLogin/commit/9952a420a05421e2477ed0817a447f0871b2db35)，182 项任务全部通过，生成了 179 个模组和 1 个通用插件。准备在正式服升级时，先用一份停服备份演练回退。
+[本次构建](https://github.com/EpochcraftMC/QLogin/actions/runs/53261709549)对应[提交 9952a420a](https://github.com/EpochcraftMC/QLogin/commit/9952a420a05421e2477ed0817a447f0871b2db35)，182 项任务全部通过，生成了 179 个模组和 1 个通用插件。准备在正式服升级时，先用一份停服备份演练回退。
 
 ## 第一步，选对安装包
 
@@ -30,7 +30,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Fabric\QLogin-1.2.1-fabric-1.21.1
 
 将结果与支持矩阵同一行的 `sha256` 比对，忽略大小写。Linux 可以在解压目录运行 `sha256sum -c SHA256SUMS.txt`。校验不一致就先停下，检查文件名、游戏版本、加载器和下载来源。
 
-- `sha256` 对应候选压缩包中的实际 JAR，实服、运行时和升级回退测试都按这个值关联。
+- `sha256` 对应正式版压缩包中的实际 JAR，实服、运行时和升级回退测试都按这个值关联。
 - `ci_jar_sha256` 对应 GitHub 构建机生成的 JAR。Paper 直接使用构建机成品。179 个模组的压缩字节与构建机不同。
 - `contents_sha256` 对应构建日志中的 `CONTENTS`。这项检查按路径比对解压后的类与资源。180 项均已匹配。Paper 检查会统一部分文本的换行符。
 

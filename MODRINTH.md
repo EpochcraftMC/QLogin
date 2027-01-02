@@ -1,6 +1,6 @@
-# QLogin 1.2.1 candidate packages
+# QLogin 1.2.1 packages
 
-These are unreleased server builds. [Published versions](https://github.com/EpochcraftMC/QLogin/releases) have their own version-specific checksums. Keep public listings on the published feature set until release approval.
+Find the server files on [Modrinth](https://modrinth.com/mod/qlogin/versions) or [GitHub Releases](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1). The matching [SHA-256 list](https://github.com/EpochcraftMC/QLogin/releases/download/1.2.1/SHA256SUMS.txt) covers individual GitHub downloads. For extracted packages, use the checksum list inside the archive.
 
 ## Server owners
 

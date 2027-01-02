@@ -1,8 +1,8 @@
-# QLogin 1.2.1 candidate guides
+# QLogin 1.2.1 guides
 
-[简体中文教程](zh-CN/README.md) · [Server downloads](https://github.com/EpochcraftMC/QLogin/releases) · [Report a problem](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
+[简体中文教程](zh-CN/README.md) · [Download 1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1) · [Report a problem](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
 
-**Unreleased.** Use the [1.2.0 guides](https://github.com/EpochcraftMC/QLogin/tree/1.2.0/docs) for the published version.
+Running 1.2.0? Use the [1.2.0 guides](https://github.com/EpochcraftMC/QLogin/tree/1.2.0/docs) for that server.
 
 QLogin runs on the Minecraft server. A player sees a title, a command hint and a countdown. After the player completes the required steps, QLogin unlocks that connection. A client mod is unnecessary.
 
@@ -22,7 +22,7 @@ QLogin runs on the Minecraft server. A player sees a title, a command hint and a
 
 ## First sign-in
 
-1. Choose one candidate JAR from the [support matrix](support-matrix.csv). For a mod, match both the loader and the exact game version. For Paper or Spigot, use the shared plugin.
+1. Choose one JAR from the [support matrix](support-matrix.csv). For a mod, match both the loader and the exact game version. For Paper or Spigot, use the shared plugin.
 2. Follow [installation](installation.md), then start the server with access limited to your test group.
 3. Join with a regular test account. The registration title should show `/register <password> <confirm>`. Use a disposable, unique test password.
 4. Sign out with `/logout`. Check that regular commands remain locked until `/login <password>` succeeds.
@@ -32,6 +32,6 @@ QLogin runs on the Minecraft server. A player sees a title, a command hint and a
 
 - The [configuration reference](../core/src/main/resources/qlogin/CONFIG.md) describes every setting in `loginmod.json`. The same guide is created as `CONFIG-1.2.1.md` in the server's data directory.
 - The [support matrix](support-matrix.csv) lists every JAR, game version and loader. The [verification notes](verification.md) describe what the tests cover. See the [server checks](server-checks.csv) for the host, Java client, connection path and test method.
-- The [candidate branch](https://github.com/EpochcraftMC/QLogin/tree/update/qlogin-1.2.1) includes the platform adapters and packaging tools. The [default branch](https://github.com/EpochcraftMC/QLogin) contains the standalone Java core and the published guides.
+- The [1.2.1 source](https://github.com/EpochcraftMC/QLogin/tree/1.2.1) includes the platform adapters and packaging tools. The [default branch](https://github.com/EpochcraftMC/QLogin) contains the standalone Java core and its own guides.
 
 Use [private reporting](../SECURITY.md) for security concerns. Keep account data private. Remove passwords, codes, email addresses, player identifiers, IP addresses, key files and database contents from public reports.

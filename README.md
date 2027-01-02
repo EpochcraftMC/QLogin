@@ -1,10 +1,10 @@
-# QLogin 1.2.1 candidate
+# QLogin 1.2.1
 
-[Published builds](https://github.com/EpochcraftMC/QLogin/releases) · [Configuration](core/src/main/resources/qlogin/CONFIG.md) · [Developer API](docs/api.md) · [Report an issue](https://github.com/EpochcraftMC/QLogin/issues/new/choose)
+[Download 1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1) · [Configuration](core/src/main/resources/qlogin/CONFIG.md) · [Developer API](docs/api.md) · [Report an issue](https://github.com/EpochcraftMC/QLogin/issues/new/choose)
 
 Server-side sign-in for Fabric, Quilt, Forge, NeoForge and Paper. Players use the standard Minecraft title and action bar. They do not need a client mod.
 
-**Unreleased.** This branch is for testing the 1.2.1 candidate. For the published 1.2.0 build use [its original guides and checksums](https://github.com/EpochcraftMC/QLogin/tree/1.2.0/docs). Keep a stopped backup of the database and its matching key.
+[See what changed in 1.2.1](CHANGELOG.md). Before upgrading, stop the server and back up the complete QLogin data directory, including the database and its matching key.
 
 ## Documentation
 
@@ -18,7 +18,7 @@ Server-side sign-in for Fabric, Quilt, Forge, NeoForge and Paper. Players use th
 | [Administration](docs/administration.md) | Adjust the countdown, translate prompts and manage accounts. |
 | [Integrations](docs/integrations.md) | Configure SMTP, Java online mode, Geyser and Floodgate. |
 | [Migration](docs/migration.md) | Preview an AuthMe or CSV import, resolve rejected rows and roll back. |
-| [Candidate checks](docs/verification.md) · [Known limits](docs/acceptance.md) | Distinguish real player tests, loader checks, API coverage and untested combinations. |
+| [Release checks](docs/verification.md) · [Known limits](docs/acceptance.md) | Distinguish real player tests, loader checks, API coverage and untested combinations. |
 | [API](docs/api.md) · [Troubleshooting](docs/troubleshooting.md) | Handle login events and diagnose common setup problems. |
 
 ## Install
@@ -32,7 +32,7 @@ Server-side sign-in for Fabric, Quilt, Forge, NeoForge and Paper. Players use th
 | Fabric, Quilt, Forge, NeoForge | `QLogin-1.2.1-<loader>-<minecraft>.jar` | `mods/` | `config/loginmod/` |
 | Paper or Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.1.jar` | `plugins/` | `plugins/QLoginPaper/` |
 
-The candidate targets 54 Minecraft versions from 1.12.2 through 26.4.1. Available loader combinations vary by game version. There are 54 Fabric, 54 Quilt, 46 Forge and 25 NeoForge builds, plus one shared Paper plugin. See [verification scope](docs/verification.md) for test coverage and limitations.
+QLogin 1.2.1 targets 54 Minecraft versions from 1.12.2 through 26.4.1. Available loader combinations vary by game version. There are 54 Fabric, 54 Quilt, 46 Forge and 25 NeoForge builds, plus one shared Paper plugin. See [verification scope](docs/verification.md) for test coverage and limitations.
 
 ## Player guide
 

@@ -1,8 +1,8 @@
 # QLogin changes
 
-## 1.2.1 candidate · unreleased
+## 1.2.1
 
-This section describes the tested development branch. The last published baseline for this work is [1.2.0](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.0). See the [upgrade and rollback guide](docs/upgrade-1.2.1.md), [test scope](docs/verification.md) and [known limits](docs/acceptance.md).
+[Download 1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1). Changes since [1.2.0](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.0) are listed below. See the [upgrade and rollback guide](docs/upgrade-1.2.1.md), [test scope](docs/verification.md) and [known limits](docs/acceptance.md).
 
 ### Security
 
@@ -26,7 +26,7 @@ This section describes the tested development branch. The last published baselin
 - [#7](https://github.com/EpochcraftMC/QLogin/issues/7) stays deferred. Every new connection is checked again. There is no grace-period switch or IP-based login.
 - [#8](https://github.com/EpochcraftMC/QLogin/issues/8) adds read-only `qlogin doctor` diagnostics and a configuration version. Unversioned settings and custom languages remain in place. Follow the [private disclosure process](SECURITY.md) for security concerns.
 - Restored local console administration on 1.12.2 Fabric and Quilt and player registration on 1.12.2 Forge. The 26.4 and 26.4.1 mod command trees now use the game's serializable arguments. Restored the resource metadata required by Forge from 1.13.2 through 1.16.5.
-- [#9](https://github.com/EpochcraftMC/QLogin/issues/9) is a [design proposal](docs/command-design.md). The candidate retains current player commands and aliases.
+- [#9](https://github.com/EpochcraftMC/QLogin/issues/9) is a [design proposal](docs/command-design.md). QLogin 1.2.1 retains current player commands and aliases.
 
 ## 1.2.0
 

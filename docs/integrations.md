@@ -39,7 +39,7 @@ Use a private test world with a disposable account. Record the Bedrock client ve
 3. Repeat with an operator who has an enrolled authenticator. After the password step, confirm the same restrictions. After a valid code, confirm the same permitted actions.
 4. Enable only the intended identity provider and rejoin. Verify that its recognized profile skips only the password and still needs an enrolled second factor. Compare with an ordinary, unverified connection. Repeat for each proxy route.
 
-Record each step as passed, failed or untested. The [candidate server table](server-checks.csv) identifies the Java clients used with Geyser loaded. A separate Bedrock result requires a Bedrock client.
+Record each step as passed, failed or untested. The [release server table](server-checks.csv) identifies the Java clients used with Geyser loaded. A separate Bedrock result requires a Bedrock client.
 
 ## Email binding and recovery
 

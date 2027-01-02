@@ -2,7 +2,7 @@
 
 [Issue #9](https://github.com/EpochcraftMC/QLogin/issues/9) · [Current player commands](players.md) · [Current administrator commands](administration.md)
 
-This is an interaction proposal. The 1.2.1 candidate retains its existing player commands. No alias is deprecated. The grouped forms below need separate implementation and testing before a later release.
+This is an interaction proposal. QLogin 1.2.1 retains its existing player commands. No alias is deprecated. The grouped forms below need separate implementation and testing before a later release.
 
 ## Three common cases
 

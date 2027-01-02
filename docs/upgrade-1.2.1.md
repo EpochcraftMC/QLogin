@@ -1,8 +1,8 @@
-# Upgrade from QLogin 1.2.0 to the 1.2.1 candidate
+# Upgrade from QLogin 1.2.0 to 1.2.1
 
 [中文](zh-CN/upgrade-1.2.1.md) · [Choose a package](support-matrix.csv) · [Test coverage](verification.md) · [Private reporting](../SECURITY.md)
 
-This guide covers a **test build** on the same Minecraft version, loader, identity configuration and data directory. Rehearse on a private copy with disposable test accounts before scheduling maintenance. A 1.2.0 database opens in place. Do not run the migration importer on your own QLogin database.
+This guide covers an upgrade to **1.2.1** on the same Minecraft version, loader, identity configuration and data directory. Rehearse on a private copy with disposable test accounts before scheduling maintenance. A 1.2.0 database opens in place. Do not run the migration importer on your own QLogin database.
 
 ## 1. Stop and save a restore point
 
@@ -18,7 +18,7 @@ This guide covers a **test build** on the same Minecraft version, loader, identi
 
 ## 2. Install one matching JAR
 
-Match the file, SHA-256, mapping and runtime to the [candidate matrix](support-matrix.csv). Move the old JAR outside the load path. Install one replacement. Keep the database filename and original key together. Start with access still closed. Check for duplicate providers, startup errors and key or database warnings. Never use a server hot reload to replace a JAR.
+Match the file, SHA-256, mapping and runtime to the [release matrix](support-matrix.csv). Move the old JAR outside the load path. Install one replacement. Keep the database filename and original key together. Start with access still closed. Check for duplicate providers, startup errors and key or database warnings. Never use a server hot reload to replace a JAR.
 
 Run `qlogin status` and `qlogin doctor` at the server console. On a mod host retry once initialization finishes. Expect a readable database. For enrolled test accounts check that a sample decrypts. `config=legacy` is expected with unversioned JSON. Missing options inherit defaults in memory. Compare `loginmod.defaults-1.2.1.json` and `CONFIG-1.2.1.md` with the live files before changing anything. Leave existing values and custom translations in place. Unknown configuration versions require review. See [diagnostics](administration.md#diagnostics).
 
@@ -43,4 +43,4 @@ With JDK 25 and Python 3.10+ in the adapter source tree, provide two trusted ser
 python tools/upgrade_test.py path/to/QLogin-1.2.0-fabric-1.21.11.jar path/to/QLogin-1.2.1-fabric-1.21.11.jar
 ```
 
-The [fixture](../tests/UpgradeProbe.java) runs three separate JVMs in temporary directories. It registers a disposable player, checks logout and reconnect, adds encrypted test factors, saves a stopped backup, opens it with the candidate, checks old settings and language, signs in with both factors, previews and applies a sample import, then restores the original files by checksum. It reopens them with 1.2.0 and checks that the imported account is absent. Expect `PASS baseline`, `PASS upgrade`, `PASS restore` and both JAR hashes. The drill does not start a game server or read live player data.
+The [fixture](../tests/UpgradeProbe.java) runs three separate JVMs in temporary directories. It registers a disposable player, checks logout and reconnect, adds encrypted test factors, saves a stopped backup, opens it with 1.2.1, checks old settings and language, signs in with both factors, previews and applies a sample import, then restores the original files by checksum. It reopens them with 1.2.0 and checks that the imported account is absent. Expect `PASS baseline`, `PASS upgrade`, `PASS restore` and both JAR hashes. The drill does not start a game server or read live player data.

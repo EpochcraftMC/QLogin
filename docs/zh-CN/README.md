@@ -1,8 +1,8 @@
-# QLogin 1.2.1 候选版使用教程
+# QLogin 1.2.1 使用教程
 
-[English](../README.md) · [下载安装包](https://github.com/EpochcraftMC/QLogin/releases) · [版本支持表](../support-matrix.csv) · [提交问题](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
+[English](../README.md) · [下载 1.2.1 安装包](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1) · [版本支持表](../support-matrix.csv) · [提交问题](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
 
-**1.2.1 尚未正式发布。** 使用已发布的 1.2.0 时请查看[对应版本教程](https://github.com/EpochcraftMC/QLogin/tree/1.2.0/docs/zh-CN)。
+仍在使用 1.2.0 时请查看[对应版本教程](https://github.com/EpochcraftMC/QLogin/tree/1.2.0/docs/zh-CN)。
 
 QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标题显示当前步骤，副标题给出命令，物品栏上方显示剩余时间。服主可以在语言文件中修改这些提示。
 
@@ -22,7 +22,7 @@ QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标�
 
 ### 第一步，选对文件
 
-从服务端启动日志确认 Minecraft 版本、加载器和 Java 版本。在[候选版支持表](../support-matrix.csv)找到对应的文件，核对 SHA-256。每台服务器只安装一个 JAR。完整压缩包要先解压，再取出需要的文件。
+从服务端启动日志确认 Minecraft 版本、加载器和 Java 版本。在[版本支持表](../support-matrix.csv)找到对应的文件，核对 SHA-256。每台服务器只安装一个 JAR。完整压缩包要先解压，再取出需要的文件。
 
 | 服务端示例 | 文件名 | 放置位置 |
 | --- | --- | --- |

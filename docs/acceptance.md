@@ -1,8 +1,8 @@
 # Development checks for issues #2–#9
 
-[Plan #10](https://github.com/EpochcraftMC/QLogin/issues/10) · [Candidate verification](verification.md) · [1.2.0 baseline](https://github.com/EpochcraftMC/QLogin/blob/1.2.0/docs/verification.md) · [Private reporting](../SECURITY.md)
+[Plan #10](https://github.com/EpochcraftMC/QLogin/issues/10) · [Release verification](verification.md) · [1.2.0 baseline](https://github.com/EpochcraftMC/QLogin/blob/1.2.0/docs/verification.md) · [Private reporting](../SECURITY.md)
 
-These checks describe the 1.2.1 development branch. The [candidate matrix](support-matrix.csv) and [live server records](server-checks.csv) are tied to the tested files. The previous public release is 1.2.0.
+These checks describe the 1.2.1 release. The [release matrix](support-matrix.csv) and [live server records](server-checks.csv) are tied to the tested files. The previous public release is 1.2.0.
 
 ## Baseline and decision rules (#8)
 
@@ -17,7 +17,7 @@ Start from tag `1.2.0` at `3a2fe6945fda7e31913cde5dfbdde9078152a2b0`. A local re
 
 The Paper adapter checks the connection on vehicle entry, on general entity mounts, on vehicle movement, on join and logout, and before the next login commit. A locked rider is removed individually. If the server cannot detach the rider or restore the locked position, the connection is closed. The guard does not change inventory or move other riders.
 
-The loopback fixture in [tests/paper](../tests/paper/WorldCheck.java) uses a real player whose disposable name starts with `QTest`. Compile it against the Spigot 1.12.2 API and the candidate plugin, with the fixture's own plugin.yml. Install only in a temporary test world bound to 127.0.0.1. Check `qworld <name> state` and `qworld <name> ready`. Wait for a valid player, a loaded chunk and an actively tracked entity. Then use `cart`, `boat`, `horse` in place of `state` to attempt a plugin mount. Use `hold` after sign-in for logout and disconnect tests. The fixture compares inventory contents and the locked position immediately after each attempt. The state command checks the actual passenger flag again on the next step. The test compares the rider’s vehicle reference with the vehicle’s passenger list. Older APIs can return success even when the mount was cancelled. The separate `untracked` fixture requires an entity which the server has not started tracking. It checks both sides of the dismount on a later tick.
+The loopback fixture in [tests/paper](../tests/paper/WorldCheck.java) uses a real player whose disposable name starts with `QTest`. Compile it against the Spigot 1.12.2 API and the 1.2.1 plugin, with the fixture's own plugin.yml. Install only in a temporary test world bound to 127.0.0.1. Check `qworld <name> state` and `qworld <name> ready`. Wait for a valid player, a loaded chunk and an actively tracked entity. Then use `cart`, `boat`, `horse` in place of `state` to attempt a plugin mount. Use `hold` after sign-in for logout and disconnect tests. The fixture compares inventory contents and the locked position immediately after each attempt. The state command checks the actual passenger flag again on the next step. The test compares the rider’s vehicle reference with the vehicle’s passenger list. Older APIs can return success even when the mount was cancelled. The separate `untracked` fixture requires an entity which the server has not started tracking. It checks both sides of the dismount on a later tick.
 
 | Java client scenario | Entry and position | Follow-up |
 | --- | --- | --- |
@@ -55,8 +55,8 @@ Use [the local reset procedure](administration.md#private-password-reset). A dis
 | Loopback test | Host saw the dummy old-style argument | Later test listener saw it | Reset password during the new reset |
 | --- | --- | --- | --- |
 | Paper 1.21.11 and 26.4.1, original 1.2.0, default logging | Yes | Yes | N/A |
-| Same builds, candidate with default logging | Yes | No | Absent from both host outputs |
-| Same builds, candidate with host command logging off | No | No | Absent, including the subsequent player login |
+| Same builds, 1.2.1 with default logging | Yes | No | Absent from both host outputs |
+| Same builds, 1.2.1 with host command logging off | No | No | Absent, including the subsequent player login |
 | Fabric, Quilt, Forge, NeoForge on 1.21.11 | No | No listener installed | Absent, including the subsequent player login |
 
 On all four mod servers the signed-in operator's old reset form was refused. The server console started and confirmed the private reset. The old connection was disconnected and the replacement password still led to a TOTP prompt. The two Paper builds also disconnected the previous player. We measured console output and local server logs with generated test values. Never type a final password in an admin command. Other player commands may be logged by the host before QLogin handles them.
@@ -79,7 +79,7 @@ A separate loopback exercise used the official AuthMe 6.1.0 Paper build 2795 on 
 
 ## Reconnect decision (#7)
 
-The 1.2.1 candidate has no reconnect grace, token, cache, implicit IP trust or new switch. Each new connection starts locked. A full sign-in is required according to the current policy. Existing optional online-mode and Floodgate first-factor decisions are evaluated again on each connection. An enrolled second factor still applies. A successful login event or the API's aggregate UUID status cannot authorize a new connection.
+QLogin 1.2.1 has no reconnect grace, token, cache, implicit IP trust or new switch. Each new connection starts locked. A full sign-in is required according to the current policy. Existing optional online-mode and Floodgate first-factor decisions are evaluated again on each connection. An enrolled second factor still applies. A successful login event or the API's aggregate UUID status cannot authorize a new connection.
 
 [ReconnectTest](../core/src/test/java/epochcraft/cn/qlogin/ReconnectTest.java) checks overlapping and subsequent sessions, same offline name/UUID/IP, a different account behind the same IP, a different or unknown address, restart, logout, password change, staff lock, deletion, pending TOTP, completed TOTP, provider transitions and factor removal. The three tests passed with controlled identities. The vehicle cases above also verify that a real loopback player starts locked after reconnecting.
 
@@ -108,4 +108,4 @@ For an ordinary compatibility problem, copy the following fields into a [bug rep
 
 ## Command design (#9)
 
-The [proposed grouping](command-design.md) is a design document. The candidate keeps existing player commands, aliases and administrative permissions. The old reset form is rejected. Use the [current command guide](players.md) and [console procedures](administration.md) for this build.
+The [proposed grouping](command-design.md) is a design document. QLogin 1.2.1 keeps existing player commands, aliases and administrative permissions. The old reset form is rejected. Use the [current command guide](players.md) and [console procedures](administration.md) for this build.

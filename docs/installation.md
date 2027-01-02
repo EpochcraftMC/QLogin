@@ -2,13 +2,13 @@
 
 [Guides](README.md) · [Player commands](players.md) · [中文](zh-CN/README.md)
 
-This page describes the **unreleased 1.2.1 candidate**. Upgrading an existing 1.2.0 server? Follow [the backup, upgrade and restore guide](upgrade-1.2.1.md). The [1.2.0 installation guide](https://github.com/EpochcraftMC/QLogin/blob/1.2.0/docs/installation.md) applies to published packages.
+[Download QLogin 1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1). Upgrading an existing 1.2.0 server? Follow [the backup, upgrade and restore guide](upgrade-1.2.1.md). The [1.2.0 installation guide](https://github.com/EpochcraftMC/QLogin/blob/1.2.0/docs/installation.md) covers the previous release.
 
 ## Choose one server file
 
 Check the server startup log for the **Minecraft version**, **loader** and **Java version**. A game version alone is insufficient to identify a mod. The [support matrix](support-matrix.csv) lists available combinations. Use the Java runtime required by your server distribution.
 
-| Example server | 1.2.1 candidate file | Destination |
+| Example server | 1.2.1 file | Destination |
 | --- | --- | --- |
 | Fabric 1.21.1 | `QLogin-1.2.1-fabric-1.21.1.jar` | `mods/` |
 | Quilt 1.21.1 | `QLogin-1.2.1-quilt-1.21.1.jar` | `mods/` |
@@ -20,8 +20,8 @@ For older Fabric and Quilt targets, check the mapping column for **Legacy Fabric
 
 ## New server
 
-1. Stop the server. Select the matching candidate JAR from the verified build. If you downloaded an archive, extract just your JAR.
-2. Compare its SHA-256 with the candidate matrix. For example, run one of these commands in the download directory.
+1. Stop the server. Select the matching JAR from the release. If you downloaded an archive, extract just your JAR.
+2. Compare its SHA-256 with the release matrix. For example, run one of these commands in the download directory.
 
    Windows PowerShell
 

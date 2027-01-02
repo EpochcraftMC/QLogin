@@ -1,8 +1,8 @@
-# QLogin 1.2.1 candidate verification
+# QLogin 1.2.1 verification
 
 [中文验收指南](zh-CN/verification.md) · [Upgrade and rollback](upgrade-1.2.1.md) · [Security checks and limitations](acceptance.md)
 
-This is an unreleased candidate. [GitHub Actions](https://github.com/EpochcraftMC/QLogin/actions/runs/53261709549) completed **182 of 182 jobs** on [commit 9952a420a](https://github.com/EpochcraftMC/QLogin/commit/9952a420a05421e2477ed0817a447f0871b2db35). The [1.2.0 verification notes](https://github.com/EpochcraftMC/QLogin/blob/1.2.0/docs/verification.md) describe the published baseline.
+[GitHub Actions](https://github.com/EpochcraftMC/QLogin/actions/runs/53261709549) completed **182 of 182 jobs** on [commit 9952a420a](https://github.com/EpochcraftMC/QLogin/commit/9952a420a05421e2477ed0817a447f0871b2db35). The [1.2.0 verification notes](https://github.com/EpochcraftMC/QLogin/blob/1.2.0/docs/verification.md) describe the published baseline.
 
 ## Choose the right evidence
 
@@ -36,7 +36,7 @@ The 179 local mod JARs have different compressed bytes from their corresponding 
 
 | Column | Meaning |
 | --- | --- |
-| `sha256` | Hash of the exact JAR in the candidate archive |
+| `sha256` | Hash of the exact JAR in the release archive |
 | `ci_jar_sha256` | Hash of the JAR produced by the linked Ubuntu job |
 | `contents_sha256` | The job's `CONTENTS` digest. Hash the sorted ZIP entry names, each followed by a zero byte and the 32-byte SHA-256 of its contents. The [Paper checker](../paper/check.py) ignores directories and normalizes CRLF in selected text files. |
 
