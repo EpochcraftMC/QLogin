@@ -186,6 +186,32 @@ class ReconnectWindowTest {
         try (Gate gate = start(ENABLED)) { assertTrue(join(gate, online()).locked()); }
     }
 
+    @Test void expiryAtTheSecondFactorRevertsToPasswordWithoutWaitingForAnotherCommand() throws Exception {
+        String secret = Totp.generate();
+        try (Accounts db = new Accounts(dir)) {
+            db.register(id, "Alex", "fixture-pass", IP);
+            db.setFactor(id, "totp", secret, -1);
+        }
+        try (Gate gate = start("{\"reconnect_trusted_direct\":true,\"reconnect_grace_minutes\":1,"
+                + "\"login_timeout_seconds\":180}")) {
+            Gate.Session first = join(gate, online());
+            first.command("login fixture-pass", false);
+            flush(gate, first);
+            first.command("login " + Totp.code(secret, System.currentTimeMillis()/30000L), false);
+            flush(gate, first);
+            assertFalse(first.locked());
+            first.closeAfterTimeout();
+            Gate.Session next = join(gate, online());
+            assertTrue(next.locked());
+            output.clear();
+            time.set(TimeUnit.MINUTES.toNanos(1));
+            flush(gate, next);
+            assertTrue(output.toString().contains("/login <password>"));
+            assertTrue(next.locked());
+            assertEquals(1, logins.size());
+        }
+    }
+
     @Test void pendingTotpNeverIssuesAndResumptionAlwaysRequiresAFreshSecondFactor() throws Exception {
         String secret = Totp.generate();
         try (Accounts db = new Accounts(dir)) {

@@ -36,7 +36,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
     private final LongSupplier nanoTime;
     private final Accounts db;
     private final ResetRequest reset;
-    private final ReconnectWindow reconnect = new ReconnectWindow();
+    private final ReconnectWindow reconnect;
     private final Set<Session> sessions = ConcurrentHashMap.newKeySet();
     private final CopyOnWriteArrayList<Consumer<LoginEvent>> listeners = new CopyOnWriteArrayList<>();
     private final ThreadPoolExecutor worker = executor("QLogin SQLite", 128);
@@ -70,6 +70,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
     Gate(Path directory, LongSupplier time, Mailer mailer) throws IOException, SQLException {
         this.directory = directory;
         this.nanoTime = time;
+        this.reconnect = new ReconnectWindow(sessions, time);
         this.mailer = mailer;
         config = Settings.read(directory);
         reset = new ResetRequest(directory);
@@ -209,7 +210,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         private final VerifiedPeer peer;
         private final Settings policy;
         private volatile boolean revoked;
-        private ReconnectWindow.Grant grant;
+        private volatile ReconnectWindow.Grant grant;
         private boolean mayIssue;
         private volatile boolean localAccount, totpEnabled, emailLinked;
         private boolean migrationHintShown;
@@ -250,8 +251,12 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 kick = config.text("identity.conflict");
                 return;
             }
-            if (exists && grantValid() && id.equals(db.find(name))) firstFactor(Method.RECONNECT);
-            else if (identity == Identity.ONLINE_MODE && config.premium_auto_login) firstFactor(Method.ONLINE_MODE);
+            if (exists && grantValid() && id.equals(db.find(name))) {
+                firstFactor(Method.RECONNECT);
+                return;
+            }
+            grant = null;
+            if (identity == Identity.ONLINE_MODE && config.premium_auto_login) firstFactor(Method.ONLINE_MODE);
             else if (identity == Identity.FLOODGATE && config.floodgate_auto_login) firstFactor(Method.FLOODGATE);
             else {
                 hint = exists ? "login.registered" : "login.unregistered";
@@ -265,7 +270,8 @@ public final class Gate implements QLoginApi, AutoCloseable {
         public boolean locked() { return inactive() || !authenticated; }
 
         private boolean grantValid() {
-            return grant != null && !revoked && policy == config && grant.current(nanoTime.getAsLong());
+            ReconnectWindow.Grant current = grant;
+            return current != null && !revoked && policy == config && current.current(nanoTime.getAsLong());
         }
 
         @Override public void close() { end(false); }
@@ -280,6 +286,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
                     reconnect.issue(peer, name, nanoTime.getAsLong(), policy.reconnect_grace_minutes);
                 }
                 disconnected = true;
+                grant = null;
                 sessions.remove(this);
             }
             resetSecrets();
@@ -300,6 +307,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         private synchronized void logout() {
             revokeReconnect(id);
             authenticated = false;
+            grant = null;
             mayIssue = false;
             resetSecrets();
             replies.clear();
@@ -325,7 +333,9 @@ public final class Gate implements QLoginApi, AutoCloseable {
         }
 
         private synchronized LoginEvent commitLogin() {
-            if (pending == null || busy.get() || inactive()) return null;
+            if (busy.get() || inactive()) return null;
+            if (awaitingCode == Method.RECONNECT && !grantValid()) restartLogin();
+            if (pending == null) return null;
             synchronized (sessions) {
                 LoginEvent event = pending;
                 if (event == null || inactive()) return null;
@@ -343,6 +353,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         }
 
         private void restartLogin() {
+            grant = null;
             resetSecrets();
             replies.clear();
             hint = "login.registered";
@@ -357,7 +368,6 @@ public final class Gate implements QLoginApi, AutoCloseable {
         public void tick(Consumer<String> send, Consumer<String> disconnect, LoginDisplay display) {
             if (closed || disconnected) return;
             Settings cfg = config;
-            synchronized (sessions) { reconnect.expire(nanoTime.getAsLong()); }
             long elapsed = TimeUnit.NANOSECONDS.toSeconds(nanoTime.getAsLong() - start);
             boolean timed = cfg.kick_on_timeout && cfg.login_timeout_seconds > 0;
             if (kick == null && !authenticated && timed && elapsed >= cfg.login_timeout_seconds) {

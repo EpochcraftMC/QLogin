@@ -26,7 +26,8 @@ subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '-d', target,
                 os.pathsep.join(map(str, (asm, plugin, apis[0])))], check=True)
 subprocess.run([JAVA, '-cp', os.pathsep.join(map(str, (asm, target))), 'CheckApi', plugin, *apis], check=True)
 subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '--release', '8', '-Xlint:-options',
-                '-d', target, here / 'PaperTest.java', '-classpath', os.pathsep.join(map(str, (plugin, apis[0])))],
+                '-d', target, here / 'PaperTest.java', *(here.parent / 'tests/identity').glob('*.java'),
+                '-classpath', os.pathsep.join(map(str, (plugin, apis[0])))],
                check=True)
 runtimes = {25: JAVA}
 for level in (8, 16, 17, 21):
@@ -39,6 +40,9 @@ for level, runtime in runtimes.items():
         subprocess.run([runtime, *opts, '-Djava.io.tmpdir=' + folder, '-cp',
                         os.pathsep.join(map(str, (target, plugin, apis[0]))),
                         'epochcraft.cn.qlogin.paper.listener.PaperTest', folder], check=True)
+        subprocess.run([runtime, *opts, '-Djava.io.tmpdir=' + folder, '-cp',
+                        os.pathsep.join(map(str, (target, plugin, apis[0]))),
+                        'epochcraft.cn.qlogin.IdentityTest'], check=True, timeout=120)
 
 # Compare unpacked entries across Maven hosts. Maven writes pom.properties
 # and the plugin's own text resources with the host's line endings.
