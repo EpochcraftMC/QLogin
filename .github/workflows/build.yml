@@ -57,18 +57,22 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       matrix: ${{ steps.list.outputs.matrix }}
+      assemble: ${{ steps.list.outputs.assemble }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - id: list
         env:
-          MC: ${{ inputs.minecraft || (contains(github.event.head_commit.message, '[focused]') && '1.21.11') || 'all' }}
+          MC: ${{ inputs.minecraft || (contains(github.event.head_commit.message, '[focused]') && '1.21.11') || (contains(github.event.head_commit.message, '[sample]') && 'sample') || 'all' }}
           LOADER: ${{ inputs.loader }}
         run: |
           set -eo pipefail
           matrix=$(python3 tools/matrix.py)
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+          if [[ "$MC" == "all" || "$MC" == "sample" ]] && [[ "${LOADER:-all}" == "all" ]]; then
+            echo "assemble=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Fetch and verify common Maven dependencies once
         run: |
@@ -101,6 +105,11 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - id: game
+        uses: actions/setup-java@v5
+        with:
+          distribution: ${{ matrix.java == 16 && 'zulu' || 'temurin' }}
+          java-version: ${{ matrix.java }}
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -112,12 +121,26 @@ jobs:
       - name: Compile against the pinned server and loader, then verify jar
         run: python3 tools/build.py "${{ matrix.mc }}" "${{ matrix.loader }}"
       - name: Test registration, pre-login command restrictions and SQLite migration
+        env:
+          GAME_HOME: ${{ steps.game.outputs.path }}
+          GAME_JAVA: ${{ matrix.java }}
         run: python3 tools/test.py dist/*.jar
       - name: Verify mixins in the actual server loader before launch
         if: matrix.loader == 'fabric' || matrix.loader == 'quilt'
         run: python3 tools/loader_test.py "${{ matrix.mc }}" "${{ matrix.loader }}"
       - name: Exercise upgrade and recovery from the last public package
         run: python3 tools/previous.py dist/*.jar
+      - if: needs.plan.outputs.assemble == 'true'
+        name: Store verified bytes without repeating the SQLite natives
+        run: python3 tools/ci_bundle.py split dist/*.jar
+      - if: needs.plan.outputs.assemble == 'true'
+        uses: actions/upload-artifact@v5
+        with:
+          name: part-${{ matrix.loader }}-${{ matrix.mc }}
+          path: build/parts/
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
       - if: inputs.upload
         uses: actions/upload-artifact@v5
         with:
@@ -130,10 +153,32 @@ jobs:
     name: Paper / Spigot API 1.12.2 through 26.4.1
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      sha: ${{ steps.digest.outputs.sha }}
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - id: java8
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '8'
+      - id: java16
+        uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: '16'
+      - id: java17
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - id: java21
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -142,11 +187,50 @@ jobs:
           cache-dependency-path: paper/pom.xml
       - run: mvn -B -f paper/pom.xml clean package
       - run: python3 paper/check.py
+        env:
+          TEST_JAVA_8: ${{ steps.java8.outputs.path }}
+          TEST_JAVA_16: ${{ steps.java16.outputs.path }}
+          TEST_JAVA_17: ${{ steps.java17.outputs.path }}
+          TEST_JAVA_21: ${{ steps.java21.outputs.path }}
       - name: Exercise upgrade and recovery from the last public plugin
         run: python3 tools/previous.py paper/target/QLogin-Paper-*.jar
+      - id: digest
+        run: echo "sha=$(sha256sum paper/target/QLogin-Paper-*.jar | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v5
         with:
           name: QLogin-Paper
           path: paper/target/QLogin-Paper-*.jar
           retention-days: 7
+          if-no-files-found: error
+
+  bundle:
+    name: Verify and assemble tested server packages
+    needs: [plan, core, paper, mod]
+    if: needs.plan.outputs.assemble == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: part-*
+          path: build/parts
+          merge-multiple: true
+      - uses: actions/download-artifact@v5
+        with:
+          name: QLogin-Paper
+          path: paper/target
+      - name: Compare SHA-256 with each tested JAR and generate the matrix
+        env:
+          MATRIX: ${{ needs.plan.outputs.matrix }}
+          PAPER_SHA: ${{ needs.paper.outputs.sha }}
+        run: python3 tools/ci_bundle.py assemble
+      - uses: actions/upload-artifact@v5
+        with:
+          name: QLogin-tested-packages
+          path: build/candidate/
+          retention-days: 7
+          compression-level: 0
           if-no-files-found: error

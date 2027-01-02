@@ -22,13 +22,23 @@ asm = resolve('deps/tiny.jar')
 target = here / 'target'
 plugin, = target.glob('QLogin-Paper-*.jar')
 subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '-d', target,
-                here / 'CheckApi.java', here / 'PaperTest.java', '-classpath',
+                here / 'CheckApi.java', '-classpath',
                 os.pathsep.join(map(str, (asm, plugin, apis[0])))], check=True)
 subprocess.run([JAVA, '-cp', os.pathsep.join(map(str, (asm, target))), 'CheckApi', plugin, *apis], check=True)
-with tempfile.TemporaryDirectory() as folder:
-    subprocess.run([JAVA, '--enable-native-access=ALL-UNNAMED', '-Djava.io.tmpdir=' + folder, '-cp',
-                    os.pathsep.join(map(str, (target, plugin, apis[0]))),
-                    'epochcraft.cn.qlogin.paper.listener.PaperTest', folder], check=True)
+subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '--release', '8', '-Xlint:-options',
+                '-d', target, here / 'PaperTest.java', '-classpath', os.pathsep.join(map(str, (plugin, apis[0])))],
+               check=True)
+runtimes = {25: JAVA}
+for level in (8, 16, 17, 21):
+    if os.getenv('TEST_JAVA_' + str(level)):
+        runtimes[level] = Path(os.environ['TEST_JAVA_' + str(level)]) / 'bin/java'
+for level, runtime in runtimes.items():
+    with tempfile.TemporaryDirectory() as folder:
+        opts = ['--enable-native-access=ALL-UNNAMED'] if level >= 24 else []
+        print('Test packaged plugin on Java', level, flush=True)
+        subprocess.run([runtime, *opts, '-Djava.io.tmpdir=' + folder, '-cp',
+                        os.pathsep.join(map(str, (target, plugin, apis[0]))),
+                        'epochcraft.cn.qlogin.paper.listener.PaperTest', folder], check=True)
 
 # Compare unpacked entries across Maven hosts. Maven writes pom.properties
 # and the plugin's own text resources with the host's line endings.

@@ -40,9 +40,14 @@ jar = Path(sys.argv[1]).resolve()
 with tempfile.TemporaryDirectory() as tmp:
     cp = os.pathsep.join(map(str, [jar, resolve('deps/gson.jar'), tmp]))
     tests = [ROOT / 'tests/GateTest.java', *(ROOT / 'tests/identity').glob('*.java')]
-    subprocess.run([JAVAC, '-encoding', 'UTF-8', '-proc:none', '-cp', cp, '-d', tmp, *tests], check=True)
+    subprocess.run([JAVAC, '-encoding', 'UTF-8', '--release', '8', '-Xlint:-options', '-proc:none',
+                    '-cp', cp, '-d', tmp, *tests], check=True)
+    level = int(os.environ.get('GAME_JAVA', '25'))
+    runtime = Path(os.environ['GAME_HOME']) / 'bin/java' if os.getenv('GAME_HOME') else JAVA
+    opts = ['--enable-native-access=ALL-UNNAMED'] if level >= 24 else []
+    print('Test packaged server on Java', level, flush=True)
     for name in ('GateTest', 'IdentityTest'):
-        subprocess.run([JAVA, '--enable-native-access=ALL-UNNAMED', '-Djava.io.tmpdir=' + tmp, '-cp', cp,
+        subprocess.run([runtime, *opts, '-Djava.io.tmpdir=' + tmp, '-cp', cp,
                         'epochcraft.cn.qlogin.' + name], cwd=tmp, check=True, timeout=120)
     mc = jar.stem.rsplit('-', 1)[-1]
     if '-forge-' in jar.stem and mc in INDEX and (1, 13) <= version(mc) < (1, 17):
