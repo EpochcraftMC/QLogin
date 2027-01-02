@@ -6,6 +6,7 @@ import epochcraft.cn.qlogin.Gate;
 import epochcraft.cn.qlogin.IdentityResolver;
 import epochcraft.cn.qlogin.api.QLoginApi;
 import epochcraft.cn.qlogin.paper.listener.PlayerListener;
+import epochcraft.cn.qlogin.paper.listener.VehicleGuard;
 import net.md_5.bungee.api.ChatMessageType;
 import net.md_5.bungee.api.chat.TextComponent;
 import org.bukkit.command.Command;
@@ -30,13 +31,18 @@ import java.util.logging.Level;
 
 /** One Paper adapter for all supported APIs. Server login and chat entry points fail closed. */
 public final class QLoginPaper extends JavaPlugin {
-    private final Map<Player, Gate.Session> sessions = Collections.synchronizedMap(new IdentityHashMap<>());
-    private volatile Gate gate;
     private static final String UNAVAILABLE = "QLogin unavailable. Contact the server owner.";
+    private final Map<Player, Gate.Session> sessions = Collections.synchronizedMap(new IdentityHashMap<>());
+    private final VehicleGuard vehicles = new VehicleGuard(this::locked, player -> {
+        forget(player);
+        player.kickPlayer(UNAVAILABLE);
+    });
+    private volatile Gate gate;
 
     @Override public void onEnable() {
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         try {
+            vehicles.register(this);
             Path directory = getDataFolder().toPath();
             migrateConfig(directory);
             gate = new Gate(directory);
@@ -83,9 +89,11 @@ public final class QLoginPaper extends JavaPlugin {
         Gate.Session session = service.connect(player.getUniqueId(), player.getName(), ip,
                 IdentityResolver.resolve(player.getUniqueId(), getServer().getOnlineMode()));
         sessions.put(player, session);
+        vehicles.check(player);
     }
 
     public void forget(Player player) {
+        vehicles.forget(player);
         Gate.Session session = sessions.remove(player);
         if (session != null) session.close();
     }
@@ -94,10 +102,12 @@ public final class QLoginPaper extends JavaPlugin {
         for (Player player : getServer().getOnlinePlayers()) {
             Gate.Session session = sessions.get(player);
             if (session == null) continue;
+            if (session.locked()) vehicles.check(player);
             session.tick(player::sendMessage, player::kickPlayer, (title, subtitle, bar) -> {
                 player.sendTitle(title, subtitle, 0, 30, 5);
                 player.spigot().sendMessage(ChatMessageType.ACTION_BAR, TextComponent.fromLegacyText(bar));
             });
+            if (!session.locked()) vehicles.forget(player);
         }
     }
 
@@ -108,7 +118,11 @@ public final class QLoginPaper extends JavaPlugin {
 
     public boolean dispatch(Player player, String raw) {
         Gate.Session session = sessions.get(player);
-        return session == null || session.command(raw, player.hasPermission("qlogin.admin"));
+        if (session == null) return true;
+        boolean wasLocked = session.locked();
+        boolean consumed = session.command(raw, player.hasPermission("qlogin.admin"));
+        if (!wasLocked && session.locked()) vehicles.check(player);
+        return consumed;
     }
 
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
@@ -137,6 +151,7 @@ public final class QLoginPaper extends JavaPlugin {
         Gate service = gate;
         gate = null;
         sessions.clear();
+        vehicles.clear();
         getServer().getServicesManager().unregisterAll(this);
         if (service != null) {
             try { service.close(); }

@@ -12,3 +12,20 @@ Start from tag `1.2.0` at `3a2fe6945fda7e31913cde5dfbdde9078152a2b0`. A local re
 2. Check command aliases, log redaction, original configuration, language files and disposable migration sources. Test with the server stopped for backups. Restore the database, sidecars, matching key, configuration and original JAR together. Never test against a production account directory.
 3. Rebuild all targets. Separate live world checks from JVM, loader, signature and API checks. Record untested combinations. Hash the tested files before staging. Reject missing, changed or additional artifacts.
 4. Record independent results and limits for each issue. Only merged, verified changes belong in a released changelog. A successful build does not authorize publication.
+
+## Vehicle protection (#2)
+
+The Paper adapter checks the connection on vehicle entry, on general entity mounts, on vehicle movement, on join and logout, and before the next login commit. A locked rider is removed individually. If the server cannot detach the rider or restore the locked position, the connection is closed. The guard does not change inventory or move other riders.
+
+The loopback fixture in [tests/paper](../tests/paper/WorldCheck.java) uses a real player whose disposable name starts with `QTest`. Compile it against the Spigot 1.12.2 API and the candidate plugin, with the fixture's own plugin.yml. Install only in a temporary test world bound to 127.0.0.1. Check `qworld <name> state`, then use `cart`, `boat`, `horse` in place of `state` to attempt a plugin mount. Use `hold` after sign-in for logout and disconnect tests. The fixture compares inventory contents and the locked position immediately after each attempt. The state command checks the actual passenger flag again on the next step.
+
+| Java client scenario | Entry and position | Follow-up |
+| --- | --- | --- |
+| Password pending | All three rejected, position unchanged | No passenger |
+| Password accepted, no second factor | All three accepted | Normal riding |
+| Logout from minecart | Dismounted, further attempts rejected | No passenger |
+| Disconnect while riding, rejoin | Further attempts rejected, position stable during attempts | No inherited login |
+| Operator after password, TOTP pending | All three rejected, position unchanged | No passenger |
+| Operator after TOTP | All three accepted | Normal riding |
+
+Initial checks used Paper 1.21.11 build 133 and Leaf 1.21.11 build 188 on Java 25, each with and without ViaVersion 5.13.2, Geyser-Spigot 2.13.0 build 1361 and Floodgate 2.2.5 build 143. All six rows passed on each stack. A local Java client was used even with the bridge loaded. Actual Bedrock sign-in and production proxy forwarding remain unverified. The unit tests additionally cover a separate connection with the same UUID, a shared vehicle, an already cancelled event, a failed dismount and a denied position restore.

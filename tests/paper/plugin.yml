@@ -1,0 +1,8 @@
+name: QLoginWorldCheck
+version: 1
+main: dev.qlogincheck.WorldCheck
+depend: [QLoginPaper]
+commands:
+  qworld:
+    description: Inspect a disposable test rider on a loopback test server
+    permission: qlogin.worldcheck.console

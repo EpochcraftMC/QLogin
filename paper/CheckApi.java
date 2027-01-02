@@ -60,6 +60,9 @@ public final class CheckApi {
         if (refs.isEmpty() || types.isEmpty() || args.length < 2) throw new AssertionError("Empty API test");
         for (int i = 1; i < args.length; i++) {
             try (var api = new JarFile(args[i])) {
+                if (api.getEntry("org/bukkit/event/entity/EntityMountEvent.class") == null &&
+                        api.getEntry("org/spigotmc/event/entity/EntityMountEvent.class") == null)
+                    throw new NoClassDefFoundError(args[i] + " missing EntityMountEvent");
                 for (String type : types) if (api.getJarEntry(type + ".class") == null)
                     throw new NoClassDefFoundError(args[i]+" "+type);
                 for (Ref ref : refs) if (!resolves(api,ref.owner,ref,new HashSet<>()))
