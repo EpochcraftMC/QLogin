@@ -1,6 +1,6 @@
 # 从 QLogin 1.2.0 升级到 1.2.1
 
-[English](../upgrade-1.2.1.md) · [选择安装包](../support-matrix.csv) · [验收记录](../verification.md) · [私密报告](../../SECURITY.md)
+[English](../upgrade-1.2.1.md) · [选择安装包](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/support-matrix.csv) · [验收记录](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/verification.md) · [私密报告](../../SECURITY.md)
 
 先在隔离环境用测试账号复现原来的游戏版本、加载器、身份策略和目录结构。已有 QLogin 账号库直接沿用，无需执行迁移指令。
 
@@ -18,7 +18,7 @@
 
 ## 二、替换一个安装包
 
-在[版本支持表](../support-matrix.csv)核对加载器、映射、Java 版本和 SHA-256。把旧 JAR 移到加载目录之外，只放入匹配的新 JAR。保持数据库原名和配套密钥不变。保持入口关闭，完整重启，检查重复加载和数据库、密钥相关错误。不要用热重载替换 JAR。
+在[版本支持表](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/support-matrix.csv)核对加载器、映射、Java 版本和 SHA-256。把旧 JAR 移到加载目录之外，只放入匹配的新 JAR。保持数据库原名和配套密钥不变。保持入口关闭，完整重启，检查重复加载和数据库、密钥相关错误。不要用热重载替换 JAR。
 
 在服务端控制台依次执行 `qlogin status` 和 `qlogin doctor`。模组首次初始化期间可稍后重试。确认数据库可读，存在加密绑定时检查解密抽样结果。无版本字段的旧配置显示 `config=legacy` 属于正常情况，缺省值只在内存中补齐。对照 `loginmod.defaults-1.2.1.json` 和 `CONFIG-1.2.1.md` 检查原配置及翻译。遇到未知配置版本请先核对备份。详见[诊断说明](server.md#只读诊断)。
 

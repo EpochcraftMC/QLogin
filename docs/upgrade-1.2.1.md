@@ -1,6 +1,6 @@
 # Upgrade from QLogin 1.2.0 to 1.2.1
 
-[中文](zh-CN/upgrade-1.2.1.md) · [Choose a package](support-matrix.csv) · [Test coverage](verification.md) · [Private reporting](../SECURITY.md)
+[中文](zh-CN/upgrade-1.2.1.md) · [Choose a package](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/support-matrix.csv) · [Test coverage](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/verification.md) · [Private reporting](../SECURITY.md)
 
 This guide covers an upgrade to **1.2.1** on the same Minecraft version, loader, identity configuration and data directory. Rehearse on a private copy with disposable test accounts before scheduling maintenance. A 1.2.0 database opens in place. Do not run the migration importer on your own QLogin database.
 
@@ -18,7 +18,7 @@ This guide covers an upgrade to **1.2.1** on the same Minecraft version, loader,
 
 ## 2. Install one matching JAR
 
-Match the file, SHA-256, mapping and runtime to the [release matrix](support-matrix.csv). Move the old JAR outside the load path. Install one replacement. Keep the database filename and original key together. Start with access still closed. Check for duplicate providers, startup errors and key or database warnings. Never use a server hot reload to replace a JAR.
+Match the file, SHA-256, mapping and runtime to the [release matrix](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/support-matrix.csv). Move the old JAR outside the load path. Install one replacement. Keep the database filename and original key together. Start with access still closed. Check for duplicate providers, startup errors and key or database warnings. Never use a server hot reload to replace a JAR.
 
 Run `qlogin status` and `qlogin doctor` at the server console. On a mod host retry once initialization finishes. Expect a readable database. For enrolled test accounts check that a sample decrypts. `config=legacy` is expected with unversioned JSON. Missing options inherit defaults in memory. Compare `loginmod.defaults-1.2.1.json` and `CONFIG-1.2.1.md` with the live files before changing anything. Leave existing values and custom translations in place. Unknown configuration versions require review. See [diagnostics](administration.md#diagnostics).
 

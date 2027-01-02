@@ -1,8 +1,8 @@
-# Command design for a future release
+# QLogin 1.2.2 command map
 
 [Issue #9](https://github.com/EpochcraftMC/QLogin/issues/9) · [Current player commands](players.md) · [Current administrator commands](administration.md)
 
-This is an interaction proposal. QLogin 1.2.1 retains its existing player commands. No alias is deprecated. The grouped forms below need separate implementation and testing before a later release.
+Use `/account` after sign-in to list the operations available for this account and connection. See the [player guide](players.md) for arguments and [administration](administration.md) for permissions. No extra admin command is required.
 
 ## Three common cases
 
@@ -12,9 +12,9 @@ This is an interaction proposal. QLogin 1.2.1 retains its existing player comman
 
 A server or proxy can record player commands. The administrator must review logging and provide a safe recovery channel. A player should stop and contact the owner privately if that channel is unavailable.
 
-## Proposed player menu
+## Signed-in player menu
 
-| Current entry | Proposed display after sign-in | Access and compatibility |
+| Compatible entry | Preferred entry after sign-in | Access and compatibility |
 | --- | --- | --- |
 | `/login`, `/l`, `/log`, `/register`, `/reg`, `/recover` | Keep these top-level entries | Only these labels are accepted while locked, including while awaiting TOTP. The current authentication step determines what a command can do. |
 | `/account status` | `/account status` | Only the caller's factor state. No address or secret. |
@@ -23,11 +23,11 @@ A server or proxy can record player commands. The administrator must review logg
 | `/account email`, `/account verify`, `/account unbind` | `/account email bind / verify / unbind` | Require a password to begin binding or remove it. Confirm only on the originating connection. |
 | `/logout` | `/account logout` | Relock immediately, clear pending factors and detach the rider. |
 
-Use one parser with an exact label table and a single permission check per action. Resolve existing aliases to the same handler without sending a second command to the server. Reject ambiguous syntax. Never reduce namespaced input to a bare label while locked. In a name collision, show an operator configuration warning without player input. The future menu should list only actions usable by the current connection.
+The server processes an alias once. Before authentication it accepts only exact unqualified authentication labels. Completion is restricted to literal command words. Actions requiring an active setup or mail challenge appear only while available. If a legacy password itself equals `setup`, `confirm` or `disable`, use `/account totp setup <password>` to make the intended action explicit. The grouped syntax avoids sending credentials to an incomplete subcommand.
 
 ## Administration
 
-The root remains `/qlogin` with `/loginmod` as an alias. The labels in this table are current. Group them under headings in help without adding mandatory command depth. In the server console omit the initial slash.
+The root remains `/qlogin` with `/loginmod` as an alias. The groups below share the same top-level command. In the server console omit the initial slash.
 
 | Help group | Commands | Caller |
 | --- | --- | --- |
@@ -40,7 +40,6 @@ Paper requires `qlogin.admin` for in-game administration. Mods use the existing 
 
 ## Compatibility and acceptance
 
-- Start a compatibility period only after every platform ships the replacement. Keep working aliases for at least two stable minor releases and six months, whichever is longer. Announce any future retirement in release notes first. Show a generic, rate-limited hint after successful use. Never repeat arguments or warn before authentication. Unsafe reset syntax remains refused throughout.
-- Test the shared core and each of Fabric, Quilt, legacy and modern Forge, NeoForge, Spigot, Paper and Leaf. For each action above compare the old and proposed spelling, return value, side effect and required factors. Repeat as a new player, returning player, pending TOTP, signed-in user, locked operator, signed-in operator and console.
-- Test name collisions, namespaced and mixed-case inputs, help and completion before login and after logout. Suggest only authorized literal subcommands. Never suggest account names, addresses, passwords, codes, seeds or data files. Keep completion empty when the host cannot filter it.
-- Monitor host, proxy and observer logs with disposable values. Verify canceled commands stay canceled, QLogin handles each request once, and player messages reveal no other account. Repeat changes to credentials, removal of factors, migration rejection, lock and disconnect with overlapping connections. No new grouped form is accepted until all hosts pass.
+The 1.2.1 player commands and aliases are retained throughout 1.2.x. No removal date is set. A successful legacy password, email or authenticator operation can display one migration hint per connection. The former reset syntax with a password argument stays refused. Never add a secret to an administrator command.
+
+The [checks](verification.md) distinguish core and packaged command tests from real clients. Test host-specific command collisions before deployment. Disable logging of player credentials at the host, proxy and other plugins. The [acceptance notes](acceptance.md) describe limits of event ordering and log control.

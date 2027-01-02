@@ -12,13 +12,15 @@
 | File | Purpose |
 | --- | --- |
 | `loginmod.json` | Active configuration. Edit this file in UTF-8. |
-| `loginmod.defaults-1.2.1.json` | Reference defaults for comparison. |
-| `CONFIG-1.2.1.md` | Offline configuration guide. |
+| `loginmod.defaults-1.2.2.json` | Reference defaults for comparison. |
+| `CONFIG-1.2.2.md` | Offline configuration guide. |
 | `lang/*.json` | Language files and optional custom overrides. |
 | `players.db`, `loginmod.db` or `qlogin.db` | One SQLite account database. |
 | `qlogin.key` | Created when saving protected account data. Required to decrypt email addresses and authenticator secrets. |
 
 Restrict the directory to the server account. Back up the entire directory while the server is stopped. Keep a separate protected copy of the key.
+
+When `qlogin reload` succeeds, pending email and authenticator enrollment, recovery codes sent by email, reset requests, migration previews and timeout recovery state are cleared. Ask players to start any unfinished enrollment again. Existing bindings remain active. A failed reload keeps the previous settings.
 
 ## Change the language and countdown
 
@@ -84,11 +86,11 @@ A password reset keeps an existing authenticator. Reserve `unregister` for inten
 3. In a **separate terminal** in the server root, run the matching command below. Replace the example filename and player. The helper accepts only the data directory and the exact requested name. It reads the new password twice with terminal echo disabled.
 
 ```sh
-java -cp plugins/QLogin-Paper-1.12.2-26.4.1-1.2.1.jar epochcraft.cn.qlogin.PasswordReset plugins/QLoginPaper Alex
+java -cp plugins/QLogin-Paper-1.12.2-26.4.1-1.2.2.jar epochcraft.cn.qlogin.PasswordReset plugins/QLoginPaper Alex
 ```
 
 ```sh
-java -cp mods/QLogin-1.2.1-fabric-1.21.11.jar epochcraft.cn.qlogin.PasswordReset config/loginmod Alex
+java -cp mods/QLogin-1.2.2-fabric-1.21.11.jar epochcraft.cn.qlogin.PasswordReset config/loginmod Alex
 ```
 
 4. Within five minutes of step 2, repeat `qlogin reset Alex` in the **server console**. Verify the success response. QLogin disconnects all of Alex's sessions, retains the authenticator and invalidates the request. If the helper failed, a pending response alone does not change the password.
@@ -114,3 +116,9 @@ Run `qlogin doctor` in the console or as a signed-in administrator. The first pr
 The report also shows active first-factor policy, enrollment and mail switches. Enrollment controls new authenticators only. Test preview read-only behavior using a disposable source separately.
 
 A new configuration uses `"config-version": 1`. An unversioned file shows `config=legacy` and inherits missing defaults in memory. Existing JSON, translations and older guides remain untouched. An unknown version blocks startup or rejects reload. Correct it using the matching server version and backup. Use the new reference files when comparing options.
+
+## Account menu and timeout policy
+
+Signed-in players use [`/account`](command-design.md) for password, mail, authenticator and sign-out actions. Existing language files remain in place. If they describe older command forms, keep those aliases or update the custom text manually. Both forms reach the same checks. Console-only operations stay off in-game help and completion.
+
+`reconnect_grace_minutes` accepts an integer from 0 to 5, default 0. `reconnect_trusted_direct` defaults to false. Read the [network and second-factor requirements](integrations.md#one-time-timeout-recovery) before enabling either setting. Use `qlogin doctor` to see the policy. A reload invalidates existing opportunities.

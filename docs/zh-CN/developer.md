@@ -59,6 +59,10 @@ AutoCloseable subscription = api.onLogin(event -> {
 ## 事件时机
 
 - 所有必要验证成功后，宿主线程才会触发事件。失败、超时或仍在等待二步验证时没有成功事件。
-- `getMethod()` 表示注册、密码、正版在线模式或 Floodgate 对应的第一步验证方式。`hasSecondFactor()` 表示此次是否使用了验证器。
+- `getMethod()` 表示注册、密码、正版在线模式、Floodgate 或短时重连对应的第一步验证方式。`hasSecondFactor()` 表示此次是否使用了验证器。
 - `isAuthenticated(uuid)` 可查是否有已登录的活动连接。具体连接的权限控制必须依据该连接自己的会话。
 - 回调里只做轻量操作。耗时工作交给集成自己的执行器，访问游戏对象时遵守平台线程要求。
+
+## 1.2.2 新事件类型
+
+`LoginEvent.Method.RECONNECT` 表示新连接已通过身份复核并完成一次性重连。仍需用 `hasSecondFactor()` 判断此次是否完成了二步验证。请为枚举分支补上新值。重连待输入动态码、已过期或失败时，不会产生成功事件。玩家离线后清理集成方的连接状态，避免沿用旧连接权限。事件中不提供重连凭据、IP 或 XUID。

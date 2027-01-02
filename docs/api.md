@@ -50,7 +50,7 @@ Notifications run on the host tick after all required factors succeed. A fresh s
 | --- | --- |
 | `getPlayerId()` | UUID observed by the host |
 | `getName()` | Server-provided player name |
-| `getMethod()` | First factor, one of `REGISTRATION`, `PASSWORD`, `ONLINE_MODE` and `FLOODGATE` |
+| `getMethod()` | First factor, one of `REGISTRATION`, `PASSWORD`, `ONLINE_MODE`, `FLOODGATE` or `RECONNECT` |
 | `hasSecondFactor()` | Whether an authenticator code completed this sign-in |
 
 `api.isAuthenticated(uuid)` reports whether an active authenticated connection exists. Never authorize a particular connection by a global UUID lookup.
@@ -60,3 +60,7 @@ Notifications run on the host tick after all required factors succeed. A fresh s
 Open one `Gate` per data directory. Provide Gson, BCrypt (including Bytes) and SQLite JDBC as declared in [core/build.gradle](../core/build.gradle). Use a fresh `Gate.Session` on every connection. The default `connect(uuid, name, ip)` trusts no external identity. Only a trusted server adapter may call the overload accepting an `Identity`.
 
 Call `session.tick(sendMessage, disconnect, display)` on the host thread. Treat `session.command(raw, isAdmin)` returning true as consumed or blocked. Derive privileges from server state. Gate protected actions with `session.locked()`. Call `session.close()` on disconnect and `gate.close()` on shutdown. Startup failure must leave access locked. Reserve `gate.console(arguments)` for trusted server console input.
+
+## Timeout recovery in 1.2.2
+
+`LoginEvent.Method.RECONNECT` indicates a single completed recovery after a new host identity check. A disconnect, pending challenge or expired recovery produces no success event. Check `hasSecondFactor()` separately. Update exhaustive switches before upgrading. Treat each successful login as a new connection and expire any integration-specific session on quit. No event contains a reusable proof, socket or XUID.

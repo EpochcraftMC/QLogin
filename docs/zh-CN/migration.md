@@ -2,20 +2,28 @@
 
 [教程首页](README.md) · [服主配置](server.md) · [英文迁移指南](../migration.md)
 
-原有 QLogin 用户直接按[1.2.0 升级与回退指南](upgrade-1.2.1.md)或[旧版升级步骤](README.md#安装与升级)操作。下面以其他登录方案迁入 QLogin 为例。
+已有 QLogin 用户按 [1.2.1 升级与回退指南](upgrade-1.2.2.md)操作，直接沿用原库。下面的导入流程用于其他登录系统。
 
 ## 13 个来源的支持情况
 
-请先核对[来源版本、字段、身份规则和验收记录](../migration-sources.md)。目前仅 AuthMe 的部分 SQLite 格式通过原生迁移验证。能自行整理成 CSV 并不代表 QLogin 已支持该产品的所有数据。
+1.2.2 可读取 9 种受限的 SQLite 布局，另有 2 种专用离线导出，2 种尚不支持。请先核对[来源版本、字段和身份规则](../migration-sources.md)。新增格式以合成数据库和导出样本验证，尚未验证真实生产数据库或第三方权限系统。下表文件均放在 QLogin 数据目录的 `import/` 下。
 
-| 来源 | 状态 | 使用限制 |
+| 来源与版本 | 来源参数 | 文件和限制 |
 | --- | --- | --- |
-| AuthMeReloaded 6.1.0 | 部分支持 | Paper 构建 2795，离线 SQLite，SHA256、BCRYPT 和 BCRYPT2Y。其他账号体系和 MySQL 未实测 |
-| LibreLogin、LibreLoginNext、OpeNLogin | 待核验 | 需核对代理身份、大小写、二步验证和邮箱 |
-| HLogin、nLogin | 不支持 | 缺少对应版本的可验证完整导出及样本 |
-| AuthCore、EasyAuth、DirectAuth、MixAuth、LoongAuth、SimpleAuth、BeaconAuth | 待核验 | 已查阅存储与身份字段，尚无原生适配器 |
+| AuthMeReloaded 6.1.0 | `authme` 或 `authme-offline` | `authme.db`。Paper 构建 2795，SQLite 的 SHA256、BCRYPT、BCRYPT2Y 子集 |
+| LibreLogin 0.24.0 | `librelogin` | `librelogin.db`，原始 UUID，分离式盐与摘要，仅指定 BCrypt 或 Argon2id 参数 |
+| LibreLoginNext 0.26.8 | `libreloginnext` | `libreloginnext.db`，完整密码记录，不能带额外恢复方式或 Discord 绑定 |
+| OpeNLogin 2.0.0-alpha.0 | `openlogin-offline` | `openlogin.db`，核对原始名字与小写键，按标准离线 UUID 生成 |
+| AuthCore 1.0.3 | `authcore` | `authcore.db`，离线模式，不接受锁定、设备信任及额外验证 |
+| EasyAuth 4.0.0-SNAPSHOT | `easyauth` | `easyauth.db`，v1 离线数据，拒绝强制 UUID、OTP、通行密钥和未知字段 |
+| DirectAuth 1.3.2 | `directauth-offline` | `directauth.db` 和 `directauth-names.csv`，数据库结构版本 2 |
+| LoongAuth 1.1.1 | `loongauth` | `loongauth.db`，结构版本 2、原始名字和小写键一致，无待处理的密码重置 |
+| SimpleAuth 1.7.0 | `simpleauth-offline` | `simpleauth.db` 和 `simpleauth-names.csv`，核对原始大小写与离线 UUID |
+| MixAuth 1.4.0 | `mixauth-export` | 专用 H2 导出的 `mixauth.csv`，要求离线模式，锁定或别名会阻止导入 |
+| BeaconAuth 模组 1.0.0、服务 0.1.0 | `beaconauth-export` | 专用 `beaconauth.csv`，要求世界身份映射双向一致、仅密码登录 |
+| HLogin、nLogin | 暂不支持 | 缺少适用版本的授权格式及完整样本 |
 
-在 Minecraft 1.21.11 的 Paper、Fabric、Quilt、Forge、NeoForge 测试服上，分别使用上面三种 AuthMe 格式执行了共 15 组导入验证。每组都检查了原始名字、离线 UUID、源文件未变、原密码可登录及登录后密码存储升级。未测试外部权限插件或真实基岩版身份。
+1.2.1 历史记录中，三个 AuthMe 格式曾在 1.21.11 的 Paper、Fabric、Quilt、Forge 和 NeoForge 上做过 15 组实服导入。该记录仅供对照。
 
 ## 准备数据
 
@@ -40,6 +48,15 @@ uuid,username,password_hash
 ```
 
 每个文件最多 250,000 个账号、256 MiB。CSV 每行最多 512 个字符，含回车符。只允许导入受支持的哈希，禁止填写明文密码。兼容 AuthMe `$SHA$`、BCrypt 2a/2b/2y（成本参数 04 至 14）、旧 QLogin 组合盐、旧 Paper 加盐 SHA-256 和 QLogin PBKDF2。原 BCrypt 密码超过 72 个 UTF-8 字节时，请先在原系统重置。
+
+## 身份表和专用离线导出
+
+需要姓名对照表的两个来源都使用 UTF-8 无 BOM，表头为 `uuid,username`。每个源账号一行，第一列为后端已核实的标准离线 UUID，第二列为玩家原始大小写。不可从小写键猜测原名。漏行、重复、未使用记录和映射不一致都会阻止导入。预览后替换任一文件都要重新预览。
+
+- MixAuth 用与原服一致的 H2 2.4.240 工具打开受信任的停服副本，指定只读和仅打开已存在的数据库（`ACCESS_MODE_DATA=r`、`IFEXISTS=TRUE`）。在私有空目录运行[导出脚本](../../tools/export-mixauth.sql)，H2 在当前目录写入 `mixauth.csv`。请先确认没有同名文件，避免覆盖。将结果复制到 `import/`，保留六列格式和引号。使用 `qlogin migrate preview mixauth-export`。
+- BeaconAuth 使用同一时间的服务端 SQLite 副本及世界目录的 `beaconauth-identities.json`。在源码目录用 Python 3.10 以上运行 `python tools/export_beacon.py service.db beaconauth-identities.json beaconauth.csv`。[导出工具](../../tools/export_beacon.py)核对世界版本 1 的双向映射，已有输出、映射变更、改名冲突、关联邮箱、Mojang、OAuth 或通行密钥时停止。复制结果到 `import/`，保留最后一列的引号。使用 `qlogin migrate preview beaconauth-export`。
+
+导出文件包含敏感密码记录，应与数据库同等保护。不要用电子表格重新保存。不要为通过预览而删除验证方式或跳过冲突账号。
 
 ## 先预览
 
@@ -74,7 +91,7 @@ qlogin migrate preview authme
 qlogin migrate apply authme
 ```
 
-其他来源将两条命令末尾的 `authme` 一起换成 `authme-offline` 或 `csv`。通过预览且存在可新增记录时，十分钟内只能执行一次。重新预览会替换旧结果，每次尝试执行都会使预览失效。玩家进入、重载、重启、切换来源、源文件或目标数据变化后需要重新预览。执行时会重新读取副本、核对 SHA-256 和逐行处理结果，再创建备份并在事务中写入。匹配的已有账号保留目标服原密码和验证器。写入失败时整批回滚。
+其他来源将两条命令末尾的 `authme` 一起换成上表对应的来源参数。通过预览且存在可新增记录时，十分钟内只能执行一次。重新预览会替换旧结果，每次尝试执行都会使预览失效。玩家进入、重载、重启、切换来源、源文件或目标数据变化后需要重新预览。执行时会重新读取副本、核对 SHA-256 和逐行处理结果，再创建备份并在事务中写入。匹配的已有账号保留目标服原密码和验证器。写入失败时整批回滚。
 
 自动备份 `backups/before-import-…/` 保留原数据库文件名和已有的 `qlogin.key`。密钥无法读取已绑定信息时阻止导入。仍需保留停服时保存的完整备份，自动备份不含配置和权限文件。
 

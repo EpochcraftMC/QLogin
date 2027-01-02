@@ -26,7 +26,7 @@ Edit `loginmod.json` in the active directory. Use `show_title`, `show_action_bar
 
 ## Recovery mail never arrives
 
-Check that the test account completed `/account verify <code>`. A recovery request can return the same message for an unlinked address. Check the spam folder, verified sender, SMTP host, TLS mode, certificate and server process environment. Restart after changing the environment variable. Wait for the cooldown and keep the player connected while testing. See [email setup](integrations.md#email-binding-and-recovery).
+Check that the test account completed `/account email verify <code>`. A recovery request can return the same message for an unlinked address. Check the spam folder, verified sender, SMTP host, TLS mode, certificate and server process environment. Restart after changing the environment variable. Wait for the cooldown and keep the player connected while testing. See [email setup](integrations.md#email-binding-and-recovery).
 
 ## A database or key error appears
 
@@ -39,3 +39,7 @@ Review the [preview fields](migration.md#preview-and-apply). Check duplicate nam
 ## Report a reproducible problem
 
 Use [private reporting](../SECURITY.md) for security issues. For ordinary bugs, use the [bug report form](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml). Include the exact JAR filename, Minecraft and Java versions, loader or server build, reproduction steps with a test account, and the shortest relevant redacted error. Keep passwords, tokens, codes, email addresses, player identifiers, IP addresses, database files and keys private.
+
+## A returning player still needs a password
+
+This is expected by default. Confirm both [timeout options](integrations.md#one-time-timeout-recovery), a host-confirmed abnormal timeout, direct verified identity, unchanged socket address, unexpired deadline and completion of every factor. A regular quit or an already recovered connection does not qualify. Keep normal login enabled. Do not work around an unknown network route by trusting a player name or shared IP.

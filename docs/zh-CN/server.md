@@ -9,13 +9,15 @@
 | 文件 | 用途 |
 | --- | --- |
 | `loginmod.json` | 当前生效的配置 |
-| `loginmod.defaults-1.2.1.json` | 新版默认值，方便对照旧配置 |
-| `CONFIG-1.2.1.md` | 离线配置说明 |
+| `loginmod.defaults-1.2.2.json` | 新版默认值，方便对照旧配置 |
+| `CONFIG-1.2.2.md` | 离线配置说明 |
 | `lang/en_us.json`、`lang/zh_cn.json` | 英文和简体中文翻译 |
 | `players.db`、`loginmod.db` 或 `qlogin.db` | 当前使用的账号数据库，三者选一 |
 | `qlogin.key` | 首次保存需要加密的资料时创建，供邮箱和验证器密钥加解密使用 |
 
 限制数据目录的访问权限。完整备份时一起保存数据库和密钥，另行保管受保护的密钥副本。不要把它们放进 Git 仓库。
+
+`qlogin reload` 成功后会清空未完成的邮箱和验证器绑定、邮件找回验证码、管理重置请求、迁移预览及短时重连资格。提醒玩家重新发起未完成的操作。已经绑定的邮箱和验证器保持生效。重载失败则沿用原设置。
 
 ## 改成中文并调整倒计时
 
@@ -93,11 +95,11 @@
 3. 在服务器根目录另开一个**本机终端**，以运行服务器的系统账号执行下方对应命令。请替换为实际 JAR 文件名、目录和玩家名。按提示输入两次新密码，终端不会回显字符。不要将密码拼入命令行或通过管道传入。
 
 ```sh
-java -cp plugins/QLogin-Paper-1.12.2-26.4.1-1.2.1.jar epochcraft.cn.qlogin.PasswordReset plugins/QLoginPaper Alex
+java -cp plugins/QLogin-Paper-1.12.2-26.4.1-1.2.2.jar epochcraft.cn.qlogin.PasswordReset plugins/QLoginPaper Alex
 ```
 
 ```sh
-java -cp mods/QLogin-1.2.1-fabric-1.21.11.jar epochcraft.cn.qlogin.PasswordReset config/loginmod Alex
+java -cp mods/QLogin-1.2.2-fabric-1.21.11.jar epochcraft.cn.qlogin.PasswordReset config/loginmod Alex
 ```
 
 4. 从第 2 步起五分钟内，在**服务端控制台**再次输入 `qlogin reset Alex`。看到成功回复后，所有旧连接都会断开，原有二步验证保留。仅收到待确认提示时密码仍未更改。
@@ -123,3 +125,14 @@ Paper 可能在 QLogin 收到事件之前记录玩家的原始命令。Paper 1.2
 诊断还会显示当前登录策略、是否开放验证器绑定和邮件开关。诊断不能代替全库验证或迁移演练。
 
 新版默认配置包含 `"config-version": 1`。没有该字段的旧文件显示为 `legacy`，缺省选项在内存中补齐，旧 JSON、翻译和说明文件保持不变。遇到未知版本时启动会被阻止，在线重载失败时沿用原配置。请对照同版本备份和新版示例检查。
+
+## 1.2.2 账号菜单和短时重连
+
+玩家登录后输入 `/account`，可查看符合其账号状态的操作。管理入口仍为 `/qlogin`，`/loginmod` 可继续使用。游戏内管理员不能执行控制台专用的重置、清除验证器和迁移操作。补全只提供命令词，不会列出玩家名或秘密值。
+
+| 配置项 | 默认值 | 作用 |
+| --- | --- | --- |
+| `reconnect_grace_minutes` | 0 | 超时后的一次性重连窗口，整数 0 至 5 分钟 |
+| `reconnect_trusted_direct` | false | 仅在服主确认网络直连且宿主能验证身份时启用 |
+
+[短时重连教程](integrations.md#短时重连)说明限制与验收方法。旧版语言文件中的命令提示会保留，服主可按需对照新版 `lang` 提示更新。未定义的新键会回退到内置翻译。

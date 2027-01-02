@@ -67,3 +67,26 @@ Use a distinct SMTP account with a verified sender address. Confirm the provider
 5. Check that the player must sign in again and that the previous recovery code no longer works. Preserve `qlogin.key` and include it in protected backups.
 
 A code is tied to its connection. Whichever expires first, the code or login deadline, controls how much time a player has. The cooldown applies to the account, IP and recipient. See [troubleshooting](troubleshooting.md) for missing mail.
+
+## One-time timeout recovery
+
+The default policy is `reconnect_grace_minutes = 0` and `reconnect_trusted_direct = false`. Leave it off on proxy backends, tunnels, shared bridge addresses or servers where the physical client address and identity cannot be established. Ordinary offline accounts remain password protected. Geyser detection alone never grants recovery.
+
+For a controlled trial on a verified direct host, merge these fields into `loginmod.json` and run `qlogin reload`. This example deliberately disables independent auto-login policies so you can observe the result.
+
+```json
+{
+  "reconnect_grace_minutes": 1,
+  "reconnect_trusted_direct": true,
+  "premium_auto_login": false,
+  "floodgate_auto_login": false
+}
+```
+
+1. Confirm the settings with `qlogin doctor`. Only an integer from 0 through 5 is accepted. The diagnostic displays policy, not a guarantee of host support.
+2. Sign in with a local password or finish registration on a direct, verified Java online-mode or Floodgate connection. Complete any authenticator prompt. A normal disconnect, quit or logout never creates recovery state.
+3. On a host-confirmed read timeout, QLogin keeps one short-lived entry in memory. Before the deadline, a new connection has to match the verified source, UUID, exact name and socket address. Floodgate also needs unchanged linked-account, Java UUID and XUID details and no proxy flag. An unknown or local loopback peer is ineligible. A mismatching attempt for that UUID consumes the opportunity.
+4. A fresh TOTP is still required when enabled. Both deadlines apply. Recovery never extends the window. A second disconnect requires normal sign-in. Login via a separate auto-login policy can still occur if you explicitly enable it.
+5. Clear all pending entries by disabling either option and reloading. Account lock, administrative reset, account removal and factor or password changes invalidate eligibility. Reload, process restart and overlapping sessions prevent reuse. Once revoked, a connection cannot issue a new grant even if you sign in again on it. Join on a new connection and complete all factors to become eligible again.
+
+Paper needs an explicit `TIMED_OUT` quit reason and matching real and presented addresses. Modern mods check the actual channel and a Netty read timeout. Spigot without the quit reason, legacy Forge through 1.16.5, ambiguous routes, and mismatched hosts use normal sign-in. Confirm both positive and negative cases in your own trusted environment before opening access. See [validation limits](acceptance.md).
