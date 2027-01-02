@@ -194,7 +194,14 @@ def generate(base, mc, loader):
                           s.member('Permissions','COMMANDS_OWNER','F')[0] + ')')
         # Since 26.4 SuggestionBox requires Minecraft's serializable Brigadier wrappers.
         wrapped = v >= (26, 4)
+        source = s.cls('CommandSourceStack')
+        actor = s.method('CommandSourceStack', 'getEntity')
         files['CommandTree'] = render('CommandTree', {
+            'SUGGEST_BEGIN': ('((net.minecraft.commands.suggestions.ServerOnlyCustomSuggestion) '
+                              '(server, ctx, builder) ->' if wrapped else '(ctx, builder) ->'),
+            'SUGGEST_ACTOR': ('ctx.getSource().entity()' if wrapped else
+                              f'ctx.getSource() instanceof {source} ? (({source}) ctx.getSource()).{actor}() : null'),
+            'SUGGEST_END': ').<S>toBrigadier()' if wrapped else '',
             'STRING_PACKAGE': 'net.minecraft.commands.arguments' if wrapped else 'com.mojang.brigadier.arguments',
             'STRING_TYPE': 'StringArgument' if wrapped else 'StringArgumentType',
             'COMMANDS':s.cls('Commands'), 'INJECT':inject, 'DISPATCHER':dispatcher,

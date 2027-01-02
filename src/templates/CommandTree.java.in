@@ -33,22 +33,24 @@ public abstract class CommandTree {
                 System.err.println("[QLogin] Command name already registered: /" + name);
                 continue;
             }
-            dispatcher.register(LiteralArgumentBuilder.<S>literal(name).executes(ctx -> qlogin$console(ctx.getSource(),name,""))
-                .then(RequiredArgumentBuilder.<S,String>argument("args",@STRING_TYPE@.greedyString())
-                    .suggests((ctx, builder) -> {
-                        Object sender = ctx.getSource();
-                        if (!(sender instanceof @SOURCE@)) return builder.buildFuture();
-                        @SOURCE@ source = (@SOURCE@) sender;
-                        Object actor = source.@ENTITY@();
-                        if (!(actor instanceof @PLAYER@)) return builder.buildFuture();
-                        String partial = builder.getRemaining();
-                        com.mojang.brigadier.suggestion.SuggestionsBuilder tail =
-                                builder.createOffset(builder.getStart() + partial.lastIndexOf(' ') + 1);
-                        for (String literal : ModGate.complete(((@PLAYER@) actor).@CONNECTION@, name, partial, @PRIVILEGED@))
-                            tail.suggest(literal);
-                        return tail.buildFuture();
-                    })
-                    .executes(ctx -> qlogin$console(ctx.getSource(),name,@STRING_TYPE@.getString(ctx,"args")))));
+            RequiredArgumentBuilder<S,String> arguments =
+                    RequiredArgumentBuilder.<S,String>argument("args",@STRING_TYPE@.greedyString())
+                            .executes(ctx -> qlogin$console(ctx.getSource(),name,@STRING_TYPE@.getString(ctx,"args")));
+            if (name.equals("account") || name.equals("qlogin") || name.equals("loginmod")) {
+                arguments.suggests(@SUGGEST_BEGIN@ {
+                    Object actor = @SUGGEST_ACTOR@;
+                    if (!(actor instanceof @PLAYER@)) return builder.buildFuture();
+                    Object connection = ((@PLAYER@) actor).@CONNECTION@;
+                    boolean admin = connection instanceof ModGate.Player && ((ModGate.Player) connection).qlogin$admin();
+                    String partial = builder.getRemaining();
+                    com.mojang.brigadier.suggestion.SuggestionsBuilder tail =
+                            builder.createOffset(builder.getStart() + partial.lastIndexOf(' ') + 1);
+                    for (String literal : ModGate.complete(connection, name, partial, admin)) tail.suggest(literal);
+                    return tail.buildFuture();
+                }@SUGGEST_END@);
+            }
+            dispatcher.register(LiteralArgumentBuilder.<S>literal(name)
+                    .executes(ctx -> qlogin$console(ctx.getSource(),name,"")).then(arguments));
         }
     }
 }

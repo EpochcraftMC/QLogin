@@ -21,6 +21,13 @@ public final class CommandTreeProbe {
                 throw new AssertionError("Missing arguments for " + label);
             }
             SerializableArgument.castOrThrow(argument.getType());
+            var suggestions = argument.getCustomSuggestions();
+            if (label.equals("account") || label.equals("qlogin") || label.equals("loginmod")) {
+                if (suggestions == null) throw new AssertionError("Missing command completion");
+                var wrapped = net.minecraft.commands.suggestions.CustomSuggestion.unwrapOrThrow(suggestions);
+                if (wrapped.serializable() != net.minecraft.commands.suggestions.AskServer.INSTANCE)
+                    throw new AssertionError("Only the server may suggest account actions");
+            } else if (suggestions != null) throw new AssertionError("No completion on login credentials");
         }
         SharedConstants.tryDetectVersion();
         Bootstrap.bootStrap();

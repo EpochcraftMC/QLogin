@@ -103,7 +103,7 @@ def prepare(mc, loader):
                 server = base / 'vanilla.jar'
                 server.write_bytes(jar.read(name))
             if name.startswith('META-INF/libraries/') and name.endswith('.jar'):
-                if any(part in name for part in ('/brigadier/', '/authlib/', '/datafixerupper/', '/netty-common/', '/netty-transport/', '/guava/', '/joml/', '/jspecify/', '/fastutil/')):
+                if any(part in name for part in ('/brigadier/', '/authlib/', '/datafixerupper/', '/netty-all/', '/netty-common/', '/netty-transport/', '/guava/', '/joml/', '/jspecify/', '/fastutil/')):
                     (base / name.split('/')[-1]).write_bytes(jar.read(name))
     mapping = base / 'none'
     if mode.startswith('srg'):
