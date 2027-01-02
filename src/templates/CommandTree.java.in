@@ -29,9 +29,25 @@ public abstract class CommandTree {
 
     @Unique private static <S> void qlogin$register(CommandDispatcher<S> dispatcher) {
         for (String name : new String[]{"login","l","log","register","reg","logout","changepassword","cpw","changepw","loginmod","qlogin","recover","account"}) {
-            if (dispatcher.getRoot().getChild(name) != null) continue;
+            if (dispatcher.getRoot().getChild(name) != null) {
+                System.err.println("[QLogin] Command name already registered: /" + name);
+                continue;
+            }
             dispatcher.register(LiteralArgumentBuilder.<S>literal(name).executes(ctx -> qlogin$console(ctx.getSource(),name,""))
                 .then(RequiredArgumentBuilder.<S,String>argument("args",@STRING_TYPE@.greedyString())
+                    .suggests((ctx, builder) -> {
+                        Object sender = ctx.getSource();
+                        if (!(sender instanceof @SOURCE@)) return builder.buildFuture();
+                        @SOURCE@ source = (@SOURCE@) sender;
+                        Object actor = source.@ENTITY@();
+                        if (!(actor instanceof @PLAYER@)) return builder.buildFuture();
+                        String partial = builder.getRemaining();
+                        com.mojang.brigadier.suggestion.SuggestionsBuilder tail =
+                                builder.createOffset(builder.getStart() + partial.lastIndexOf(' ') + 1);
+                        for (String literal : ModGate.complete(((@PLAYER@) actor).@CONNECTION@, name, partial, @PRIVILEGED@))
+                            tail.suggest(literal);
+                        return tail.buildFuture();
+                    })
                     .executes(ctx -> qlogin$console(ctx.getSource(),name,@STRING_TYPE@.getString(ctx,"args")))));
         }
     }

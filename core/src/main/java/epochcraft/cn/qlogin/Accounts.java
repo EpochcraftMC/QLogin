@@ -146,6 +146,13 @@ final class Accounts implements AutoCloseable {
         }
     }
 
+    boolean emailLinked(UUID id) throws SQLException {
+        try (PreparedStatement ps = query("SELECT 1 FROM qlogin_factors WHERE uuid=? AND email IS NOT NULL", id.toString());
+             ResultSet rs = ps.executeQuery()) {
+            return rs.next();
+        }
+    }
+
     String factor(UUID id, String field) throws SQLException {
         try (PreparedStatement ps = query("SELECT email,totp FROM qlogin_factors WHERE uuid=?", id.toString());
              ResultSet rs = ps.executeQuery()) {

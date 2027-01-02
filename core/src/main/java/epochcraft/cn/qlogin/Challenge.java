@@ -11,7 +11,7 @@ final class Challenge {
     final boolean recovery;
     final long until;
     final String code;
-    int remaining = 5;
+    volatile int remaining = 5;
     volatile boolean sent;
 
     Challenge(String address, boolean recovery, long now, int seconds) {

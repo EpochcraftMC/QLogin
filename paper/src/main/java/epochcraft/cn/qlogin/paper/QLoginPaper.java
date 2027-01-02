@@ -46,7 +46,13 @@ public final class QLoginPaper extends JavaPlugin {
     @Override public void onEnable() {
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         try {
-            new AccessGuard(this, this::locked, this::dispatch).register(vehicles);
+            new AccessGuard(this, this::locked, this::dispatch, this::completeLine).register(vehicles);
+            for (String label : new String[]{"login","l","log","register","reg","logout","changepassword",
+                    "changepw","cpw","account","recover","qlogin","loginmod"}) {
+                org.bukkit.command.PluginCommand command = getServer().getPluginCommand(label);
+                if (command != null && command.getPlugin() != this)
+                    getLogger().warning("Another plugin also owns /" + label + ". Check the command configuration.");
+            }
             Path directory = getDataFolder().toPath();
             migrateConfig(directory);
             gate = new Gate(directory);
@@ -160,7 +166,23 @@ public final class QLoginPaper extends JavaPlugin {
 
     @Override public java.util.List<String> onTabComplete(CommandSender sender, Command cmd,
                                                          String alias, String[] args) {
+        if (sender instanceof Player) return complete((Player) sender, cmd.getName(), args);
+        if (sender instanceof ConsoleCommandSender && cmd.getName().equals("qlogin"))
+            return Gate.consoleCompletions(args);
         return Collections.emptyList();
+    }
+
+    private java.util.List<String> completeLine(Player player, String buffer) {
+        String line = buffer.startsWith("/") ? buffer.substring(1) : buffer;
+        int space = line.indexOf(' ');
+        return space < 0 ? Collections.emptyList() :
+                complete(player, line.substring(0, space), line.substring(space + 1).split(" +", -1));
+    }
+
+    private java.util.List<String> complete(Player player, String root, String[] args) {
+        Gate.Session session = sessions.get(player);
+        return session == null ? Collections.emptyList() :
+                session.complete(root, args, player.hasPermission("qlogin.admin"));
     }
 
     private void closeService() {

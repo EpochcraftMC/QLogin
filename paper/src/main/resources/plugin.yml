@@ -18,7 +18,7 @@ commands:
     description: Change a local password
     aliases: [changepw, cpw]
   account:
-    description: Manage email and authenticator settings
+    description: Manage sign-in, password, email and authenticator settings
   recover:
     description: Request or redeem a password recovery code
   qlogin:

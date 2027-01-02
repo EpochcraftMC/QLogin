@@ -74,6 +74,17 @@ class AccessGuardTest {
         assertEquals(1, calls.get());
     }
 
+    @Test void finalCompletionFilterRemovesNamesAndSecretsAddedByOtherListeners() {
+        AccessGuard active = new AccessGuard(null, p -> false, (p, raw) -> false,
+                (p, raw) -> Collections.singletonList("status"));
+        TabCompleteEvent tab = new TabCompleteEvent(player, "/account ", new ArrayList<>(Arrays.asList("status")));
+        active.check(tab, false, true);
+        tab.setCompletions(Arrays.asList("status", "Alex", "fixture@example.org", "private-marker"));
+        active.check(tab, false, false);
+        assertFalse(tab.isCancelled());
+        assertEquals(Collections.singletonList("status"), tab.getCompletions());
+    }
+
     @Test void lockedCompletionsAreEmptyEvenAfterAnInterveningProvider() {
         TabCompleteEvent tab = new TabCompleteEvent(player, "/account ", new ArrayList<>(Arrays.asList("private")));
         guard.check(tab, true, true);

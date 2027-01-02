@@ -68,6 +68,118 @@ class FeaturesTest {
         drain(gate);
     }
 
+    @Test void menuAndCompletionsUseCurrentConnectionAndNeverListArguments() throws Exception {
+        try (Gate gate = start()) {
+            String[] root = {""};
+            for (String label : new String[]{"account","qlogin","loginmod","qlogin:account","qlogin:login"}) {
+                assertTrue(session.complete(label, root, true).isEmpty());
+                command(gate, "/" + label + " status");
+                assertTrue(session.locked());
+            }
+            command(gate, "reG CaseSensitive CaseSensitive");
+            assertFalse(session.locked());
+            assertTrue(session.complete("account", root, false).contains("totp"));
+            assertFalse(session.complete("account", root, true).contains("email"));
+            assertEquals(Collections.singletonList("setup"), session.complete("account", new String[]{"totp",""}, false));
+            assertTrue(session.complete("qlogin", root, false).isEmpty());
+            assertTrue(session.complete("loginmod", root, true).contains("doctor"));
+            assertTrue(session.complete("qlogin", new String[]{"info",""}, true).isEmpty());
+            assertTrue(session.complete("qlogin", new String[]{"migrate",""}, true).isEmpty());
+            assertTrue(session.complete("account", new String[]{"password",""}, true).isEmpty());
+            assertTrue(session.complete("account", new String[]{"totp","setup",""}, true).isEmpty());
+            assertTrue(Gate.consoleCompletions(root).contains("reset"));
+            assertEquals(Collections.singletonList("preview"), Gate.consoleCompletions(new String[]{"migrate","pr"}));
+            command(gate, "account");
+            assertTrue(messages.get(messages.size()-1).contains("totp setup"));
+            assertFalse(messages.get(messages.size()-1).contains("email bind"));
+            command(gate, "qlogin help");
+            assertFalse(messages.get(messages.size()-1).contains("reset"));
+            assertTrue(console(gate, "help").contains("migrate"));
+            command(gate, "/qlogin:ACCOUNT PaSsWoRd CaseSensitive Another-Value");
+            assertTrue(messages.contains("Password changed successfully"));
+            assertFalse(messages.toString().contains("CaseSensitive"));
+            assertFalse(messages.toString().contains("Another-Value"));
+            assertTrue(session.command("account logout", true));
+            assertTrue(session.locked());
+            assertTrue(session.complete("account", root, true).isEmpty());
+            command(gate, "/qlogin:login Another-Value");
+            assertTrue(session.locked());
+            command(gate, "/log Another-Value");
+            assertFalse(session.locked());
+            command(gate, "/cpw Another-Value Other-Value");
+            command(gate, "/changepw Other-Value Third-Value");
+            assertEquals(1, messages.stream().filter(s -> s.contains("existing command still works")).count());
+            command(gate, "/logout");
+            command(gate, "/l Third-Value");
+            assertFalse(session.locked());
+        }
+    }
+
+    @Test void groupedTotpCannotExposeTheAdminMenuDuringAChallenge() throws Exception {
+        try (Gate gate = start()) {
+            command(gate, "reg example-pass example-pass");
+            command(gate, "account totp setup example-pass");
+            String line = messages.get(messages.size()-1);
+            String seed = line.substring(line.length()-32);
+            assertTrue(session.complete("account", new String[]{"totp",""}, false).contains("confirm"));
+            long step = System.currentTimeMillis() / 30000L;
+            command(gate, "account totp confirm " + Totp.code(seed, step));
+            assertEquals(Collections.singletonList("disable"), session.complete("account", new String[]{"totp",""}, true));
+            command(gate, "account logout");
+            command(gate, "l example-pass");
+            assertTrue(session.locked());
+            assertTrue(session.complete("qlogin", new String[]{""}, true).isEmpty());
+            command(gate, "/account totp disable example-pass " + Totp.code(seed, step + 1));
+            assertTrue(session.locked());
+            command(gate, "/login " + Totp.code(seed, step + 1));
+            assertFalse(session.locked());
+            command(gate, "/account totp disable example-pass " + Totp.code(seed, step + 1));
+            assertTrue(session.complete("account", new String[]{"totp",""}, false).contains("disable"));
+        }
+    }
+
+    @Test void groupedRemovalRequiresPasswordAndCurrentCode() throws Exception {
+        try (Accounts accounts = new Accounts(directory)) {
+            accounts.register(id, "Alex", "example-pass", ip);
+            accounts.setFactor(id, "totp", secret, -1);
+        }
+        try (Gate gate = start()) {
+            long step = System.currentTimeMillis()/30000L;
+            command(gate, "login example-pass");
+            command(gate, "l " + Totp.code(secret, step));
+            String code = Totp.code(secret, step + 1);
+            command(gate, "/account totp disable incorrect " + code);
+            assertTrue(session.complete("account", new String[]{"totp",""}, false).contains("disable"));
+            command(gate, "/account totp disable example-pass " + code);
+            assertTrue(session.complete("account", new String[]{"totp",""}, false).contains("setup"));
+        }
+    }
+
+    @Test void groupedEmailVerifiesOnTheRequestingConnectionOnly() throws Exception {
+        settings("{\"email_enabled\":true,\"smtp_host\":\"smtp.example.org\",\"smtp_username\":\"test\"," +
+                "\"smtp_from\":\"noreply@example.org\",\"email_cooldown_seconds\":1}");
+        try (Gate gate = start()) {
+            command(gate, "reg example-pass example-pass");
+            command(gate, "account email bind " + address + " example-pass");
+            String code = receive(gate);
+            assertTrue(session.complete("account", new String[]{"email",""}, false).contains("verify"));
+            Gate.Session requester = session;
+            session = gate.connect(id, "Alex", ip);
+            command(gate, "login example-pass");
+            command(gate, "account email verify " + code);
+            assertFalse(session.complete("account", new String[]{"email",""}, false).contains("unbind"));
+            Gate.Session other = session;
+            session = requester;
+            command(gate, "account email verify " + code);
+            assertTrue(other.locked());
+            assertTrue(session.complete("account", new String[]{"email",""}, false).contains("unbind"));
+            command(gate, "account email unbind example-pass");
+            assertFalse(session.complete("account", new String[]{"email",""}, false).contains("unbind"));
+            assertFalse(messages.toString().contains(address));
+            assertFalse(messages.toString().contains(code));
+        }
+    }
+
     @Test void loginScreenTicksAndEventFiresExactlyOnce() throws Exception {
         try (Gate gate = start()) {
             assertEquals(1, screens.size());

@@ -9,6 +9,8 @@ import epochcraft.cn.qlogin.api.QLoginApi;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.sql.SQLException;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 import java.util.Queue;
@@ -195,6 +197,10 @@ public final class Gate implements QLoginApi, AutoCloseable {
         return owns(label) || (label.startsWith("qlogin:") && owns(label.substring(7)));
     }
 
+    public static List<String> consoleCompletions(String[] args) {
+        return CommandMenu.admin(args, true);
+    }
+
     /** Each live connection has its own state. UUID lookups are never used for enforcement. */
     public final class Session implements AutoCloseable {
         private final UUID id;
@@ -205,6 +211,8 @@ public final class Gate implements QLoginApi, AutoCloseable {
         private volatile boolean revoked;
         private ReconnectWindow.Grant grant;
         private boolean mayIssue;
+        private volatile boolean localAccount, totpEnabled, emailLinked;
+        private boolean migrationHintShown;
         private final AtomicBoolean busy = new AtomicBoolean();
         private final Queue<String> replies = new ArrayBlockingQueue<>(24);
         private volatile long start = nanoTime.getAsLong();
@@ -416,7 +424,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
             final String action = cmd.startsWith("qlogin:") ? cmd.substring(7) : cmd;
             if (!owns(action)) return locked() || ownsInput(raw);
             if (line.length() > 1024 || line.indexOf('\n') >= 0 || line.indexOf('\r') >= 0) return true;
-            if (action.equals("logout")) {
+            if (AccountCommand.logout(action, args)) {
                 logout();
                 say("logout.success");
                 say("login.registered");
@@ -460,10 +468,8 @@ public final class Gate implements QLoginApi, AutoCloseable {
             } else if (cmd.equals("qlogin") || cmd.equals("loginmod")) {
                 if (operator) replies.offer(admin(name, args, false));
                 else say("command.denied");
-            } else if (cmd.equals("account")) {
-                account(args);
             } else {
-                changePassword(args);
+                account(AccountCommand.parse(cmd, args));
             }
         }
 
@@ -479,6 +485,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
             else if (!args[1].equals(args[2])) say("register.password_mismatch");
             else if (valid(args[1])) {
                 db.register(id, name, args[1], ip);
+                localAccount = true;
                 if (!authenticated) finish(Method.REGISTRATION, false);
                 else say("register.success", name);
             }
@@ -510,7 +517,10 @@ public final class Gate implements QLoginApi, AutoCloseable {
         private void finish(Method method, boolean secondFactor) throws SQLException {
             if (inactive()) return;
             if (method == Method.RECONNECT && !grantValid()) { restartLogin(); return; }
-            if (method != Method.REGISTRATION && db.exists(id)) db.success(id, name, ip);
+            localAccount = db.exists(id);
+            totpEnabled = secondFactor;
+            emailLinked = localAccount && db.emailLinked(id);
+            if (method != Method.REGISTRATION && localAccount) db.success(id, name, ip);
             throttle.success(id);
             resetSecrets();
             say(method == Method.REGISTRATION ? "register.success" : "login.success", name);
@@ -531,68 +541,118 @@ public final class Gate implements QLoginApi, AutoCloseable {
             }
         }
 
-        private void changePassword(String[] args) throws SQLException {
-            if (args.length != 3) say("password.usage");
-            else if (args[1].equals(args[2])) say("password.same");
-            else if (valid(args[2]) && confirmPassword(args[1])) {
-                db.change(id, args[2]);
-                invalidateOthers();
-                resetSecrets();
-                say("password.change_success");
+        private List<String> menu() {
+            long now = nanoTime.getAsLong();
+            Challenge mail = challenge;
+            return CommandMenu.actions(localAccount, totpEnabled, emailLinked,
+                    setupKey != null && now - setupUntil < 0,
+                    mail != null && mail.sent && !mail.recovery && now - mail.until < 0 && mail.remaining > 0, config);
+        }
+
+        /** Host completion callback. Only safe literal labels leave this connection. */
+        public List<String> complete(String root, String[] args, boolean admin) {
+            if (locked()) return Collections.emptyList();
+            String label = root.toLowerCase(Locale.ROOT);
+            if (label.startsWith("qlogin:")) label = label.substring(7);
+            if (label.equals("account")) return CommandMenu.complete(menu(), args);
+            if (admin && (label.equals("qlogin") || label.equals("loginmod"))) return CommandMenu.admin(args, false);
+            return Collections.emptyList();
+        }
+
+        private void hint(AccountCommand command) {
+            if (command.legacy && !migrationHintShown && !locked()) {
+                migrationHintShown = true;
+                say("menu.hint");
             }
         }
 
-        private void account(String[] args) throws SQLException {
-            if (!db.exists(id)) {
-                say("login.unregistered");
+        private void account(AccountCommand command) throws SQLException {
+            if (command.action == AccountCommand.Action.HELP) {
+                if (!localAccount) say("login.unregistered");
+                replies.offer(CommandMenu.describe(config, menu()));
                 return;
             }
-            if (args.length == 2 && args[1].equals("status")) {
-                say("account.status", db.factor(id, "email") != null, db.factor(id, "totp") != null);
-            } else if (args.length == 3 && args[1].equals("totp") && config.totp_enrollment) {
-                if (db.factor(id, "totp") != null) say("totp.exists");
-                else if (confirmPassword(args[2])) {
-                    setupKey = Totp.generate();
-                    setupUntil = nanoTime.getAsLong() + TimeUnit.MINUTES.toNanos(5);
-                    say("totp.setup", setupKey);
-                }
-            } else if (args.length == 3 && args[1].equals("confirm") && config.totp_enrollment) {
-                String key = setupKey;
-                if (key == null || nanoTime.getAsLong() - setupUntil >= 0 || db.factor(id, "totp") != null) {
-                    say("totp.expired");
+            if (!db.exists(id)) { say("login.unregistered"); return; }
+            String first = command.first, second = command.second;
+            switch (command.action) {
+                case STATUS:
+                    say("account.status", db.emailLinked(id), db.factor(id, "totp") != null);
                     return;
-                }
-                long step = Totp.match(key, args[2], System.currentTimeMillis());
-                if (step < 0) { fail(); return; }
-                db.setFactor(id, "totp", key, step);
-                setupKey = null;
-                invalidateOthers();
-                say("totp.enabled");
-            } else if (args.length == 4 && args[1].equals("disable")) {
-                if (confirmPassword(args[2])) {
-                    if (!db.consumeCode(id, args[3], System.currentTimeMillis())) { fail(); return; }
-                    db.setFactor(id, "totp", null, -1);
+                case PASSWORD:
+                    if (first.equals(second)) say("password.same");
+                    else if (valid(second) && confirmPassword(first)) {
+                        db.change(id, second);
+                        invalidateOthers();
+                        resetSecrets();
+                        hint(command);
+                        say("password.change_success");
+                    }
+                    return;
+                case TOTP_SETUP:
+                    if (!config.totp_enrollment) break;
+                    if (db.factor(id, "totp") != null) say("totp.exists");
+                    else if (confirmPassword(first)) {
+                        setupKey = Totp.generate();
+                        setupUntil = nanoTime.getAsLong() + TimeUnit.MINUTES.toNanos(5);
+                        hint(command);
+                        say("totp.setup", setupKey);
+                    }
+                    return;
+                case TOTP_CONFIRM:
+                    if (!config.totp_enrollment) break;
+                    String key = setupKey;
+                    if (key == null || nanoTime.getAsLong() - setupUntil >= 0 || db.factor(id, "totp") != null) {
+                        say("totp.expired");
+                        return;
+                    }
+                    long step = Totp.match(key, first, System.currentTimeMillis());
+                    if (step < 0) { fail(); return; }
+                    db.setFactor(id, "totp", key, step);
+                    totpEnabled = true;
+                    setupKey = null;
                     invalidateOthers();
-                    say("totp.disabled");
-                }
-            } else if (args.length == 4 && args[1].equals("email") && config.email_enabled) {
-                if (!Smtp.address(args[2])) say("email.invalid");
-                else if (confirmPassword(args[3])) deliver(args[2], false);
-            } else if (args.length == 3 && args[1].equals("verify") && config.email_enabled) {
-                Challenge proof = consume(args[2], false);
-                if (proof != null) {
-                    db.setFactor(id, "email", proof.address, -1);
-                    invalidateOthers();
-                    say("email.verified");
-                }
-            } else if (args.length == 3 && args[1].equals("unbind")) {
-                if (confirmPassword(args[2])) {
-                    db.setFactor(id, "email", null, -1);
-                    challenge = null;
-                    invalidateOthers();
-                    say("email.removed");
-                }
-            } else say("account.usage");
+                    hint(command);
+                    say("totp.enabled");
+                    return;
+                case TOTP_DISABLE:
+                    if (confirmPassword(first)) {
+                        if (!db.consumeCode(id, second, System.currentTimeMillis())) { fail(); return; }
+                        db.setFactor(id, "totp", null, -1);
+                        totpEnabled = false;
+                        invalidateOthers();
+                        hint(command);
+                        say("totp.disabled");
+                    }
+                    return;
+                case EMAIL_BIND:
+                    if (!config.email_enabled) break;
+                    if (!Smtp.address(first)) say("email.invalid");
+                    else if (confirmPassword(second)) deliver(first, false);
+                    return;
+                case EMAIL_VERIFY:
+                    if (!config.email_enabled) break;
+                    Challenge proof = consume(first, false);
+                    if (proof != null) {
+                        db.setFactor(id, "email", proof.address, -1);
+                        emailLinked = true;
+                        invalidateOthers();
+                        hint(command);
+                        say("email.verified");
+                    }
+                    return;
+                case EMAIL_UNBIND:
+                    if (confirmPassword(first)) {
+                        db.setFactor(id, "email", null, -1);
+                        emailLinked = false;
+                        challenge = null;
+                        invalidateOthers();
+                        hint(command);
+                        say("email.removed");
+                    }
+                    return;
+                default: break;
+            }
+            replies.offer(CommandMenu.describe(config, menu()));
         }
 
         private void recover(String[] args) throws SQLException {
@@ -662,12 +722,14 @@ public final class Gate implements QLoginApi, AutoCloseable {
     }
 
     private String admin(String operator, String[] args, boolean console) throws SQLException {
+        if (args.length > 1) args[1] = args[1].toLowerCase(Locale.ROOT);
         if (args.length == 2 && args[1].equals("status")) {
             long loggedIn = sessions.stream().filter(s -> !s.locked()).count();
             return config.text("admin.status", loggedIn, sessions.size());
         }
         if (args.length == 2 && args[1].equals("doctor")) {
-            return db.diagnose(config);
+            return db.diagnose(config) + " " + (acceptsDirectPeers()
+                    ? config.text("admin.reconnect", config.reconnect_grace_minutes) : config.text("admin.reconnect_off"));
         }
         if (args.length == 2 && args[1].equals("reload")) {
             try {
@@ -703,7 +765,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         // Never echo an arbitrary positional argument or look up a target for a denied action.
         if (args.length != 3 || !args[2].matches("[A-Za-z0-9_.-]{1,32}") ||
                 !(args[1].equals("info") || args[1].equals("lock") || args[1].equals("unregister")
-                        || (console && args[1].equals("clear2fa")))) return config.text("admin.help");
+                        || (console && args[1].equals("clear2fa")))) return CommandMenu.help(config, console);
         UUID target = db.find(args[2]);
         if (target == null) return config.text("admin.unregister_not_found", args[2]);
         if (args[1].equals("info") && args.length == 3) return db.info(target);
@@ -727,7 +789,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
             for (Session other : sessions) if (other.id.equals(target)) other.kick = config.text("kick.unregistered");
             return config.text("admin.unregister", args[2]);
         }
-        return config.text("admin.help");
+        return CommandMenu.help(config, console);
     }
 
     private String resetPassword(String operator, String[] args, boolean console) {

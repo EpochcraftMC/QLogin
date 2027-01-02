@@ -26,6 +26,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Set;
 import java.util.WeakHashMap;
+import java.util.function.BiFunction;
 import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 import java.util.function.Predicate;
@@ -34,12 +35,19 @@ import java.util.function.Predicate;
 public final class AccessGuard {
     private final Predicate<Player> locked;
     private final BiPredicate<Player, String> dispatch;
+    private final BiFunction<Player, String, List<String>> complete;
     private final List<Consumer<Listener>> late = new ArrayList<>();
     private final Set<Event> denied = Collections.synchronizedSet(Collections.newSetFromMap(new WeakHashMap<>()));
     private final Listener early = new Listener() {};
     private final Plugin plugin;
 
     public AccessGuard(Plugin plugin, Predicate<Player> locked, BiPredicate<Player, String> dispatch) {
+        this(plugin, locked, dispatch, (player, buffer) -> Collections.emptyList());
+    }
+
+    public AccessGuard(Plugin plugin, Predicate<Player> locked, BiPredicate<Player, String> dispatch,
+                       BiFunction<Player, String, List<String>> complete) {
+        this.complete = complete;
         this.plugin = plugin;
         this.locked = locked;
         this.dispatch = dispatch;
@@ -106,11 +114,15 @@ public final class AccessGuard {
                     false, getClass().getClassLoader()).asSubclass(Event.class);
             Method sender = type.getMethod("getSender");
             Method clear = type.getMethod("setCompletions", List.class);
+            Method buffer = type.getMethod("getBuffer");
             protect(type, e -> {
                 try {
-                    if (!restricted(sender.invoke(e))) return false;
-                    clear.invoke(e, Collections.emptyList());
-                    return true;
+                    Object actor = sender.invoke(e);
+                    boolean deny = restricted(actor);
+                    // Avoid calling Bukkit permission APIs off-thread. Use the synchronous completer.
+                    if (deny || (actor instanceof Player && Gate.ownsInput((String) buffer.invoke(e))))
+                        clear.invoke(e, Collections.emptyList());
+                    return deny;
                 }
                 catch (ReflectiveOperationException error) { return true; }
             });
@@ -149,6 +161,14 @@ public final class AccessGuard {
                 blocked = true;
             }
             if (blocked) command.setMessage("/qlogin:blocked");
+        }
+        if (!first && !blocked && event instanceof TabCompleteEvent) {
+            TabCompleteEvent tab = (TabCompleteEvent) event;
+            if (tab.getSender() instanceof Player && Gate.ownsInput(tab.getBuffer())) {
+                List<String> safe = new ArrayList<>(tab.getCompletions());
+                safe.retainAll(complete.apply((Player) tab.getSender(), tab.getBuffer()));
+                tab.setCompletions(safe);
+            }
         }
         if (!blocked) return;
         if (first) denied.add(event);

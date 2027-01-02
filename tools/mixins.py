@@ -199,6 +199,7 @@ def generate(base, mc, loader):
             'STRING_TYPE': 'StringArgument' if wrapped else 'StringArgumentType',
             'COMMANDS':s.cls('Commands'), 'INJECT':inject, 'DISPATCHER':dispatcher,
             'SOURCE':s.cls('CommandSourceStack'), 'ENTITY':s.method('CommandSourceStack','getEntity'),
-            'PRIVILEGED':privileged,
+            'PRIVILEGED':privileged, 'PLAYER':s.cls(PLAYER),
+            'CONNECTION':s.member(PLAYER,'connection','F')[0],
         })
     return files

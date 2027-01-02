@@ -38,7 +38,10 @@ public final class PaperTest {
             check(session.locked());
             session.tick(s -> {}, kicks::add);
             check(events.size() == 1 && api.isAuthenticated(id) && !session.locked());
-            check(session.command("/logout", false) && session.locked());
+            check(session.complete("account", new String[]{"totp",""},false).contains("setup"));
+            check(!session.complete("qlogin", new String[]{""},true).contains("reset"));
+            check(session.command("/account logout", false) && session.locked());
+            check(session.complete("account", new String[]{""},true).isEmpty());
             check(session.command("help", true));
             session.close();
         }

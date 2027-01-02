@@ -129,6 +129,12 @@ public final class ModGate {
         if (connection != null) connection.session.closeAfterTimeout();
     }
 
+    public static java.util.List<String> complete(Object key, String label, String partial, boolean admin) {
+        Connection connection = key == null ? null : SESSIONS.get(key);
+        if (connection == null || partial.length() > 1024) return java.util.Collections.emptyList();
+        return connection.session.complete(label, partial.split(" +", -1), admin);
+    }
+
     public static void leave(Object key) {
         Connection connection = SESSIONS.remove(key);
         if (connection != null) connection.session.close();

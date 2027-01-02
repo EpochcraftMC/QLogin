@@ -2,9 +2,24 @@
     public void register(@REGISTER@ event) {
         CommandDispatcher<CommandSource> dispatcher=event.@DISPATCHER@();
         for (String name : LABELS) {
+            if (dispatcher.getRoot().getChild(name) != null) {
+                System.err.println("[QLogin] Command name already registered: /" + name);
+                continue;
+            }
             dispatcher.register(LiteralArgumentBuilder.<CommandSource>literal(name)
                 .executes(ctx -> dispatch(ctx.getSource(),name))
                 .then(RequiredArgumentBuilder.<CommandSource,String>argument("args",StringArgumentType.greedyString())
+                    .suggests((ctx, builder) -> {
+                        Object actor = ctx.getSource().func_197022_f();
+                        if (!(actor instanceof @P@)) return builder.buildFuture();
+                        @P@ player = (@P@) actor;
+                        String partial = builder.getRemaining();
+                        com.mojang.brigadier.suggestion.SuggestionsBuilder tail =
+                                builder.createOffset(builder.getStart() + partial.lastIndexOf(' ') + 1);
+                        for (String literal : ModGate.complete(player.field_71135_a, name, partial, new Bridge(player).qlogin$admin()))
+                            tail.suggest(literal);
+                        return tail.buildFuture();
+                    })
                     .executes(ctx -> dispatch(ctx.getSource(),name+" "+StringArgumentType.getString(ctx,"args")))));
         }
     }

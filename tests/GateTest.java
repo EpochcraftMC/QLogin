@@ -68,7 +68,12 @@ public final class GateTest implements ModGate.Player {
         mounted = true;
         ModGate.tick(key, this);
         check(mounted);
-        check(ModGate.command(key,"logout",false));
+        check(ModGate.complete(key,"account","totp ",false).equals(Collections.singletonList("setup")));
+        check(ModGate.complete(key,"account","password ",false).isEmpty());
+        check(ModGate.complete(key,"qlogin","",false).isEmpty());
+        check(!ModGate.complete(key,"qlogin","",true).contains("reset"));
+        check(ModGate.command(key,"account logout",false));
+        check(ModGate.complete(key,"account","",true).isEmpty());
         ModGate.tick(key, this);
         check(!mounted);
         checkLocked(key);
@@ -99,6 +104,9 @@ public final class GateTest implements ModGate.Player {
         check(ModGate.command(next,"loginmod doctor",true));
         until(next,() -> !replies.isEmpty());
         check(replies.get(0).contains("db=readable key=unused"));
+        replies.clear();
+        check(ModGate.command(next,"account password test-registration new-registration",false));
+        until(next,() -> replies.contains("Password changed successfully"));
         check(ModGate.command(next,"logout",false));
         checkLocked(next);
         ModGate.leave(next);
