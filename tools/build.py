@@ -156,7 +156,8 @@ def build(mc, loader):
         path.write_text(text,encoding='utf-8')
         sources.append(path)
     bcrypt = [resolve('deps/bcrypt-0.10.2.jar'), resolve('deps/bytes-1.5.0.jar')]
-    libs = [mapped / 'server.jar', resolve('deps/gson.jar'), *bcrypt]
+    bc = resolve('deps/bcprov-1.87.jar')
+    libs = [mapped / 'server.jar', resolve('deps/gson.jar'), bc, *bcrypt]
     libs += [resolve(key) for key in libraries(mc,loader)]
     bytecode = java_level(mc)
     if not legacy:
@@ -166,6 +167,8 @@ def build(mc, loader):
     subprocess.run([JAVAC,'-J-XX:ActiveProcessorCount=2','-J-Duser.language=en','-encoding','UTF-8',
                     '-proc:none','-Xlint:-options','--release',str(bytecode), '-cp',
                     os.pathsep.join(map(str,libs)), '-d', classes, *sources],check=True)
+    subprocess.run([JAVA_HOME / 'java', '-XX:ActiveProcessorCount=2', '-cp', resolve('deps/tiny.jar'),
+                    ROOT / 'tools/ArgonClasses.java', bc, classes], check=True)
     files = metadata(mc, loader, entry, adapters.keys(), bytecode)
     for root in (classes, ROOT / 'core/src/main/resources'):
         for path in root.rglob('*'):

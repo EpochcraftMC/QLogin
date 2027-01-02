@@ -5,3 +5,8 @@ https://github.com/patrickfav/bytes-java
 The Paper distribution relocates both packages into its internal namespace.
 The Apache License is included at META-INF/maven/org.xerial/sqlite-jdbc/LICENSE
 in the server distributions.
+
+Argon2id migration verification uses the lightweight Bouncy Castle API 1.87.
+https://www.bouncycastle.org/
+The server distributions relocate this dependency under epochcraft.cn.qlogin.internal.bc.
+See META-INF/QLogin-BouncyCastle-LICENSE.html for the license.

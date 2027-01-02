@@ -1,6 +1,8 @@
 package epochcraft.cn.qlogin;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
+import com.password4j.Argon2Function;
+import com.password4j.types.Argon2;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -35,6 +37,11 @@ class SourceCompatibilityTest {
     private static final String EASY = "{\"password\":\"" + COST12 + "\",\"data_version\":1,"
             + "\"otp_enabled\":false,\"login_tries\":0,\"online_account\":\"FALSE\",\"passkeys\":[],"
             + "\"session_token_hash\":\"private-marker\",\"last_ip\":\"192.0.2.57\"}";
+
+    private static String argon(int memory, int iterations, int length) {
+        return Argon2Function.getInstance(memory, iterations, 1, length, Argon2.ID)
+                .hash(PASS, "fixture-salt-123").getResult();
+    }
 
     private static String direct(int cost) throws Exception {
         byte[] salt = new byte[16];
@@ -89,6 +96,13 @@ class SourceCompatibilityTest {
                         "INSERT INTO USERS(uuid,username,password,mode,passwordEncryption) VALUES('" + ID
                                 + "','Alex','" + CORE + "','offline-mode','bcrypt')");
                 break;
+            case "loongauth":
+                sql(copy, "PRAGMA application_id=0x4c414431", "PRAGMA user_version=2",
+                        "CREATE TABLE accounts(id INTEGER PRIMARY KEY AUTOINCREMENT,uuid TEXT UNIQUE,name TEXT,name_key TEXT,"
+                                + "password_hash TEXT,created_ms,last_auth_ms,reset_digest,reset_expires_ms,registered_ip,last_ip,auth_count)",
+                        "INSERT INTO accounts(uuid,name,name_key,password_hash) VALUES('" + ID + "','Alex','alex','"
+                                + argon(19456,2,32) + "')");
+                break;
             case "easyauth":
                 sql(copy, "CREATE TABLE easyauth(id INTEGER PRIMARY KEY AUTOINCREMENT,username TEXT UNIQUE,username_lower TEXT,"
                                 + "uuid TEXT,last_ip TEXT,online_account TEXT,data TEXT)",
@@ -101,7 +115,7 @@ class SourceCompatibilityTest {
 
     @ParameterizedTest
     @ValueSource(strings={"simpleauth-offline","openlogin-offline","librelogin","libreloginnext","authcore",
-            "easyauth","directauth-offline"})
+            "easyauth","directauth-offline","loongauth"})
     void verifiesOriginalPasswordAndPreservesExactIdentityWithoutTransferringSessions(String mode) throws Exception {
         Path input = fixture(mode);
         byte[] original = Files.readAllBytes(input);
@@ -201,6 +215,42 @@ class SourceCompatibilityTest {
             assertTrue(db.verify(ID, PASS));
             Files.delete(map);
             assertThrows(IOException.class, () -> db.migrate(false,"directauth-offline"));
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"librelogin","libreloginnext","authcore"})
+    void readsOnlyTheDocumentedArgonProfileAndUpgradesOnLogin(String mode) throws Exception {
+        Path copy = fixture(mode);
+        String hash = argon(16384,2,32);
+        if ("authcore".equals(mode)) {
+            sql(copy, "UPDATE users SET passwordEncryption='argon2',password='" + argon(65536,3,16) + "'");
+        } else if ("libreloginnext".equals(mode)) {
+            sql(copy, "UPDATE librepremium_data SET algo='Argon-2ID',hashed_password='" + hash + "'");
+        } else {
+            String[] parts = hash.split("\\$");
+            sql(copy, "UPDATE librepremium_data SET algo='Argon-2ID',salt='" + parts[4]
+                    + "==',hashed_password='19,2,16384$" + parts[5] + "='");
+        }
+        try (Accounts db = new Accounts(dir)) {
+            String preview = db.migrate(false, mode);
+            assertTrue(preview.contains("eligible=1"), preview);
+            assertTrue(db.migrate(true, mode).startsWith("Imported"));
+            assertFalse(db.verify(ID, "incorrect"));
+            assertTrue(db.verify(ID, PASS));
+            assertTrue(db.verify(ID, PASS));
+        }
+    }
+
+    @Test void rejectsPendingResetsAndUnrecognizedArgonProfilesWithoutComputingThem() throws Exception {
+        Path file = fixture("loongauth");
+        try (Accounts db = new Accounts(dir)) {
+            sql(file, "UPDATE accounts SET reset_digest='private-marker'");
+            blocked(db, "loongauth");
+            sql(file, "UPDATE accounts SET reset_digest=NULL, password_hash=replace(password_hash,'19456','999999999')");
+            blocked(db, "loongauth");
+            sql(file, "PRAGMA application_id=0");
+            assertThrows(IOException.class, () -> db.migrate(false, "loongauth"));
         }
     }
 

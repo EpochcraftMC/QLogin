@@ -1,4 +1,8 @@
 {
+  "deps/bcprov-1.87.jar": [
+    "https://repo.maven.apache.org/maven2/org/bouncycastle/bcprov-jdk18on/1.87/bcprov-jdk18on-1.87.jar",
+    "12d2d3dd82a9ec15e92ec7c7943ee64f6097c6dc12c07e984f1693b77565b9aa"
+  ],
   "deps/bcrypt-0.10.2.jar": [
     "https://repo.maven.apache.org/maven2/at/favre/lib/bcrypt/0.10.2/bcrypt-0.10.2.jar",
     "0b1fb99db605955de904d8e61782a53dddbadd12619a0cf37dd88b5d14a61957"

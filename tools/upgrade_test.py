@@ -27,7 +27,9 @@ def check(previous, candidate):
         gson = resolve('deps/gson.jar')
         subprocess.run([JAVAC, '-encoding', 'UTF-8', '-proc:none', '--release', '8', '-Xlint:-options',
                         '-cp', os.pathsep.join(map(str, [candidate, gson])), '-d', temp,
-                        ROOT / 'tests/UpgradeProbe.java'], check=True, cwd=temp)
+                        ROOT / 'tests/UpgradeProbe.java', ROOT / 'tests/ArgonProbe.java'], check=True, cwd=temp)
+        subprocess.run([JAVA, '-XX:ActiveProcessorCount=2', '-cp', os.pathsep.join(map(str, [temp, candidate, gson])),
+                        'epochcraft.cn.qlogin.ArgonProbe'], cwd=temp, timeout=60, check=True)
 
         def phase(jar, directory, step):
             cp = os.pathsep.join(map(str, [temp, jar, gson]))

@@ -14,10 +14,12 @@ repositories {
 }
 
 dependencies {
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
     implementation 'at.favre.lib:bcrypt:0.10.2'
     implementation 'com.google.code.gson:gson:2.15.0'
     runtimeOnly 'org.xerial:sqlite-jdbc:3.55.0.0'
 
+    testImplementation 'com.password4j:password4j:1.8.4'
     testImplementation platform('org.junit:junit-bom:5.14.3')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'

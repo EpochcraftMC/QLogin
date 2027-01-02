@@ -34,6 +34,9 @@ enum SqliteSource implements MigrationSource {
             "uuid username password authSecret mode ipAddress passwordEncryption userCreatedMs registeredMs " +
             "registrationAddress recoveryCodes lockUntilMs email nickname deviceFingerprint trustedUntilMs discordId",
             "$2b$12$"),
+    LOONG("loongauth", "loongauth.db", "accounts",
+            "id uuid name name_key password_hash created_ms last_auth_ms reset_digest reset_expires_ms " +
+            "registered_ip last_ip auth_count", null),
     EASY("easyauth", "easyauth.db", "easyauth",
             "id username username_lower uuid last_ip online_account data", "$2a$12$");
 
@@ -56,6 +59,9 @@ enum SqliteSource implements MigrationSource {
     @Override public Mapping identity() { return Mapping.EXPLICIT; }
     @Override public boolean supports(String verifier) {
         if (this == DIRECT) return DirectAuthPassword.valid(verifier);
+        if (this == LOONG) return ArgonPassword.valid(verifier, ArgonPassword.LOONG);
+        if ((this == LIBRE || this == NEXT) && ArgonPassword.valid(verifier, ArgonPassword.LIBRE)) return true;
+        if (this == CORE && ArgonPassword.valid(verifier, ArgonPassword.CORE)) return true;
         return verifier != null && verifier.startsWith(prefix) && Accounts.supportedHash(verifier);
     }
 
@@ -75,9 +81,14 @@ enum SqliteSource implements MigrationSource {
             }
         }
         if (!expected.isEmpty()) throw new IOException("Incomplete source schema");
-        if (this == DIRECT) {
+        if (this == LOONG) {
+            try (ResultSet app = st.executeQuery("PRAGMA application_id")) {
+                if (!app.next() || app.getInt(1) != 0x4c414431) throw new IOException("Expected LoongAuth database");
+            }
+        }
+        if (this == DIRECT || this == LOONG) {
             try (ResultSet version = st.executeQuery("PRAGMA user_version")) {
-                if (!version.next() || version.getInt(1) != 2) throw new IOException("Expected DirectAuth schema 2");
+                if (!version.next() || version.getInt(1) != 2) throw new IOException("Expected source schema 2");
             }
         }
     }
@@ -113,12 +124,16 @@ enum SqliteSource implements MigrationSource {
                         + (this == NEXT ? " OR recovery_codes IS NOT NULL" : "") + "),"
                         + "(premium_uuid IS NOT NULL OR email IS NOT NULL"
                         + (this == NEXT ? " OR discord_id IS NOT NULL OR discord_flags IS NOT 0" : "") + ")";
+            case LOONG:
+                return text("uuid") + "," + text("name") + "," + text("password_hash")
+                        + ",(reset_digest IS NOT NULL OR reset_expires_ms IS NOT NULL)," + text("name_key");
             case CORE:
                 return text("uuid") + "," + text("username") + "," + text("password")
                         + ",(authSecret IS NOT NULL OR recoveryCodes IS NOT NULL),"
-                        + "(mode COLLATE BINARY IS NOT 'offline-mode' OR passwordEncryption COLLATE BINARY IS NOT 'bcrypt'"
+                        + "(mode COLLATE BINARY IS NOT 'offline-mode'"
                         + " OR coalesce(lockUntilMs,0)<>0 OR email IS NOT NULL OR nickname IS NOT NULL"
-                        + " OR discordId IS NOT NULL OR deviceFingerprint IS NOT NULL OR coalesce(trustedUntilMs,0)<>0)";
+                        + " OR discordId IS NOT NULL OR deviceFingerprint IS NOT NULL OR coalesce(trustedUntilMs,0)<>0),"
+                        + text("passwordEncryption");
             case EASY:
                 return EasyAuthRow.projection();
             default: throw new AssertionError();
@@ -155,16 +170,26 @@ enum SqliteSource implements MigrationSource {
                 break;
             case LIBRE: case NEXT:
                 String salt = row.getString(5);
-                if (!"BCrypt-2A".equals(row.getString(6))) hash = null;
-                if (this == LIBRE) {
-                    hash = hash != null && hash.matches("10[$][./A-Za-z0-9]{31}")
-                            && salt != null && salt.matches("[./A-Za-z0-9]{22}")
-                            ? "$2a$10$" + salt + hash.substring(3) : null;
-                } else if (salt != null) hash = null;
+                String algorithm = row.getString(6);
+                if ("Argon-2ID".equals(algorithm)) {
+                    if (this == LIBRE) hash = ArgonPassword.libre(hash, salt);
+                    else if (salt != null || !ArgonPassword.valid(hash, ArgonPassword.LIBRE)) hash = null;
+                } else if ("BCrypt-2A".equals(algorithm)) {
+                    if (this == LIBRE) {
+                        hash = hash != null && hash.matches("10[$][./A-Za-z0-9]{31}")
+                                && salt != null && salt.matches("[./A-Za-z0-9]{22}")
+                                ? "$2a$10$" + salt + hash.substring(3) : null;
+                    } else if (salt != null || hash == null || !hash.startsWith(prefix)) hash = null;
+                } else hash = null;
                 factor = row.getBoolean(7);
                 review |= row.getBoolean(8);
                 break;
+            case LOONG:
+                review |= row.getBoolean(5) || name == null || !name.toLowerCase(Locale.ROOT).equals(row.getString(6));
+                break;
             case CORE:
+                if (hash == null || !(hash.startsWith(prefix) ? "bcrypt" : "argon2").equals(row.getString(7)))
+                    hash = null;
                 factor = row.getBoolean(5);
                 review |= row.getBoolean(6);
                 break;

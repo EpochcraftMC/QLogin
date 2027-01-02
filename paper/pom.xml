@@ -50,6 +50,11 @@
             <artifactId>bcrypt</artifactId>
             <version>0.10.2</version>
         </dependency>
+        <dependency>
+            <groupId>org.bouncycastle</groupId>
+            <artifactId>bcprov-jdk18on</artifactId>
+            <version>1.87</version>
+        </dependency>
         <!-- SQLite JDBC -->
         <dependency>
             <groupId>org.xerial</groupId>
@@ -112,6 +117,10 @@
                             <minimizeJar>false</minimizeJar>
                             <createDependencyReducedPom>false</createDependencyReducedPom>
                             <relocations>
+                                <relocation>
+                                    <pattern>org.bouncycastle</pattern>
+                                    <shadedPattern>epochcraft.cn.qlogin.internal.bc</shadedPattern>
+                                </relocation>
                                 <relocation>
                                     <pattern>at.favre.lib</pattern>
                                     <shadedPattern>epochcraft.cn.qlogin.paper.internal.favre</shadedPattern>
