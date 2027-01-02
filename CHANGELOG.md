@@ -4,7 +4,7 @@
 
 [Install](docs/installation.md) · [Upgrade and roll back](docs/upgrade-1.2.2.md) · [中文说明](docs/zh-CN/README.md) · [Check a build](docs/verification.md)
 
-The candidate targets the same 179 mod packages and one shared plugin as [1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1). Each full build carries a version matrix, checksums and test records for its own files. Use [server checks](docs/server-checks.csv) for the exact hosts with in-world coverage.
+The candidate targets the same 179 mod packages and one shared plugin as [1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1). Every full build includes the matrix and SHA-256 checksums. The build-only 1.2.2 archive skips tests and leaves the test tables empty. Use [server checks](docs/server-checks.csv) for the exact hosts with in-world coverage.
 
 ### Login and account management
 
@@ -21,7 +21,7 @@ The candidate targets the same 179 mod packages and one shared plugin as [1.2.1]
 ### Compatibility and verification
 
 - Updated mod dependencies for 1.18.x and command suggestions for 26.4 and 26.4.1. The server packages isolate the additional Argon2id library. Existing configuration and language files are preserved.
-- The [workflow](.github/workflows/build.yml) checks the packaged JARs on their game Java runtimes and exercises upgrades and restores from the matching published 1.2.1 files. See [acceptance notes](docs/acceptance.md) for the distinction between live worlds, simulated identity providers and API checks.
+- When tests are enabled, the [workflow](.github/workflows/build.yml) checks the packaged JARs on their game Java runtimes and exercises upgrades and restores from the matching published 1.2.1 files. See [acceptance notes](docs/acceptance.md) for the distinction between live worlds, simulated identity providers and API checks.
 
 ## 1.2.1
 

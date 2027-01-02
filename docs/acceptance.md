@@ -2,7 +2,7 @@
 
 [Verification tables](verification.md) · [Upgrade drill](upgrade-1.2.2.md) · [Historical 1.2.1 results](https://github.com/EpochcraftMC/QLogin/blob/1.2.1/docs/acceptance.md) · [Development order](https://github.com/EpochcraftMC/QLogin/issues/10)
 
-Check the run ID and file digest before applying these results. Each row in [server checks](server-checks.csv) represents one host build, client route and walkthrough. An absent combination has no in-world result for that run.
+These notes describe optional checks. A build with `build_only` set to `true` in `BUILD-INFO.json` skips all of them. Check the run ID and file digest before applying any results. Each row in [server checks](server-checks.csv) represents one host build, client route and walkthrough. An absent combination has no in-world result for that run.
 
 ## Vehicle protection (#2)
 
@@ -40,7 +40,9 @@ Live tests use offline Java identities and loopback addresses. They check that r
 
 The [workflow](../.github/workflows/build.yml) checks the shared library on Java 8 and 25, each packaged mod on its target runtime and the plugin across five Java versions. A [stopped data snapshot](../tools/upgrade_test.py) includes the database, key, settings and language files. The original 1.2.1 JAR must reopen the restored snapshot. The separate Modrinth and CurseForge lists contain proposed upload metadata.
 
-For [command compatibility](command-design.md), the [account tests](../core/src/test/java/epochcraft/cn/qlogin/FeaturesTest.java) check role and state filtering, old spellings, email challenges, TOTP and password changes. World checks cover the account menu, old and new password and logout commands, both administrator roots, operator permissions and locked states. Check command collisions against the actual server plugin list.
+The [mail fixture](../tests/mail/local_delivery.py) checks the shared Paper JAR and Forge 1.12.2 JAR on Java 8 and 25. It uses a temporary TLS endpoint on loopback. Implicit TLS and STARTTLS deliver a UTF-8 message. Hostname mismatch and missing STARTTLS are expected failures. No external relay or player mailbox is used.
+
+For [command compatibility](command-design.md), the [account tests](../core/src/test/java/epochcraft/cn/qlogin/FeaturesTest.java) check role and state filtering, old spellings, email challenges, TOTP and password changes. World checks cover the account menu, old and new password and logout commands, both administrator roots, operator permissions and locked states. The client checks the account suggestions as an ordinary player and an operator, then checks the administrator command suggestions as the operator. Check command collisions against the actual server plugin list.
 
 ## Reporting
 

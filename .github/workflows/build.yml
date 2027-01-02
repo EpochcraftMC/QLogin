@@ -14,6 +14,10 @@ on:
         type: choice
         default: all
         options: [all, fabric, quilt, forge, neoforge]
+      build_only:
+        description: Compile and package without running tests
+        type: boolean
+        default: false
       upload:
         description: Upload selected mod jars for 3 days
         type: boolean
@@ -22,9 +26,12 @@ on:
 permissions:
   contents: read
 
+env:
+  BUILD_ONLY: ${{ inputs.build_only || contains(github.event.head_commit.message, '[build-only]') }}
+
 jobs:
   core:
-    name: Authentication core on Java 8 and 25
+    name: Authentication core
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -32,6 +39,7 @@ jobs:
         with:
           persist-credentials: false
       - id: java8
+        if: env.BUILD_ONLY != 'true'
         uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -40,11 +48,17 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - name: Assemble the core and sources
+        if: env.BUILD_ONLY == 'true'
+        run: ./gradlew :core:assemble
       - name: Check documentation links, configuration reference and language files
+        if: env.BUILD_ONLY != 'true'
         run: python3 tools/guides.py
       - name: Verify offline BeaconAuth export and identity checks
+        if: env.BUILD_ONLY != 'true'
         run: python3 tests/export_beacon_test.py
       - name: Test the shared authentication library
+        if: env.BUILD_ONLY != 'true'
         env:
           JAVA8_HOME: ${{ steps.java8.outputs.path }}
         run: |
@@ -119,6 +133,7 @@ jobs:
         with:
           persist-credentials: false
       - id: game
+        if: env.BUILD_ONLY != 'true'
         uses: actions/setup-java@v5
         with:
           distribution: ${{ matrix.java == 16 && 'zulu' || 'temurin' }}
@@ -143,24 +158,26 @@ jobs:
       - name: Compile against the pinned server and loader, then verify jar
         run: python3 tools/build.py "${{ matrix.mc }}" "${{ matrix.loader }}"
       - name: Test registration, pre-login command restrictions and SQLite migration
+        if: env.BUILD_ONLY != 'true'
         env:
           GAME_HOME: ${{ steps.game.outputs.path }}
           GAME_JAVA: ${{ matrix.java }}
         run: python3 tools/test.py dist/*.jar
       - name: Check guide examples and mail delivery with the oldest Forge JAR on Java 8 and 25
-        if: matrix.mc == '1.12.2' && matrix.loader == 'forge'
+        if: env.BUILD_ONLY != 'true' && matrix.mc == '1.12.2' && matrix.loader == 'forge'
         env:
           JAVA8_HOME: ${{ steps.game.outputs.path }}
         run: |
           python3 tools/guides.py dist/*.jar
           python3 tests/mail/local_delivery.py dist/*.jar
       - name: Verify mixins in the actual server loader before launch
-        if: matrix.loader == 'fabric' || matrix.loader == 'quilt'
+        if: env.BUILD_ONLY != 'true' && (matrix.loader == 'fabric' || matrix.loader == 'quilt')
         run: python3 tools/loader_test.py "${{ matrix.mc }}" "${{ matrix.loader }}"
       - name: Exercise upgrade and recovery from the last public package
+        if: env.BUILD_ONLY != 'true'
         run: python3 tools/previous.py dist/*.jar
       - if: needs.plan.outputs.assemble == 'true'
-        name: Store verified bytes without repeating the SQLite natives
+        name: Store build output without repeating the SQLite natives
         run: python3 tools/ci_bundle.py split dist/*.jar
       - if: needs.plan.outputs.assemble == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -170,7 +187,7 @@ jobs:
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
-      - if: inputs.upload || (contains(needs.plan.outputs.worlds, format('"mc":"{0}"', matrix.mc)) && contains(github.event.head_commit.message, '[worlds]'))
+      - if: inputs.upload || (env.BUILD_ONLY != 'true' && contains(needs.plan.outputs.worlds, format('"mc":"{0}"', matrix.mc)) && contains(github.event.head_commit.message, '[worlds]'))
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: QLogin-${{ matrix.loader }}-${{ matrix.mc }}
@@ -190,21 +207,25 @@ jobs:
         with:
           persist-credentials: false
       - id: java8
+        if: env.BUILD_ONLY != 'true'
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '8'
       - id: java16
+        if: env.BUILD_ONLY != 'true'
         uses: actions/setup-java@v5
         with:
           distribution: zulu
           java-version: '16'
       - id: java17
+        if: env.BUILD_ONLY != 'true'
         uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
       - id: java21
+        if: env.BUILD_ONLY != 'true'
         uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -215,8 +236,10 @@ jobs:
           java-version: '25'
           cache: maven
           cache-dependency-path: paper/pom.xml
-      - run: mvn -B -f paper/pom.xml clean package
+      - name: Package the Paper plugin
+        run: mvn -B -f paper/pom.xml clean package -Dmaven.test.skip="$BUILD_ONLY"
       - id: api
+        if: env.BUILD_ONLY != 'true'
         run: python3 paper/check.py
         env:
           TEST_JAVA_8: ${{ steps.java8.outputs.path }}
@@ -224,12 +247,14 @@ jobs:
           TEST_JAVA_17: ${{ steps.java17.outputs.path }}
           TEST_JAVA_21: ${{ steps.java21.outputs.path }}
       - name: Check guide examples and mail delivery with the shaded plugin on Java 8 and 25
+        if: env.BUILD_ONLY != 'true'
         env:
           JAVA8_HOME: ${{ steps.java8.outputs.path }}
         run: |
           python3 tools/guides.py paper/target/QLogin-Paper-*.jar
           python3 tests/mail/local_delivery.py paper/target/QLogin-Paper-*.jar
       - name: Exercise upgrade and recovery from the last public plugin
+        if: env.BUILD_ONLY != 'true'
         run: python3 tools/previous.py paper/target/QLogin-Paper-*.jar
       - id: digest
         run: echo "sha=$(sha256sum paper/target/QLogin-Paper-*.jar | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -243,7 +268,10 @@ jobs:
   worlds:
     name: Loopback world / ${{ matrix.host }} / ${{ matrix.mc }}
     needs: [plan, paper, mod]
-    if: github.repository == 'EpochcraftMC/QLogin' && github.event_name == 'push' && contains(github.event.head_commit.message, '[worlds]')
+    if: >-
+      github.repository == 'EpochcraftMC/QLogin' && github.event_name == 'push' &&
+      contains(github.event.head_commit.message, '[worlds]') &&
+      !contains(github.event.head_commit.message, '[build-only]')
     runs-on: ubuntu-latest
     timeout-minutes: 22
     strategy:
@@ -294,14 +322,14 @@ jobs:
           if-no-files-found: error
 
   bundle:
-    name: Verify and assemble tested server packages
+    name: Assemble server packages and checksums
     needs: [plan, core, paper, mod, worlds]
     if: >-
       !cancelled() && needs.plan.outputs.assemble == 'true' &&
       needs.plan.result == 'success' && needs.core.result == 'success' &&
       needs.paper.result == 'success' && needs.mod.result == 'success' &&
       (needs.worlds.result == 'success' || (needs.worlds.result == 'skipped' &&
-      !contains(github.event.head_commit.message, '[worlds]')))
+      (!contains(github.event.head_commit.message, '[worlds]') || contains(github.event.head_commit.message, '[build-only]'))))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -323,7 +351,7 @@ jobs:
           pattern: world-*
           path: build/observations
           merge-multiple: true
-      - name: Compare SHA-256 with each tested JAR and generate the matrix
+      - name: Match each JAR to its build digest and generate the matrix
         env:
           WORLD_CHECKS: ${{ needs.worlds.result }}
           MATRIX: ${{ needs.plan.outputs.matrix }}
@@ -332,7 +360,7 @@ jobs:
         run: python3 tools/ci_bundle.py assemble
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: QLogin-tested-packages
+          name: ${{ env.BUILD_ONLY == 'true' && 'QLogin-packages' || 'QLogin-tested-packages' }}
           path: build/candidate/
           retention-days: 7
           compression-level: 0

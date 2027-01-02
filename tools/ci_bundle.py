@@ -1,4 +1,4 @@
-"""Move tested JARs between CI jobs without duplicating 179 identical native payloads."""
+"""Move compiled JARs between CI jobs without duplicating 179 identical native payloads."""
 import csv
 import hashlib
 import json
@@ -62,15 +62,16 @@ def assemble():
             raise ValueError('Missing or unexpected ' + ext + ' in workflow artifacts')
     CANDIDATE.mkdir(parents=True, exist_ok=False)
     PAYLOAD.mkdir(parents=True, exist_ok=False)
-    baselines = json.loads((ROOT / 'tests/baseline-1.2.1.json').read_text())
+    build_only = os.environ.get('BUILD_ONLY') == 'true'
+    baselines = {} if build_only else json.loads((ROOT / 'tests/baseline-1.2.1.json').read_text())
     paper, = (ROOT / 'paper/target').glob('QLogin-Paper-*.jar')
     run = os.environ['GITHUB_SERVER_URL'] + '/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
     hashes, matrix, runtime, upgrade, uploads = {}, [], [], [], []
     api = json.loads((ROOT / 'paper/api.json').read_text())
-    members = int(os.environ['API_MEMBERS'])
-    if members <= 0 or len(api) != 53:
+    members = 0 if build_only else int(os.environ['API_MEMBERS'])
+    if not build_only and (members <= 0 or len(api) != 53):
         raise ValueError('Review updated Paper API coverage before packaging')
-    if full and (len(expected) != 179 or len(baselines) != 180 or len(INDEX) != 54):
+    if full and (len(expected) != 179 or len(INDEX) != 54 or (not build_only and len(baselines) != 180)):
         raise ValueError('Review changed release matrix and baseline before packaging')
     for jar, name, tag, loader, game, dependency, mapping in selected(None, paper):
         dest = PAYLOAD / name
@@ -90,7 +91,7 @@ def assemble():
             label = game
             mode = 'Real loader pre-launch with mixins' if loader in ('fabric','quilt') else 'Compiled against pinned FML and server'
         if hashlib.sha256(data).hexdigest() != checked:
-            raise ValueError('Artifact differs from tested JAR: ' + name)
+            raise ValueError('Artifact differs from compiled JAR: ' + name)
         dest.parent.mkdir(exist_ok=True)
         dest.write_bytes(data)
         with ZipFile(dest) as z:
@@ -99,27 +100,30 @@ def assemble():
             if any(n.startswith(('net/minecraft/', 'com/mojang/', 'dev/qlogincheck/')) for n in z.namelist()):
                 raise ValueError('Unexpected class: ' + name)
         hashes[name] = checked
+        result = 'not tested' if build_only else 'pass'
         matrix.append([label, name.split('/')[0], dependency, mapping, '/'.join(map(str, levels)), RELEASE,
-                       dest.name, 'success', run, mode, checked, 'pass', 'not tested', 'pass'])
-        for java in levels:
-            runtime.append([dest.name, checked, loader, label, java, 'pass'])
-        previous = dest.name.replace(RELEASE, '1.2.1')
-        upgrade.append([previous, baselines[previous], dest.name, checked, 'pass'])
+                       dest.name, 'success', run, 'Build only' if build_only else mode,
+                       checked, result, 'not tested', result])
+        if not build_only:
+            for java in levels:
+                runtime.append([dest.name, checked, loader, label, java, 'pass'])
+            previous = dest.name.replace(RELEASE, '1.2.1')
+            upgrade.append([previous, baselines[previous], dest.name, checked, 'pass'])
         uploads.append([name, tag, loader, game, 'server', dependency, mapping, checked])
-    if len(hashes) != len(expected) + 1 or len(runtime) != len(hashes) + 4:
+    if len(hashes) != len(expected) + 1 or (not build_only and len(runtime) != len(hashes) + 4):
         raise ValueError('Incomplete verification manifest')
-    tested, checks = verified_worlds(hashes, paper, run)
+    tested, checks = ({}, []) if build_only else verified_worlds(hashes, paper, run)
     for row in matrix:
         row[12] = tested.get(row[6], 'not tested')
     write_table('server-checks.csv', HEADERS, checks)
     metadata = dict(version=RELEASE, commit=os.environ['GITHUB_SHA'], ci_run=run, coverage=suffix,
-                    packages=len(hashes), runtime_checks=len(runtime), upgrade_checks=len(upgrade),
-                    paper_apis=len(api), paper_api_members=members, world_checks=len(checks),
+                    build_only=build_only, packages=len(hashes), runtime_checks=len(runtime), upgrade_checks=len(upgrade),
+                    paper_apis=0 if build_only else len(api), paper_api_members=members, world_checks=len(checks),
                     packages_with_world_checks=len(tested))
     (CANDIDATE / 'BUILD-INFO.json').write_text(json.dumps(metadata, indent=2) + '\n')
     write_table('paper-api.csv', ['minecraft','api_check','members','spigot_api','api_sha256','artifact_url',
                 'plugin_sha256','ci_run'], [[version,'pass',members,url.split('/')[-1],sha,url,os.environ['PAPER_SHA'],run]
-                                          for version,(url,sha) in api.items()])
+                                          for version,(url,sha) in api.items() if not build_only])
     write_table('support-matrix.csv', ['minecraft','loader','build_dependency','mapping','game_java','version',
                 'file','ci_result','ci_run','platform_check','sha256','runtime_result','world_result','upgrade_restore'], matrix)
     write_table('runtime-checks.csv', ['file','sha256','loader','minecraft','java_runtime','result'], runtime)
@@ -148,7 +152,7 @@ def assemble():
                    cwd=PAYLOAD, check=True)
     subprocess.run([seven, 't', archive], check=True)
     (CANDIDATE / 'ARCHIVE-SHA256.txt').write_text(digest(archive) + '  ' + archive.name + '\n')
-    print('PASS', len(hashes), 'packages and upgrade checks,', len(runtime), 'JVM checks')
+    print('Packaged', len(hashes), 'JARs,', len(upgrade), 'upgrade checks,', len(runtime), 'JVM checks')
 
 
 if __name__ == '__main__':

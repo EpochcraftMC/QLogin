@@ -4,11 +4,13 @@
 
 ## 先确认文件来自哪次构建
 
-在[开发分支的 Actions](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2) 里打开成功的完整构建，下载 `QLogin-tested-packages`。`BUILD-INFO.json` 记录了提交、运行链接、包数量和验收范围。完整构建的 `coverage` 为 `all`，含 `QLogin-1.2.2-all.7z`，内有 180 个安装包。`sample` 只含抽查版本。`QLogin-core` 是开发库。
+在[开发分支的 Actions](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2) 里打开成功的完整构建，仅构建时下载 `QLogin-packages`，包含测试的构建才会生成 `QLogin-tested-packages`。`BUILD-INFO.json` 记录了提交、运行链接、包数量和验收范围。完整构建的 `coverage` 为 `all`，含 `QLogin-1.2.2-all.7z`，内有 180 个安装包。`sample` 只含抽查版本。`QLogin-core` 是开发库。
 
 解压到空目录。先看压缩包内的表格，核对 JAR 的 SHA-256。不同构建即使文件名相同，内容也可能不同。按游戏版本和加载器选择**一个**安装包，模组放入 `mods/`，Paper 或 Leaf 插件放入 `plugins/`。
 
-| 记录 | 完整构建 | 能确认的内容 |
+如果 `BUILD-INFO.json` 中的 `build_only` 为 `true`，此次只编译打包，版本支持表和校验值可用，四张测试表只有表头。下表的测试数量仅适用于开启测试的完整构建。
+
+| 记录 | 含测试的完整构建 | 能确认的内容 |
 | --- | ---: | --- |
 | [版本支持表](../support-matrix.csv) | 180 个文件 | 54 个 Fabric、54 个 Quilt、46 个 Forge、25 个 NeoForge，另加一个共用插件。查看版本、映射、依赖和文件校验值。 |
 | [运行检查](../runtime-checks.csv) | 184 行 | 每个模组用目标 Java 运行。插件分别在 Java 8、16、17、21、25 上检查。 |
@@ -33,6 +35,7 @@ Get-FileHash -Algorithm SHA256 -LiteralPath '.\Fabric\QLogin-1.2.2-fabric-1.21.1
 - 临时服务端只绑定回环地址。脚本用一次性离线 Java 账号，依次检查未注册、注册后、退出登录、乘矿车断线重连、管理员等待二步验证和完成二步验证。每个阶段都会检查常用命令、矿车、船和马。
 - `mount_observation` 标明判定载具状态的方法。旧版模组可能只采样客户端乘客状态，新版可查询服务端。插件测试还核对位置、背包和乘客列表。`ordinary_list` 为 `HOST_DENIED` 表示普通玩家登录后仍需原版的 `/list` 权限。`world_breaks` 为 0 表示只有事件派发检查，空白表示没有执行该插件检查。
 - `route` 含 Velocity 的记录用协议转换，关闭了身份转发。请同时查看 `client` 和 `minecraft` 两列。直连与转换后的结果不能混用。
+- `completions` 记录客户端补全检查。普通玩家和管理员各检查一次 `/account`，管理员另检查一次 `/qlogin`。独立的邮箱回归使用回环 SMTP 服务，覆盖加密邮件投递和证书名称不符等失败场景，没有连接真实邮箱。
 - 私密改密检查涵盖独立终端隐藏输入、受检日志中没有新密码、原连接断开。两列宿主日志观察值分别记录普通测试命令参数和拒绝命令的无敏感标记。Paper 与 Leaf 关闭了 `commands.log`。请自行核实正式服的代理、审计插件和客户端历史设置。
 - 正版在线认证、原生基岩版客户端及真实 Floodgate 身份转发仍需在对应环境确认。自动化身份模拟只能核对接口和状态变化。启用[短时重连](integrations.md#短时重连)前请先核实网络入口，默认保持关闭。
 

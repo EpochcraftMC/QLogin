@@ -4,11 +4,13 @@
 
 ## Choose the right build
 
-Use `QLogin-tested-packages` from a successful [development branch run](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2). Check the commit and run URL in `BUILD-INFO.json`. A full build has `coverage` set to `all`, 180 server packages and a `QLogin-1.2.2-all.7z` archive. A sample contains fewer JARs. The separate `QLogin-core` library is for developers.
+Use `QLogin-packages` for a build-only run or `QLogin-tested-packages` for a run with tests. Download the artifact from a successful [development branch run](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2). Check the commit and run URL in `BUILD-INFO.json`. A full build has `coverage` set to `all`, 180 server packages and a `QLogin-1.2.2-all.7z` archive. A sample contains fewer JARs. The separate `QLogin-core` library is for developers.
 
 Extract the archive into a new folder and install **one** matching JAR. The tables bundled with that archive apply to those exact files. Repository tables may describe another run. When comparing builds, match the SHA-256 first.
 
-| Evidence | Full build | How to read it |
+When `build_only` is `true` in `BUILD-INFO.json`, only the support matrix and file digests are populated. The four test tables contain headers only. The counts and checks below describe full builds with testing enabled.
+
+| Evidence | Full build with tests | How to read it |
 | --- | ---: | --- |
 | [Support matrix](support-matrix.csv) | 180 JARs | Check game, loader, mapping, Java, CI result and SHA-256. A shared plugin covers several Minecraft versions. |
 | [Runtime checks](runtime-checks.csv) | 184 rows | One Java runtime per mod package. The same Paper JAR runs on Java 8, 16, 17, 21 and 25. |
@@ -32,7 +34,7 @@ On Linux, run this in the extracted folder.
 sha256sum -c SHA256SUMS.txt
 ```
 
-Do not install files with an unexpected digest. The [packager](../tools/ci_bundle.py) separates shared native libraries during transfer, then reconstructs each complete JAR and compares it to the original tested digest before archiving. The [world record check](../tools/world_manifest.py) verifies the run, commit, filename, host, stages and digest against those same bytes.
+Do not install files with an unexpected digest. The [packager](../tools/ci_bundle.py) separates shared native libraries during transfer, then reconstructs each complete JAR and compares it to the original build digest before archiving. The [world record check](../tools/world_manifest.py) verifies the run, commit, filename, host, stages and digest against those same bytes.
 
 ## What the world records show
 
