@@ -16,7 +16,7 @@ import time
 
 from hosts import HERE, ROOT, MC, PORT, HOST_JAVA, setup, digest
 from translation import CLIENT_PORT, prepare_proxy
-from world_manifest import java_level, profile
+from world_manifest import java_level, profile, version
 from reset import private_reset
 
 TRANSLATED = MC.startswith('26.')
@@ -165,7 +165,7 @@ def plugin_actions(server, client, who, locked):
 
 def mod_mount(server, client, who, kind, locked):
     legacy = MC == '1.12.2'
-    entity = 'oak_boat' if kind == 'boat' and not legacy else kind
+    entity = 'oak_boat' if kind == 'boat' and version(MC) >= (1, 21, 2) else kind
     prefix = ('execute ' + who + ' ~ ~ ~ ') if legacy else ('execute at ' + who + ' run ')
     server.send(prefix + 'summon minecraft:' + entity +
                 ' ~1 ~ ~ {Tags:["qtest"],NoAI:1b,NoGravity:1b,Tame:1b,Age:0,Silent:1b}')
@@ -177,7 +177,7 @@ def mod_mount(server, client, who, kind, locked):
     else:
         client.expect('mount ' + kind, 'OFF' if locked else 'ON')
     time.sleep(.25)
-    if legacy:
+    if version(MC) < (1, 19, 4):
         client.expect('riding', 'OFF' if locked else 'ON')
         return
     server.send('execute as ' + who + ' on vehicle run say CHECK_MOUNTED')
@@ -222,7 +222,7 @@ def exercise(server, client, plugin, operator, ordinary, password, key, record):
 
     def join(who):
         client.expect('connect ' + who, 'SPAWNED', 60)
-        time.sleep(1.4)
+        time.sleep(3.5 if MC in ('1.17.1', '1.18.2') else 1.4)
 
     def hold():
         if plugin:

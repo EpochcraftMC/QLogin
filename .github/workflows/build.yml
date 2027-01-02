@@ -40,6 +40,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - name: Check documentation links, configuration reference and language files
+        run: python3 tools/guides.py
       - name: Verify offline BeaconAuth export and identity checks
         run: python3 tests/export_beacon_test.py
       - name: Test the shared authentication library
@@ -67,7 +69,7 @@ jobs:
           persist-credentials: false
       - id: list
         env:
-          MC: ${{ inputs.minecraft || (contains(github.event.head_commit.message, '[focused]') && '1.21.11') || (contains(github.event.head_commit.message, '[edges]') && 'worlds') || (contains(github.event.head_commit.message, '[sample]') && 'sample') || 'all' }}
+          MC: ${{ inputs.minecraft || (contains(github.event.head_commit.message, '[focused]') && '1.21.11') || (contains(github.event.head_commit.message, '[middle]') && 'middle') || (contains(github.event.head_commit.message, '[edges]') && 'worlds') || (contains(github.event.head_commit.message, '[sample]') && 'sample') || 'all' }}
           LOADER: ${{ inputs.loader }}
         run: |
           set -eo pipefail
@@ -242,7 +244,7 @@ jobs:
       - id: server
         uses: actions/setup-java@v5
         with:
-          distribution: temurin
+          distribution: ${{ matrix.java == 16 && 'zulu' || 'temurin' }}
           java-version: ${{ matrix.java }}
       - if: matrix.java == 8
         uses: actions/setup-java@v5

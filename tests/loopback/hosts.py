@@ -12,8 +12,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'tools'))
-from prepare import ROOT, LOCK, INDEX, JAVA, JAVAC, namespace, digest, resolve
-
+from prepare import ROOT, LOCK, INDEX, JAVA, JAVAC, namespace, digest, resolve, version
 from world_manifest import GAMES, HOSTS
 
 MC = os.environ['QLOGIN_GAME']
@@ -69,7 +68,7 @@ def knot(folder, host, vanilla):
     if mode != 'named':
         cp.append(resolve(f'deps/{mode}/{MC}.jar'))
     options = []
-    if MC == '1.12.2':
+    if version(MC) < (1, 18):
         if host == 'quilt':
             options = ['-Dloader.gameJarPath=' + str(vanilla)]
         else:
@@ -131,6 +130,8 @@ def fml(folder, host, vanilla):
     base = folder / 'libraries/net/minecraft/server' / MC
     base.mkdir(parents=True)
     shutil.copyfile(vanilla, base / ('server-' + MC + '.jar'))
+    if version(MC) < (1, 18):
+        shutil.copyfile(vanilla, folder / ('minecraft_server.' + MC + '.jar'))
     result = subprocess.run([JAVA, '-Xmx1500M', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true',
                              '-jar', installer, '--installServer'], cwd=folder, stdout=subprocess.PIPE,
                             stderr=subprocess.STDOUT, timeout=420)
@@ -152,11 +153,11 @@ def setup(folder, host, jar, name, ordinary, password, key):
         start, _, build = knot(folder, host, vanilla)
     else:
         start, _, build = fml(folder, host, vanilla)
-    level = 'flat' if MC == '1.12.2' else 'minecraft\\:flat'
+    level = 'flat' if version(MC) < (1, 18) else 'minecraft\\:flat'
     (folder / 'server.properties').write_text(
         f'server-ip=127.0.0.1\nserver-port={PORT}\nwhite-list=true\nonline-mode=false\nenforce-secure-profile=false\n'
         'management-server-enabled=false\nenable-rcon=false\nenable-query=false\nenable-command-block=false\nspawn-protection=0\n'
-        f'allow-nether=false\nlevel-type={level}\nlevel-seed=100\nview-distance=4\n'
+        f'allow-nether=false\nlevel-type={level}\nlevel-seed=100\nview-distance=6\n'
         'simulation-distance=4\nmax-players=3\ndifficulty=peaceful\npause-when-empty-seconds=-1\n')
     (folder / 'eula.txt').write_text('eula=true\n')
     installed = folder / ('plugins' if plugin else 'mods') / jar.name

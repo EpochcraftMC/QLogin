@@ -42,5 +42,33 @@
   "neoforge-26.4.1": [
     "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.4.1.7-beta/neoforge-26.4.1.7-beta-installer.jar",
     "48b18a9dc94dc87e201bd9b8f3db4207efe09640c05c321e8ce7d0b87014c2df"
+  ],
+  "paper-1.17.1": [
+    "https://fill-data.papermc.io/v1/objects/6cc1ee2f94253ce10b5374ed85fffc735a97d8f1b64db293683dfa24dd3cc05f/paper-1.17.1-411.jar",
+    "6cc1ee2f94253ce10b5374ed85fffc735a97d8f1b64db293683dfa24dd3cc05f"
+  ],
+  "forge-1.17.1": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.17.1-37.1.1/forge-1.17.1-37.1.1-installer.jar",
+    "31f2319b1b9ca491aaccc020887240f8524a4ff2a8e0f8b795e17e889cbc043b"
+  ],
+  "paper-1.18.2": [
+    "https://fill-data.papermc.io/v1/objects/0578f18f4d632b494b468ec56b3b414b5b56fea087ee7d39cf6dcdf4c9d01f05/paper-1.18.2-388.jar",
+    "0578f18f4d632b494b468ec56b3b414b5b56fea087ee7d39cf6dcdf4c9d01f05"
+  ],
+  "forge-1.18.2": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.18.2-40.3.12/forge-1.18.2-40.3.12-installer.jar",
+    "dcff493f6c2212bdf6ae087f98029cd317a79759ab1009dce23e63e7dba0e216"
+  ],
+  "paper-1.21.1": [
+    "https://fill-data.papermc.io/v1/objects/39bd8c00b9e18de91dcabd3cc3dcfa5328685a53b7187a2f63280c22e2d287b9/paper-1.21.1-133.jar",
+    "39bd8c00b9e18de91dcabd3cc3dcfa5328685a53b7187a2f63280c22e2d287b9"
+  ],
+  "forge-1.21.1": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.1-52.1.24/forge-1.21.1-52.1.24-installer.jar",
+    "ba8c148bfec57347e03f797fd1c3ef26402f0dff9ae5f290ec8800ba84e88a5f"
+  ],
+  "neoforge-1.21.1": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.1.269/neoforge-21.1.269-installer.jar",
+    "055acc0e97ab089923f47359a3d1395e11a5e571fe152ace0af1f27745d3696c"
   ]
 }

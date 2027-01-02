@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 from build import ROOT, RELEASE, INDEX, java_level
-from prepare import LOCK
+from prepare import LOCK, version
 
 OBS = ROOT / 'build/observations'
 HOSTS = json.loads((ROOT / 'tests/loopback/hosts.json').read_text())
@@ -13,7 +13,8 @@ STAGES = ['console', 'registration required', 'registered', 'logout', 'reconnect
 HEADERS = ['file', 'sha256', 'minecraft', 'host', 'build', 'java', 'client', 'route',
            'stages', 'ordinary_list', 'mounts', 'mount_observation', 'world_breaks', 'private_reset', 'host_logged_player_arguments',
            'host_logged_rejected_marker', 'proxy_logged_player_arguments', 'result', 'ci_run']
-GAMES = ('1.12.2', '1.21.11', '26.4.1')
+MIDDLE = ('1.17.1', '1.18.2', '1.21.1')
+GAMES = ('1.12.2', *MIDDLE, '1.21.11', '26.4.1')
 PROXY = 'loopback Velocity 4.4.2 b1 + ViaVersion and ViaBackwards 5.13.2, no identity forwarding'
 
 
@@ -35,7 +36,7 @@ def profile(host, mc):
     proxy = mc.startswith('26.')
     if host in ('paper', 'leaf'):
         method = 'server passenger, player, position and inventory'
-    elif mc == '1.12.2':
+    elif version(mc) < (1, 19, 4):
         method = 'client mount and two passenger samples'
     elif proxy:
         method = 'server ride command and passenger query'

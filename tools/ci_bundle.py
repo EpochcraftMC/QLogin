@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from build import INDEX, RELEASE, ROOT, java_level
 from bundle import selected
 from prepare import digest
+from guides import package_guides
 from world_manifest import HEADERS, verified_worlds
 
 PARTS = ROOT / 'build/parts'
@@ -131,16 +132,14 @@ def assemble():
     for path in CANDIDATE.iterdir():
         shutil.copy2(path, PAYLOAD / path.name)
     # Include the matching guides and generated checks, never a previous version's evidence or a live data folder.
-    for name in ['LICENSE', 'README.md', 'MODRINTH.md', 'CHANGELOG.md', 'SECURITY.md',
-                 'tools/export_beacon.py', 'tools/export-mixauth.sql', 'core/src/main/resources/qlogin/CONFIG.md']:
+    for name in ('LICENSE', 'tools/export_beacon.py', 'tools/export-mixauth.sql'):
         (PAYLOAD / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, PAYLOAD / name)
-    for doc in (ROOT / 'docs').rglob('*.md'):
-        name = doc.relative_to(ROOT)
-        (PAYLOAD / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(doc, PAYLOAD / name)
+    (PAYLOAD / 'docs').mkdir()
     for name in ['paper-api.csv','runtime-checks.csv','support-matrix.csv','upgrade-checks.csv','server-checks.csv']:
         shutil.copy2(CANDIDATE / name, PAYLOAD / 'docs' / name)
+    package_guides(PAYLOAD, os.environ['GITHUB_SERVER_URL'] + '/' + os.environ['GITHUB_REPOSITORY'],
+                   os.environ['GITHUB_SHA'])
     seven = shutil.which('7z') or shutil.which('7zz')
     if not seven:
         raise RuntimeError('7-Zip is required on the packaging runner')
