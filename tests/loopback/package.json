@@ -1,0 +1,9 @@
+{
+  "name": "qlogin-loopback",
+  "private": true,
+  "version": "1.2.2",
+  "dependencies": {
+    "mineflayer": "4.39.1",
+    "minecraft-protocol": "1.68.0"
+  }
+}

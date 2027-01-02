@@ -1,0 +1,277 @@
+"""Run a disposable loopback world with the exact workflow artifact. No world or log leaves the runner."""
+from contextlib import contextmanager
+from pathlib import Path
+import hmac
+import json
+import os
+import queue
+import re
+import secrets
+import struct
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+from hosts import HERE, ROOT, MC, PORT, JAVA, setup, digest
+
+
+class Process:
+    def __init__(self, folder, args, capture=False):
+        self.lines = queue.Queue()
+        self.history = []
+        self.child = subprocess.Popen(args, cwd=folder, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                      stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
+        def read():
+            for line in self.child.stdout:
+                clean = re.sub(r'\x1b\[[0-9;]*m', '', line.strip())
+                if capture:
+                    self.history.append(clean)
+                self.lines.put(clean)
+            self.lines.put(None)
+        self.reader = threading.Thread(target=read, daemon=True)
+        self.reader.start()
+
+    def send(self, line):
+        self.child.stdin.write(line + '\n')
+        self.child.stdin.flush()
+
+    def wait(self, pattern, timeout=20):
+        end = time.monotonic() + timeout
+        while time.monotonic() < end:
+            try:
+                line = self.lines.get(timeout=1)
+            except queue.Empty:
+                continue
+            if line is None:
+                raise RuntimeError('Process ended before ' + pattern)
+            if re.search(pattern, line):
+                return line
+        raise TimeoutError(pattern)
+
+    def expect(self, command, expected, timeout=30):
+        self.send(command)
+        tag = self.wait('^(SPAWNED|KICKED|ENDED|ERROR|ON|OFF|MISSING|ACCOUNT|BLOCKED|LIST|'
+                        'FACTOR|AUTH|LOGOUT|DOCTOR|DENIED|CHANGED|CONSOLE|MENU)$', timeout)
+        if tag != expected:
+            raise AssertionError('Client reported ' + tag + ', expected ' + expected)
+
+    def stop(self, line, timeout):
+        if self.child.poll() is None:
+            try:
+                self.send(line)
+                self.child.wait(timeout)
+            except (OSError, subprocess.TimeoutExpired):
+                self.child.terminate()
+                try:
+                    self.child.wait(10)
+                except subprocess.TimeoutExpired:
+                    self.child.kill()
+                    self.child.wait()
+        self.reader.join(5)
+
+
+@contextmanager
+def running(folder, cmd):
+    if 'server-ip=127.0.0.1' not in (folder / 'server.properties').read_text().splitlines():
+        raise RuntimeError('Loopback only')
+    server = Process(folder, [JAVA, '-Xms384m', '-Xmx2200m', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true',
+                             '-Dterminal.ansi=false', '-Dterminal.jline=false', '-Dfile.encoding=UTF-8',
+                             *cmd, 'nogui'], True)
+    client = None
+    try:
+        server.wait(r'Done \(.*\)!', 320)
+        client = Process(folder, ['node', HERE / 'client.js', str(PORT), MC])
+        yield server, client
+    except Exception:
+        # Only diagnostic categories, never raw server, player or authentication data.
+        categories = ('Exception', 'QCHECK FAIL', 'LinkageError', 'Incompatible', 'QLogin initialization failed',
+                      'Authentication unavailable', 'NoClassDefFoundError', 'Mixin apply', 'Failed to load',
+                      'Failed to download', 'Could not find', 'lost connection', 'UnsupportedClassVersionError')
+        print('Host observations:', {k: sum(k in line for line in server.history) for k in categories
+                                     if any(k in line for line in server.history)}, flush=True)
+        for line in server.history:
+            if 'QCHECK FAIL' in line:
+                print('Fixture:', re.sub('[^a-zA-Z =]', '', line.split('QCHECK FAIL')[-1])[:100])
+        raise
+    finally:
+        if client:
+            client.stop('quit', 8)
+        server.stop('stop', 80)
+
+
+def plugin_actions(server, client, who, locked):
+    def inspect(action):
+        server.send('qworld ' + who + ' ' + action)
+        output = server.wait('QCHECK ').split('QCHECK ')[-1].strip()
+        if output.startswith('FAIL'):
+            raise AssertionError('Paper world check failed: ' + action)
+        return output
+    lock = str(locked).lower()
+    inside = str(not locked).lower()
+    for _ in range(45):
+        if inspect('ready') == 'tracked=true player=true loaded=true':
+            break
+        time.sleep(.3)
+    else:
+        raise RuntimeError('No tracked test entity')
+    assert inspect('state') == 'state locked=' + lock + ' riding=false'
+    assert inspect('conflict') == 'PASS conflict locked=' + lock
+    if locked:
+        client.wait('^BLOCKED$')
+    for kind in ('cart', 'boat', 'horse'):
+        assert inspect(kind) == 'PASS ' + kind + ' locked=' + lock + ' mounted=' + inside
+        time.sleep(.25)
+    assert inspect('state') == 'state locked=' + lock + ' riding=false'
+
+
+def mod_mount(server, client, who, kind, locked):
+    entity = 'oak_boat' if kind == 'boat' else kind
+    server.send('execute at ' + who + ' run summon minecraft:' + entity +
+                ' ~1 ~ ~ {Tags:["qtest"],NoAI:1b,NoGravity:1b,Tame:1b,Age:0,Silent:1b}')
+    server.wait('Summoned|summoned|successfully created')
+    time.sleep(.7)
+    client.expect('mount ' + kind, 'OFF' if locked else 'ON')
+    time.sleep(.25)
+    server.send('execute as ' + who + ' on vehicle run say CHECK_MOUNTED')
+    server.send('say CHECK_COMPLETE')
+    mounted = 'CHECK_MOUNTED' in server.wait('CHECK_MOUNTED|CHECK_COMPLETE')
+    if mounted:
+        server.wait('CHECK_COMPLETE')
+    if mounted == locked:
+        raise AssertionError('Unexpected host mount state for ' + kind)
+
+
+def clear_mount(server, client):
+    client.send('exitRide')
+    time.sleep(.35)
+    server.send('kill @e[tag=qtest]')
+    time.sleep(.45)
+
+
+def exercise(server, client, plugin, operator, password, key, record):
+    ordinary = 'QTest' + secrets.token_hex(3)
+    original, changed = secrets.token_hex(10), secrets.token_hex(10)
+    def check(phase, who, locked):
+        print('Checking', phase, flush=True)
+        client.expect('/list', 'BLOCKED' if locked else 'LIST')
+        client.expect('/account status', 'BLOCKED' if locked else 'ACCOUNT')
+        client.expect('/qlogin doctor', 'BLOCKED' if locked else ('DOCTOR' if who == operator else 'DENIED'))
+        if not locked:
+            client.expect('/account', 'MENU')
+        if plugin:
+            plugin_actions(server, client, who, locked)
+        else:
+            for k in ('minecart', 'boat', 'horse'):
+                mod_mount(server, client, who, k, locked)
+                clear_mount(server, client)
+        record['passed'].append(phase)
+
+    def join(who):
+        client.expect('connect ' + who, 'SPAWNED', 60)
+        time.sleep(1.4)
+
+    def hold():
+        if plugin:
+            server.send('qworld ' + ordinary + ' hold')
+            server.wait('QCHECK PASS hold locked=false mounted=true')
+        else:
+            mod_mount(server, client, ordinary, 'minecart', False)
+
+    for _ in range(10):
+        server.send('qlogin doctor')
+        reply = server.wait('QLogin doctor|not ready|Unknown command|Authentication unavailable')
+        if 'QLogin doctor' in reply:
+            break
+        time.sleep(1)
+    assert 'db=readable' in reply and 'key=sample-ok' in reply
+    server.send('loginmod status')
+    server.wait('0 authenticated, 0 online')
+    server.send('qlogin reload')
+    server.wait('Configuration reloaded')
+    record['passed'].append('console')
+    join(ordinary)
+    check('registration required', ordinary, True)
+    client.expect('/register ' + original + ' ' + original, 'AUTH')
+    check('registered', ordinary, False)
+    client.expect('/account password ' + original + ' ' + changed, 'CHANGED')
+    hold()
+    client.expect('/account logout', 'LOGOUT')
+    time.sleep(.65)
+    client.expect('riding', 'OFF')
+    if not plugin:
+        clear_mount(server, client)
+    check('logout', ordinary, True)
+    client.expect('/l ' + changed, 'AUTH')
+    hold()
+    client.expect('disconnect', 'ENDED')
+    time.sleep(1.1)
+    join(ordinary)
+    client.expect('riding', 'OFF')
+    if not plugin:
+        clear_mount(server, client)
+    check('reconnect from cart', ordinary, True)
+    client.expect('/login ' + changed, 'AUTH')
+    client.expect('/cpw ' + changed + ' ' + original, 'CHANGED')
+    client.expect('/logout', 'LOGOUT')
+    client.expect('/log ' + original, 'AUTH')
+    client.expect('disconnect', 'ENDED')
+    time.sleep(.8)
+    join(operator)
+    server.send('op ' + operator)
+    time.sleep(.8)
+    client.expect('/login ' + password, 'FACTOR')
+    check('operator awaiting TOTP', operator, True)
+    mac = hmac.digest(key, struct.pack('>Q', int(time.time() / 30)), 'sha1')
+    offset = mac[-1] & 15
+    code = (int.from_bytes(mac[offset:offset+4], 'big') & 0x7fffffff) % 1000000
+    client.expect('/login %06d' % code, 'AUTH')
+    check('operator verified', operator, False)
+    client.expect('/loginmod doctor', 'DOCTOR')
+    client.expect('/qlogin reset ' + ordinary + ' QLogin_Test_Marker', 'CONSOLE')
+    client.expect('disconnect', 'ENDED')
+    if plugin:
+        record['world_breaks'] = sum('CHECKED world break' in line for line in server.history)
+        assert record['world_breaks'] == 6
+        assert not any('QCHECK command marker visible' in line for line in server.history)
+    record['mounts'] = 18
+    return [original, changed, password, 'QLogin_Test_Marker']
+
+
+def main(host):
+    if os.getenv('GITHUB_ACTIONS') != 'true' or os.getenv('QLOGIN_LOOPBACK_EULA') != 'accepted':
+        raise RuntimeError('This job is limited to the EULA-approved GitHub Actions environment')
+    if host not in ('paper', 'leaf', 'fabric', 'quilt', 'forge', 'neoforge'):
+        raise ValueError('Unexpected test host')
+    jar, = (ROOT / 'build/loopback').glob('*.jar')
+    record = dict(minecraft=MC, host=host, java=21, client='Mineflayer ' + MC,
+                  file=jar.name, sha256=digest(jar), passed=[], run=os.environ['GITHUB_RUN_ID'])
+    with tempfile.TemporaryDirectory(prefix='qlogin-') as temp:
+        folder = Path(temp)
+        operator = 'QTest' + secrets.token_hex(3)
+        password, key = secrets.token_hex(10), secrets.token_bytes(20)
+        start, installed, build = setup(folder, host, jar, operator, password, key)
+        record['build'] = build
+        print('Starting isolated world', host, build, flush=True)
+        with running(folder, start) as (server, client):
+            markers = exercise(server, client, host in ('paper', 'leaf'), operator, password, key, record)
+        assert digest(installed) == record['sha256']
+        assert len(record['passed']) == 7
+        # Record the boundary separately. A host may log an incoming player command before the plugin.
+        streams = ['\n'.join(server.history)]
+        streams.extend(f.read_text(errors='replace') for f in (folder / 'logs').glob('*.log'))
+        record['host_logged_player_arguments'] = any(m in s for s in streams for m in markers[:3])
+        record['host_logged_rejected_marker'] = any(markers[-1] in s for s in streams)
+        if any('Password reset operator=' in line and any(m in line for m in markers)
+               for text in streams for line in text.splitlines()):
+            raise AssertionError('Unexpected argument in QLogin audit')
+        record['result'] = 'pass'
+    out = ROOT / 'build/observations'
+    out.mkdir(exist_ok=True)
+    (out / (host + '.json')).write_text(json.dumps(record, indent=2) + '\n')
+    print(json.dumps(record), flush=True)
+
+
+if __name__ == '__main__':
+    main(sys.argv[1])

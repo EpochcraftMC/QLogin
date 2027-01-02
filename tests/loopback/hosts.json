@@ -1,0 +1,18 @@
+{
+  "paper-1.21.11": [
+    "https://fill-data.papermc.io/v1/objects/2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1/paper-1.21.11-133.jar",
+    "2b1e11c038d4ea44d7932c3bbd00c41b120f7e5b7824dd008fdc4dd18e5e8db1"
+  ],
+  "leaf-1.21.11": [
+    "https://github.com/Winds-Studio/Leaf/releases/download/ver-1.21.11/leaf-1.21.11-188.jar",
+    "a56cf0f2435825e82caf54a386f0bddc019a5b9c378b22c8dd618aee456e0232"
+  ],
+  "forge-1.21.11": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/1.21.11-61.2.7/forge-1.21.11-61.2.7-installer.jar",
+    "60bc2814cf14a843308c4dc2dc241650e992017d2baa915a2c3456bd43b86a8f"
+  ],
+  "neoforge-1.21.11": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.11.48/neoforge-21.11.48-installer.jar",
+    "1f14a4bac4aa885a497550fa5a8374451b7014cec27e1bb69ab16742fb689db0"
+  ]
+}

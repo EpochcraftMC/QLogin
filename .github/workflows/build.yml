@@ -152,7 +152,7 @@ jobs:
           retention-days: 1
           compression-level: 0
           if-no-files-found: error
-      - if: inputs.upload
+      - if: inputs.upload || (matrix.mc == '1.21.11' && contains(github.event.head_commit.message, '[worlds]'))
         uses: actions/upload-artifact@v5
         with:
           name: QLogin-${{ matrix.loader }}-${{ matrix.mc }}
@@ -213,6 +213,46 @@ jobs:
         with:
           name: QLogin-Paper
           path: paper/target/QLogin-Paper-*.jar
+          retention-days: 7
+          if-no-files-found: error
+
+  worlds:
+    name: Loopback world / ${{ matrix.host }} / 1.21.11
+    needs: [paper, mod]
+    if: github.repository == 'EpochcraftMC/QLogin' && github.event_name == 'push' && contains(github.event.head_commit.message, '[worlds]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [paper, leaf, fabric, quilt, forge, neoforge]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install integrity-pinned test client without lifecycle scripts
+        working-directory: tests/loopback
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@v5
+        with:
+          name: ${{ (matrix.host == 'paper' || matrix.host == 'leaf') && 'QLogin-Paper' || format('QLogin-{0}-1.21.11', matrix.host) }}
+          path: build/loopback
+      - name: Check the tested JAR in a temporary local-only world
+        env:
+          QLOGIN_LOOPBACK_EULA: accepted
+          PYTHONUNBUFFERED: '1'
+        run: python3 tests/loopback/world.py "${{ matrix.host }}"
+      - uses: actions/upload-artifact@v5
+        with:
+          name: world-${{ matrix.host }}
+          path: build/observations/*.json
           retention-days: 7
           if-no-files-found: error
 
