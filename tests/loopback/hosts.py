@@ -1,10 +1,11 @@
-"""Disposable 1.21.11 host preparation for the repository's loopback acceptance workflow."""
+"""Disposable host preparation for the repository's loopback acceptance workflow."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from zipfile import ZipFile
 import base64
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -13,16 +14,27 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'tools'))
 from prepare import ROOT, LOCK, INDEX, JAVA, JAVAC, namespace, digest, resolve
 
-MC = '1.21.11'
+from world_manifest import GAMES, HOSTS
+
+MC = os.environ['QLOGIN_GAME']
+if MC not in GAMES:
+    raise ValueError('Unknown loopback game')
+HOST_JAVA = str(Path(os.environ['GAME_HOME']) / 'bin/java')
 PORT = 28543
-HOSTS = json.loads((HERE / 'hosts.json').read_text())
 LOCK.update({'world/' + key + '.jar': value for key, value in HOSTS.items()})
 
 
 def paper(folder, jar, host, vanilla):
     binary = resolve(f'world/{host}-{MC}.jar')
     with ZipFile(binary) as z:
-        expected, _, name = z.read('META-INF/download-context').decode().strip().split('\t')
+        name = 'mojang_' + MC + '.jar'
+        if 'patch.properties' in z.namelist():
+            text = z.read('patch.properties').decode()
+            expected = re.search('originalHash=([0-9a-fA-F]{64})', text)[1].lower()
+        elif 'patch.json' in z.namelist():
+            expected = json.loads(z.read('patch.json'))['originalHash'].lower()
+        else:
+            expected, _, name = z.read('META-INF/download-context').decode().strip().split('\t')
     if name != 'mojang_' + MC + '.jar' or digest(vanilla) != expected:
         raise ValueError('Unexpected vanilla server reference')
     (folder / 'cache').mkdir()
@@ -52,7 +64,16 @@ def knot(folder, host, vanilla):
         meta = json.loads(z.read('fabric-installer.json' if host == 'fabric' else 'quilt_installer.json'))
     keys = [k for k in LOCK if k.startswith('loader/' + host + '/')]
     with ThreadPoolExecutor(4) as pool:
-        cp = [lib, *pool.map(resolve, keys), resolve(f'deps/{namespace(MC, host)}/{MC}.jar')]
+        cp = [lib, *pool.map(resolve, keys)]
+    mode = namespace(MC, host)
+    if mode != 'named':
+        cp.append(resolve(f'deps/{mode}/{MC}.jar'))
+    options = []
+    if MC == '1.12.2':
+        if host == 'quilt':
+            options = ['-Dloader.gameJarPath=' + str(vanilla)]
+        else:
+            cp.append(vanilla)
     with ZipFile(vanilla) as z:
         for name in z.namelist():
             if '/org/ow2/asm/' in name or not name.endswith('.jar'):
@@ -61,11 +82,47 @@ def knot(folder, host, vanilla):
                 f = folder / Path(name).name
                 f.write_bytes(z.read(name))
                 cp.append(f)
-    return ['-cp', os.pathsep.join(map(str, cp)), meta['mainClass']['server']], lib.name, \
+    return [*options, '-cp', os.pathsep.join(map(str, cp)), meta['mainClass']['server']], lib.name, \
         LOCK['deps/' + host + '.jar'][0].split('/')[-2]
 
 
+def legacy_forge(folder, vanilla):
+    libraries = json.loads((HERE / 'legacy-forge.json').read_text())
+    forge = resolve('deps/forge/1.12.2.jar')
+    shutil.copyfile(forge, folder / 'forge.jar')
+    shutil.copyfile(vanilla, folder / 'minecraft_server.1.12.2.jar')
+    with ZipFile(forge) as z:
+        text = z.read('META-INF/MANIFEST.MF').decode().replace('\r\n ', '')
+        entries = re.search(r'Class-Path: ([^\r\n]+)', text)[1].split()
+    if {s[len('libraries/'):] for s in entries if s.startswith('libraries/')} != set(libraries):
+        raise ValueError('Update legacy Forge library pins')
+
+    def fetch(name):
+        path = 'world/legacy/' + name
+        mirrors = ['https://repo.maven.apache.org/maven2/', 'https://libraries.minecraft.net/',
+                   'https://maven.minecraftforge.net/']
+        if '_mc/' in name:
+            mirrors.reverse()
+        for url in mirrors:
+            LOCK[path] = (url + name, libraries[name])
+            try:
+                jar = resolve(path)
+            except subprocess.CalledProcessError:
+                continue
+            target = folder / 'libraries' / name
+            target.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(jar, target)
+            return
+        raise RuntimeError('Missing pinned legacy library ' + name)
+
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(fetch, libraries))
+    return ['-jar', 'forge.jar'], forge.name, INDEX[MC]['forge']
+
+
 def fml(folder, host, vanilla):
+    if MC == '1.12.2':
+        return legacy_forge(folder, vanilla)
     installer = resolve(f'world/{host}-{MC}.jar')
     base = folder / 'libraries/net/minecraft/server' / MC
     base.mkdir(parents=True)
@@ -91,10 +148,11 @@ def setup(folder, host, jar, name, password, key):
         start, _, build = knot(folder, host, vanilla)
     else:
         start, _, build = fml(folder, host, vanilla)
+    level = 'flat' if MC == '1.12.2' else 'minecraft\\:flat'
     (folder / 'server.properties').write_text(
         f'server-ip=127.0.0.1\nserver-port={PORT}\nonline-mode=false\nenforce-secure-profile=false\n'
-        'enable-rcon=false\nenable-query=false\nenable-command-block=false\nspawn-protection=0\n'
-        'allow-nether=false\nlevel-type=minecraft\\:flat\nlevel-seed=100\nview-distance=4\n'
+        'management-server-enabled=false\nenable-rcon=false\nenable-query=false\nenable-command-block=false\nspawn-protection=0\n'
+        f'allow-nether=false\nlevel-type={level}\nlevel-seed=100\nview-distance=4\n'
         'simulation-distance=4\nmax-players=3\ndifficulty=peaceful\npause-when-empty-seconds=-1\n')
     (folder / 'eula.txt').write_text('eula=true\n')
     installed = folder / ('plugins' if plugin else 'mods') / jar.name

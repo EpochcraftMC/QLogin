@@ -7,7 +7,7 @@ import subprocess
 import termios
 import time
 
-from hosts import JAVA
+from hosts import HOST_JAVA
 
 
 def private_reset(server, client, jar, directory, name):
@@ -18,7 +18,7 @@ def private_reset(server, client, jar, directory, name):
     password = secrets.token_hex(12)
     master, slave = pty.openpty()
     try:
-        with subprocess.Popen([JAVA, '-cp', jar, 'epochcraft.cn.qlogin.PasswordReset', directory, name],
+        with subprocess.Popen([HOST_JAVA, '-cp', jar, 'epochcraft.cn.qlogin.PasswordReset', directory, name],
                               stdin=slave, stdout=slave, stderr=slave, close_fds=True) as helper:
             transcript = bytearray()
             try:

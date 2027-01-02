@@ -14,8 +14,12 @@ import tempfile
 import threading
 import time
 
-from hosts import HERE, ROOT, MC, PORT, JAVA, setup, digest
+from hosts import HERE, ROOT, MC, PORT, HOST_JAVA, setup, digest
+from translation import CLIENT_PORT, prepare_proxy
+from world_manifest import java_level, profile
 from reset import private_reset
+
+TRANSLATED = MC.startswith('26.')
 
 
 class Process:
@@ -53,8 +57,11 @@ class Process:
 
     def expect(self, command, expected, timeout=30):
         self.send(command)
-        tag = self.wait('^(SPAWNED|KICKED|ENDED|ERROR|ON|OFF|MISSING|ACCOUNT|BLOCKED|LIST|'
-                        'FACTOR|AUTH|LOGOUT|DOCTOR|DENIED|CHANGED|CONSOLE|MENU)$', timeout)
+        try:
+            tag = self.wait('^(SPAWNED|KICKED|ENDED|ERROR|ON|OFF|MISSING|ACCOUNT|BLOCKED|LIST|'
+                            'FACTOR|AUTH|LOGOUT|DOCTOR|DENIED|CHANGED|CONSOLE|MENU)$', timeout)
+        except TimeoutError:
+            raise TimeoutError('Client did not report ' + expected) from None
         if tag != expected:
             raise AssertionError('Client reported ' + tag + ', expected ' + expected)
 
@@ -77,14 +84,22 @@ class Process:
 def running(folder, cmd):
     if 'server-ip=127.0.0.1' not in (folder / 'server.properties').read_text().splitlines():
         raise RuntimeError('Loopback only')
-    server = Process(folder, [JAVA, '-Xms384m', '-Xmx2200m', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true',
+    server = Process(folder, [HOST_JAVA, '-Dlog4j2.formatMsgNoLookups=true', '-Xms384m', '-Xmx2200m', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true',
                              '-Dterminal.ansi=false', '-Dterminal.jline=false', '-Dfile.encoding=UTF-8',
                              *cmd, 'nogui'], True)
-    client = None
+    client = proxy = None
     try:
         server.wait(r'Done \(.*\)!', 320)
-        client = Process(folder, ['node', HERE / 'client.js', str(PORT), MC])
-        yield server, client
+        if TRANSLATED:
+            route = folder / 'proxy'
+            proxy = Process(route, prepare_proxy(route), True)
+            listener = proxy.wait('Listening on', 90)
+            if '127.0.0.1:' + str(CLIENT_PORT) not in listener:
+                raise RuntimeError('Unexpected bridge listener')
+            proxy.wait(r'Done \(', 90)
+        client = Process(folder, ['node', HERE / 'client.js', str(CLIENT_PORT if TRANSLATED else PORT),
+                                  '26.1' if TRANSLATED else MC])
+        yield server, client, proxy
     except Exception:
         # Only diagnostic categories, never raw server, player or authentication data.
         categories = ('Exception', 'QCHECK FAIL', 'LinkageError', 'Incompatible', 'QLogin initialization failed',
@@ -99,6 +114,8 @@ def running(folder, cmd):
     finally:
         if client:
             client.stop('quit', 8)
+        if proxy:
+            proxy.stop('shutdown', 35)
         server.stop('stop', 80)
 
 
@@ -128,13 +145,22 @@ def plugin_actions(server, client, who, locked):
 
 
 def mod_mount(server, client, who, kind, locked):
-    entity = 'oak_boat' if kind == 'boat' else kind
-    server.send('execute at ' + who + ' run summon minecraft:' + entity +
+    legacy = MC == '1.12.2'
+    entity = 'oak_boat' if kind == 'boat' and not legacy else kind
+    prefix = ('execute ' + who + ' ~ ~ ~ ') if legacy else ('execute at ' + who + ' run ')
+    server.send(prefix + 'summon minecraft:' + entity +
                 ' ~1 ~ ~ {Tags:["qtest"],NoAI:1b,NoGravity:1b,Tame:1b,Age:0,Silent:1b}')
-    server.wait('Summoned|summoned|successfully created')
+    server.wait('Summoned|summoned|Object successfully|successfully created')
     time.sleep(.7)
-    client.expect('mount ' + kind, 'OFF' if locked else 'ON')
+    if TRANSLATED:
+        server.send('ride ' + who + ' mount @e[tag=qtest,limit=1]')
+        time.sleep(.4)
+    else:
+        client.expect('mount ' + kind, 'OFF' if locked else 'ON')
     time.sleep(.25)
+    if legacy:
+        client.expect('riding', 'OFF' if locked else 'ON')
+        return
     server.send('execute as ' + who + ' on vehicle run say CHECK_MOUNTED')
     server.send('say CHECK_COMPLETE')
     mounted = 'CHECK_MOUNTED' in server.wait('CHECK_MOUNTED|CHECK_COMPLETE')
@@ -145,7 +171,10 @@ def mod_mount(server, client, who, kind, locked):
 
 
 def clear_mount(server, client):
-    client.send('exitRide')
+    if TRANSLATED:
+        server.send('ride @a[limit=1] dismount')
+    else:
+        client.send('exitRide')
     time.sleep(.35)
     server.send('kill @e[tag=qtest]')
     time.sleep(.45)
@@ -234,7 +263,9 @@ def exercise(server, client, plugin, operator, password, key, record):
     client.expect('disconnect', 'ENDED')
     if plugin:
         record['world_breaks'] = sum('CHECKED world break' in line for line in server.history)
-        assert record['world_breaks'] == 6
+        assert record['world_breaks'] == (0 if MC == '1.12.2' else 6)
+        if MC == '1.12.2':
+            assert sum('CHECKED dispatch only' in line for line in server.history) == 6
         assert not any('QCHECK command marker visible' in line for line in server.history)
     record['mounts'] = 18
     return [original, changed, password, 'QLogin_Test_Marker']
@@ -246,7 +277,7 @@ def main(host):
     if host not in ('paper', 'leaf', 'fabric', 'quilt', 'forge', 'neoforge'):
         raise ValueError('Unexpected test host')
     jar, = (ROOT / 'build/loopback').glob('*.jar')
-    record = dict(minecraft=MC, host=host, java=21, client='Mineflayer ' + MC,
+    record = dict(minecraft=MC, host=host, java=java_level(MC), **profile(host, MC),
                   file=jar.name, sha256=digest(jar), passed=[], run=os.environ['GITHUB_RUN_ID'],
                   commit=os.environ['GITHUB_SHA'])
     with tempfile.TemporaryDirectory(prefix='qlogin-') as temp:
@@ -256,7 +287,7 @@ def main(host):
         start, installed, build = setup(folder, host, jar, operator, password, key)
         record['build'] = build
         print('Starting isolated world', host, build, flush=True)
-        with running(folder, start) as (server, client):
+        with running(folder, start) as (server, client, proxy):
             plugin = host in ('paper', 'leaf')
             markers = exercise(server, client, plugin, operator, password, key, record)
             print('Checking private operator reset', flush=True)
@@ -271,6 +302,12 @@ def main(host):
         # Record the boundary separately. A host may log an incoming player command before the plugin.
         streams = ['\n'.join(server.history)]
         streams.extend(f.read_text(errors='replace') for f in (folder / 'logs').glob('*.log'))
+        if proxy:
+            trace = ['\n'.join(proxy.history)]
+            trace.extend(f.read_text(errors='replace') for f in (folder / 'proxy/logs').glob('*.log'))
+            record['proxy_logged_player_arguments'] = any(m in s for s in trace for m in markers[:3])
+            if record['proxy_logged_player_arguments'] or any(replacement in s for s in trace):
+                raise AssertionError('Unexpected player input in test proxy log')
         if any(replacement in s for s in streams):
             raise AssertionError('Unexpected private reset input in a host log')
         record['private_reset'] = 'hidden input, no log match, connection ended'
@@ -282,7 +319,7 @@ def main(host):
         record['result'] = 'pass'
     out = ROOT / 'build/observations'
     out.mkdir(exist_ok=True)
-    (out / (host + '.json')).write_text(json.dumps(record, indent=2) + '\n')
+    (out / (host + '-' + MC + '.json')).write_text(json.dumps(record, indent=2) + '\n')
     print(json.dumps(record), flush=True)
 
 

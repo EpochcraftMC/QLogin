@@ -14,5 +14,33 @@
   "neoforge-1.21.11": [
     "https://maven.neoforged.net/releases/net/neoforged/neoforge/21.11.48/neoforge-21.11.48-installer.jar",
     "1f14a4bac4aa885a497550fa5a8374451b7014cec27e1bb69ab16742fb689db0"
+  ],
+  "paper-1.12.2": [
+    "https://fill-data.papermc.io/v1/objects/3a2041807f492dcdc34ebb324a287414946e3e05ec3df6fd03f5b5f7d9afc210/paper-1.12.2-1620.jar",
+    "3a2041807f492dcdc34ebb324a287414946e3e05ec3df6fd03f5b5f7d9afc210"
+  ],
+  "paper-26.4.1": [
+    "https://fill-data.papermc.io/v1/objects/38225082f7085ce6c45e684baf1713f52663cbd1baa0c44a2c9497f1bb6e6944/paper-26.4.1-103.jar",
+    "38225082f7085ce6c45e684baf1713f52663cbd1baa0c44a2c9497f1bb6e6944"
+  ],
+  "velocity": [
+    "https://fill-data.papermc.io/v1/objects/14b79bd5d7fb75217d5933ba5582e41b4dcaf67a16e428c6969970430a214b7d/velocity-4.4.2-1.jar",
+    "14b79bd5d7fb75217d5933ba5582e41b4dcaf67a16e428c6969970430a214b7d"
+  ],
+  "ViaVersion": [
+    "https://github.com/ViaVersion/ViaVersion/releases/download/5.13.2/ViaVersion-5.13.2.jar",
+    "89272f936bc2248a0329a35962f1d8ef56ce0fb4f1bab203ecb6145502f4dc00"
+  ],
+  "ViaBackwards": [
+    "https://github.com/ViaVersion/ViaBackwards/releases/download/5.13.2/ViaBackwards-5.13.2.jar",
+    "5fa205c1fc9d2c87553bae9ef6f97a1519f4c17c71b5438ae58a46ac0e600dc0"
+  ],
+  "forge-26.4.1": [
+    "https://maven.minecraftforge.net/net/minecraftforge/forge/26.4.1-68.0.4/forge-26.4.1-68.0.4-installer.jar",
+    "814b02ea41a87fb87fd415c1e3016499e005d1d77d0d3282ff71694fd337b5f2"
+  ],
+  "neoforge-26.4.1": [
+    "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.4.1.7-beta/neoforge-26.4.1.7-beta-installer.jar",
+    "48b18a9dc94dc87e201bd9b8f3db4207efe09640c05c321e8ce7d0b87014c2df"
   ]
 }
