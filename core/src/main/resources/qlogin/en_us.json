@@ -65,7 +65,8 @@
   "admin.migration_failed": "Import failed. Check the source copy, columns and backup directory.",
   "admin.lock": "Locked active sessions for %s.",
   "admin.cleared": "Removed two-step verification for %s.",
-  "admin.help": "/qlogin status · reload · info <player> · lock <player> · unregister <player>",
+  "admin.doctor": "QLogin doctor | db=%s key=%s config=%s verifiedOnly=%s onlineAuto=%s floodgateAuto=%s totpEnrollment=%s mail=%s proxy=external-unverified. Check forwarding on the host.",
+  "admin.help": "/qlogin status · doctor · reload · info <player> · lock <player> · unregister <player>",
   "admin.reset_console": "Console only. Use qlogin reset <player> without a password.",
   "admin.reset_pending": "Pending for %s. Within five minutes, use the local PasswordReset helper, then repeat the same console command.",
   "admin.reset_rejected": "Reset refused. Check the account, active request and local permissions. No changes made."

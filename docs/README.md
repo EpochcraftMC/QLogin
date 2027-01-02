@@ -26,7 +26,7 @@ QLogin runs on the Minecraft server. A player sees a title, a command hint and a
 
 ## References
 
-- The [configuration reference](../core/src/main/resources/qlogin/CONFIG.md) describes every setting in `loginmod.json`. The same guide is created as `CONFIG-1.2.md` in the server's data directory.
+- The [configuration reference](../core/src/main/resources/qlogin/CONFIG.md) describes every setting in `loginmod.json`. The same guide is created as `CONFIG-1.2.1.md` in the server's data directory.
 - The [support matrix](https://github.com/EpochcraftMC/QLogin/blob/update/qlogin-1.2.0/docs/support-matrix.csv) lists every JAR, game version and loader. The [verification notes](https://github.com/EpochcraftMC/QLogin/blob/update/qlogin-1.2.0/docs/verification.md) describe what the tests cover.
 - The [release branch](https://github.com/EpochcraftMC/QLogin/tree/update/qlogin-1.2.0) includes the platform adapters and packaging tools. The [default branch](https://github.com/EpochcraftMC/QLogin) contains the standalone Java core and these guides.
 

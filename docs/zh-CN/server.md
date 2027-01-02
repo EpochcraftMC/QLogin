@@ -9,8 +9,8 @@
 | 文件 | 用途 |
 | --- | --- |
 | `loginmod.json` | 当前生效的配置 |
-| `loginmod.defaults-1.2.json` | 新版默认值，方便对照旧配置 |
-| `CONFIG-1.2.md` | 离线配置说明 |
+| `loginmod.defaults-1.2.1.json` | 新版默认值，方便对照旧配置 |
+| `CONFIG-1.2.1.md` | 离线配置说明 |
 | `lang/en_us.json`、`lang/zh_cn.json` | 英文和简体中文翻译 |
 | `players.db`、`loginmod.db` 或 `qlogin.db` | 当前使用的账号数据库，三者选一 |
 | `qlogin.key` | 首次保存需要加密的资料时创建，供邮箱和验证器密钥加解密使用 |
@@ -74,6 +74,7 @@
 | 控制台命令 | 效果 |
 | --- | --- |
 | `qlogin status` | 查看已认证人数与连接数 |
+| `qlogin doctor` | 只读检查数据库、密钥和当前身份策略，见[只读诊断](#只读诊断) |
 | `qlogin reload` | 重载配置和翻译 |
 | `qlogin info <玩家名>` | 查看 UUID、账号时间和绑定状态 |
 | `qlogin lock <玩家名>` | 锁定该账号的活动连接，要求重新登录 |
@@ -107,3 +108,18 @@ java -cp mods/QLogin-1.2.1-fabric-1.21.11.jar epochcraft.cn.qlogin.PasswordReset
 ### 检查指令日志
 
 Paper 可能在 QLogin 收到事件之前记录玩家的原始命令。Paper 1.21.11 请检查 `spigot.yml` 中的 `commands.log`，Paper 26.4.1 请检查 `config/paper-global.yml` 中的 `logging.command-execution`。评估审计影响，关闭敏感指令记录后重启，用临时账号验证。还要单独检查代理、其他监听器、控制台录像和客户端历史。登录、注册、找回密码、邮箱与 TOTP 指令都可能包含敏感内容。
+
+## 只读诊断
+
+在控制台输入 `qlogin doctor`，或由已登录且具备管理权限的玩家执行 `/qlogin doctor`。它只检查两张表是否可读，并用磁盘上的密钥抽查一条加密记录，不创建账号和密钥。
+
+| 结果 | 处理 |
+| --- | --- |
+| `unused`、`readable-unused` | 没有加密绑定记录，可能尚未生成密钥 |
+| `sample-ok` | 抽查解密成功，继续定期备份数据库与密钥 |
+| `missing-restore-backup`、`check-backup`、`unchecked` | 暂停维护，核实权限和密钥，必要时恢复成套备份 |
+| 代理需核对 | QLogin 没有受信代理列表，请在服务端另外核验转发、身份来源和后端隔离 |
+
+诊断还会显示当前登录策略、是否开放验证器绑定和邮件开关。诊断不能代替全库验证或迁移演练。
+
+新版默认配置包含 `"config-version": 1`。没有该字段的旧文件显示为 `legacy`，缺省选项在内存中补齐，旧 JSON、翻译和说明文件保持不变。遇到未知版本时启动会被阻止，在线重载失败时沿用原配置。请对照同版本备份和新版示例检查。

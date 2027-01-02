@@ -42,7 +42,7 @@ For older Fabric and Quilt targets, check the mapping column for **Legacy Fabric
 1. Stop the server. Copy the previous JAR and **entire** data directory to a private backup outside the live server. Include SQLite sidecar files and `qlogin.key` if present.
 2. Preserve the existing account database and its filename. QLogin handles `players.db`, `loginmod.db` or Paper's `qlogin.db`. Keep exactly one active database in the directory.
 3. Remove the old JAR and install the new one. On Paper, existing `config.yml` timeout, retry and password length settings are copied on the first startup if `loginmod.json` is absent.
-4. Compare the active settings with `loginmod.defaults-1.2.json`. Add desired options to `loginmod.json`. Existing translations stay in place. New missing entries use bundled text.
+4. Compare the active settings with `loginmod.defaults-1.2.1.json`. Add desired options to `loginmod.json`. Existing translations stay in place. New missing entries use bundled text.
 5. Test an existing account and a new registration. A successful password check can update the stored format. Confirm both accounts still work after a restart.
 
 ## Roll back

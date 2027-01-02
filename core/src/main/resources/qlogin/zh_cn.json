@@ -65,7 +65,8 @@
   "admin.migration_failed": "迁移失败，请检查源文件副本、字段和备份目录。",
   "admin.lock": "已锁定 %s 的在线会话。",
   "admin.cleared": "已清除 %s 的二步验证。",
-  "admin.help": "/qlogin status · reload · info <玩家> · lock <玩家> · unregister <玩家>",
+  "admin.doctor": "QLogin doctor | 数据库=%s 密钥=%s 配置=%s 仅验证身份=%s 正版自动登录=%s 基岩版自动登录=%s 开放验证器绑定=%s 邮件=%s 代理=外部管理，需自行核对转发。",
+  "admin.help": "/qlogin status · doctor · reload · info <玩家> · lock <玩家> · unregister <玩家>",
   "admin.reset_console": "仅限控制台使用 qlogin reset <玩家>。请勿在命令中输入密码。",
   "admin.reset_pending": "已为 %s 创建请求。请在五分钟内使用本机 PasswordReset 工具，然后再次执行相同的控制台命令。",
   "admin.reset_rejected": "重置被拒绝，账号未改动。请核对账号、待处理请求与本地权限。"

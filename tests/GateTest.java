@@ -91,6 +91,14 @@ public final class GateTest implements ModGate.Player {
         check(ModGate.command(next,"loginmod status",true));
         until(next,() -> !replies.isEmpty());
         check(replies.get(0).contains("QLogin"));
+        replies.clear();
+        check(ModGate.command(next,"qlogin doctor",false));
+        until(next,() -> !replies.isEmpty());
+        check(replies.get(0).contains("Permission denied"));
+        replies.clear();
+        check(ModGate.command(next,"loginmod doctor",true));
+        until(next,() -> !replies.isEmpty());
+        check(replies.get(0).contains("db=readable key=unused"));
         check(ModGate.command(next,"logout",false));
         checkLocked(next);
         ModGate.leave(next);
@@ -157,6 +165,7 @@ public final class GateTest implements ModGate.Player {
             Files.write(csv,new byte[]{10},StandardOpenOption.APPEND);
             check(a.migrate(true,"csv").startsWith("No changes"));
             check(a.migrate(false,"csv").contains("eligible=1"));
+            check(a.diagnose(Settings.read(dir)).contains("db=readable key=unused"));
             check(a.migrate(true,"csv").startsWith("Imported"));
             check(a.verify(staged,"Example-User"));
             check(a.verify(uuid,"new-password"));

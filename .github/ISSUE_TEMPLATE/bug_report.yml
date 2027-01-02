@@ -6,6 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
+        Use [private reporting](https://github.com/EpochcraftMC/QLogin/security/advisories/new) for security concerns.
         This report will be public. Remove passwords, tokens, IP addresses and player identifiers.
         Keep account databases and unredacted server logs private.
   - type: dropdown
@@ -18,7 +19,7 @@ body:
         - Quilt
         - Forge
         - NeoForge
-        - Paper or Spigot
+        - Paper, Leaf or Spigot
         - Other
     validations:
       required: true

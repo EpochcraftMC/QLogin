@@ -172,6 +172,42 @@ final class Accounts implements AutoCloseable {
                 step, id.toString(), step) == 1;
     }
 
+    /** Only probe readable tables and a single encrypted row. Keep all values local. */
+    String diagnose(Settings settings) {
+        String database = "unavailable", key = "unchecked";
+        try (Statement st = db.createStatement()) {
+            try (ResultSet rs = st.executeQuery("SELECT uuid," + nameColumn + " FROM players LIMIT 1")) {
+                rs.next();
+            }
+            try (ResultSet rs = st.executeQuery("SELECT uuid,email,totp FROM qlogin_factors "
+                    + "WHERE email IS NOT NULL OR totp IS NOT NULL LIMIT 1")) {
+                boolean used = rs.next();
+                database = "readable";
+                key = "check-backup";
+                Path file = directory.resolve("qlogin.key");
+                if (Files.notExists(file, java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                    key = used ? "missing-restore-backup" : "unused";
+                } else if (Files.isRegularFile(file, java.nio.file.LinkOption.NOFOLLOW_LINKS) && Files.size(file) == 32) {
+                    // Do not trust a key cached before an administrator moved the file.
+                    SecretStore probe = new SecretStore(directory);
+                    if (used) {
+                        UUID owner = UUID.fromString(rs.getString(1));
+                        probe.open(owner, "email", rs.getString(2));
+                        probe.open(owner, "totp", rs.getString(3));
+                        key = "sample-ok";
+                    } else if (Files.isReadable(file)) {
+                        key = "readable-unused";
+                    }
+                }
+            }
+        } catch (SQLException | IOException | RuntimeException unavailable) {
+            // Omit paths, values and driver or provider exception messages.
+        }
+        return settings.text("admin.doctor", database, key, settings.legacyConfig ? "legacy" : "1",
+                settings.require_verified_identity, settings.premium_auto_login, settings.floodgate_auto_login,
+                settings.totp_enrollment, settings.email_enabled);
+    }
+
     String migrate(boolean apply, String source) throws IOException, SQLException {
         return migration.run(this, db, directory, nameColumn,
                 paper ? "qlogin.db" : splitSalt ? "loginmod.db" : "players.db", source, apply);

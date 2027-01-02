@@ -574,6 +574,9 @@ public final class Gate implements QLoginApi, AutoCloseable {
             long loggedIn = sessions.stream().filter(s -> !s.locked()).count();
             return config.text("admin.status", loggedIn, sessions.size());
         }
+        if (args.length == 2 && args[1].equals("doctor")) {
+            return db.diagnose(config);
+        }
         if (args.length == 2 && args[1].equals("reload")) {
             try {
                 config = Settings.read(directory);

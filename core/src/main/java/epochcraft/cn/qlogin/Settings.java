@@ -1,6 +1,8 @@
 package epochcraft.cn.qlogin;
 
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
+import com.google.gson.annotations.SerializedName;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonParseException;
 import com.google.gson.reflect.TypeToken;
@@ -20,6 +22,8 @@ import java.util.Locale;
 import java.util.Map;
 
 final class Settings {
+    @SerializedName("config-version") int configVersion = 1;
+    transient boolean legacyConfig;
     int login_timeout_seconds = 60;
     int max_login_attempts = 5;
     int ban_duration_seconds = 300;
@@ -53,21 +57,26 @@ final class Settings {
     static Settings read(Path dir) throws IOException {
         Files.createDirectories(dir);
         Path file = dir.resolve("loginmod.json");
-        Path guide = dir.resolve("CONFIG-1.2.md");
+        Path guide = dir.resolve("CONFIG-1.2.1.md");
         if (!Files.exists(guide)) {
             try (InputStream in = Settings.class.getResourceAsStream("/qlogin/CONFIG.md")) {
                 if (in != null) Files.copy(in, guide);
             }
         }
         byte[] defaults = JSON.toJson(new Settings()).getBytes(StandardCharsets.UTF_8);
-        Path reference = dir.resolve("loginmod.defaults-1.2.json");
+        Path reference = dir.resolve("loginmod.defaults-1.2.1.json");
         if (!Files.exists(reference)) Files.write(reference, defaults, StandardOpenOption.CREATE_NEW);
         if (!Files.exists(file)) {
             Files.write(file, defaults, StandardOpenOption.CREATE_NEW);
         }
         try (Reader reader = Files.newBufferedReader(file, StandardCharsets.UTF_8)) {
-            Settings s = JSON.fromJson(reader, Settings.class);
-            if (s == null || s.password_min_length < 1 || s.password_max_length < s.password_min_length ||
+            JsonObject raw = JSON.fromJson(reader, JsonObject.class);
+            if (raw == null) throw new IOException("Missing QLogin configuration");
+            if (raw.has("config-version") && !"1".equals(raw.get("config-version").toString()))
+                throw new IOException("Unsupported QLogin configuration version");
+            Settings s = JSON.fromJson(raw, Settings.class);
+            s.legacyConfig = !raw.has("config-version");
+            if (s.password_min_length < 1 || s.password_max_length < s.password_min_length ||
                     s.password_max_length > 256 || s.login_timeout_seconds < 0 || s.max_login_attempts < 0 ||
                     s.ban_duration_seconds < 0 || s.reminder_seconds < 0 || s.language == null ||
                     !s.language.matches("[a-zA-Z0-9_-]{1,32}") || s.email_cooldown_seconds < 1 ||

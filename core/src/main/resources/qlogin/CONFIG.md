@@ -1,8 +1,10 @@
 # QLogin 1.2 configuration
 
-QLogin uses one UTF-8 JSON file, `loginmod.json`. Edit that file and run `qlogin reload` in the console. A failed reload keeps the previous settings. Reconnect to test identity changes. The versioned defaults file and this guide are references. Old JSON and translations are kept as written. Copy new options from `loginmod.defaults-1.2.json` as needed. Use JSON booleans, decimal integers and double-quoted strings. Omit comments and trailing commas.
+QLogin uses one UTF-8 JSON file, `loginmod.json`. Edit that file and run `qlogin reload` in the console. A failed reload keeps the previous settings. Reconnect to test identity changes. The versioned defaults file and this guide are references. Old JSON and translations are kept as written. Copy new options from `loginmod.defaults-1.2.1.json` as needed. Use JSON booleans, decimal integers and double-quoted strings. Omit comments and trailing commas.
 
 The mod directory is `config/loginmod`. The Paper directory is `plugins/QLoginPaper`. Paper copies the old timeout, attempt limit and password lengths from `config.yml` once when no JSON exists. Existing Paper installations start in Chinese. New installations start in English.
+
+New files use `"config-version": 1`. An older JSON file without the marker keeps its values and inherits defaults for missing options in memory. Unknown versions are rejected. The original files, old reference guide and translations are left in place. Consult `CONFIG-1.2.1.md` for the current reset procedure.
 
 ## Access and session limits
 
@@ -71,6 +73,7 @@ Use `/qlogin` in game after signing in, or `qlogin` from the console. The old `l
 | Subcommand | Effect |
 | --- | --- |
 | `status` | Show authenticated and connected counts. |
+| `doctor` | Read-only check of database access, key and active policy. Verify forwarding separately on the host. |
 | `reload` | Reload settings and translations. |
 | `info <player>` | Show account dates, UUID and whether factors exist. |
 | `lock <player>` | Require a fresh login on all active connections of this account. |

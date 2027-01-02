@@ -54,6 +54,7 @@ public final class PaperTest {
         Files.write(dir.resolve("import/accounts.csv"), java.util.Arrays.asList("uuid,username,password_hash",
                 imported + ",Steve,$2y$06$PiQp.CeKpqu5VD028iDKSuwbR/iSYqteilco55yTcsO50db682d2G"));
         try (Gate gate = new Gate(dir)) {
+            check(gate.console("doctor").get(30, TimeUnit.SECONDS).contains("db=readable"));
             check(gate.console("migrate apply csv").get(30, TimeUnit.SECONDS).startsWith("No changes"));
             check(gate.console("migrate preview csv").get(30, TimeUnit.SECONDS).contains("eligible=1"));
             check(gate.console("migrate apply csv").get(30, TimeUnit.SECONDS).startsWith("Imported"));

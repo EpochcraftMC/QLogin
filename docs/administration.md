@@ -12,8 +12,8 @@
 | File | Purpose |
 | --- | --- |
 | `loginmod.json` | Active configuration. Edit this file in UTF-8. |
-| `loginmod.defaults-1.2.json` | Reference defaults for comparison. |
-| `CONFIG-1.2.md` | Offline configuration guide. |
+| `loginmod.defaults-1.2.1.json` | Reference defaults for comparison. |
+| `CONFIG-1.2.1.md` | Offline configuration guide. |
 | `lang/*.json` | Language files and optional custom overrides. |
 | `players.db`, `loginmod.db` or `qlogin.db` | One SQLite account database. |
 | `qlogin.key` | Created when saving protected account data. Required to decrypt email addresses and authenticator secrets. |
@@ -65,6 +65,7 @@ Use `qlogin` without a leading slash in the server console. Signed-in operators 
 | Console command | Effect |
 | --- | --- |
 | `qlogin status` | Show authenticated and connected counts. |
+| `qlogin doctor` | Inspect database and key readability and current identity policy. See [diagnostics](#diagnostics). |
 | `qlogin reload` | Reload settings and language files. |
 | `qlogin info <player>` | Check account dates, UUID and whether factors exist. |
 | `qlogin lock <player>` | Require sign-in again on all active connections for the account. |
@@ -98,3 +99,18 @@ The helper stores a one-time response containing a salted password verifier in t
 ### Command logging
 
 Paper can log the original player command before QLogin receives its event. Check `commands.log` in `spigot.yml` on Paper 1.21.11 and `logging.command-execution` in `config/paper-global.yml` on Paper 26.4.1. Review the impact on server auditing, disable sensitive command logging, restart and check with disposable values. Inspect the proxy, console recorder, earlier listeners and client history separately. This applies to player login, registration, recovery, email and TOTP commands. QLogin cannot erase copies recorded upstream.
+
+## Diagnostics
+
+Run `qlogin doctor` in the console or as a signed-in administrator. The first probe checks that both account tables can be read. `db=readable` does not certify the integrity of every row. The key check reads a fresh copy of the key from disk for one encrypted record, when available. It creates no key or account.
+
+| Value | Meaning and next step |
+| --- | --- |
+| `unused` or `readable-unused` | No encrypted factor row was found. A missing key can be normal. |
+| `sample-ok` | A sample could be decrypted. Keep backing up the key. |
+| `missing-restore-backup`, `check-backup` or `unchecked` | Stop maintenance. Inspect file access and restore a matching backup before proceeding. |
+| `proxy=external-unverified` | QLogin has no proxy trust list. Verify authentication, forwarding and backend isolation on the actual host. |
+
+The report also shows active first-factor policy, enrollment and mail switches. Enrollment controls new authenticators only. Test preview read-only behavior using a disposable source separately.
+
+A new configuration uses `"config-version": 1`. An unversioned file shows `config=legacy` and inherits missing defaults in memory. Existing JSON, translations and older guides remain untouched. An unknown version blocks startup or rejects reload. Correct it using the matching server version and backup. Use the new reference files when comparing options.
