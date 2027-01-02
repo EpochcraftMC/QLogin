@@ -21,6 +21,15 @@ public abstract class Connection implements ModGate.Player {
     @Override public String qlogin$name() { return qlogin$player().@NAME@(); }
     @Override public String qlogin$ip() { return qlogin$player().@IP@(); }
     @Override public boolean qlogin$online() { return @ONLINE@; }
+    @Override public boolean qlogin$detach() {
+        @PLAYER@ player = qlogin$player();
+        if (!player.@PASSENGER@()) return true;
+        double x = player.@X@, y = player.@Y@, z = player.@Z@;
+        player.@STOP_RIDING@();
+        if (player.@PASSENGER@()) return false;
+        if (x != player.@X@ || y != player.@Y@ || z != player.@Z@) player.@RESTORE@(x, y, z);
+        return !player.@PASSENGER@();
+    }
     @Override public void qlogin$display(String title, String subtitle, String actionBar) {
         @DISPLAY@
     }

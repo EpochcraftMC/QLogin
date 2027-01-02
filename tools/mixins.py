@@ -112,7 +112,7 @@ def generate(base, mc, loader):
                  '        if (raw.startsWith("/") ? ModGate.command(this,raw.substring(1),qlogin$admin()) : ModGate.locked(this)) ci.cancel();')
     restrict = ['handleMovePlayer','handleMoveVehicle','handlePlayerAction','handleUseItemOn','handleUseItem',
                 'handleInteract','handleContainerClick','handleSetCreativeModeSlot']
-    for name in ('handleCustomCommandSuggestions', 'handleSetCarriedItem', 'handlePlayerCommand',
+    for name in ('handlePaddleBoat', 'handleCustomCommandSuggestions', 'handleSetCarriedItem', 'handlePlayerCommand',
                  'handlePlayerInput', 'handleSwing', 'handleEditBook', 'handleSignUpdate', 'handlePlaceRecipe',
                  'handleContainerButtonClick', 'handleSelectTrade', 'handleRenameItem', 'handlePickItem',
                  'handleSetBeaconPacket', 'handleSetCommandBlock', 'handleSetCommandMinecart',
@@ -129,7 +129,19 @@ def generate(base, mc, loader):
     else:
         server = 'qlogin$player().' + s.method('Entity', 'level') + '().' + s.method('Level', 'getServer') + '()'
     online = server + '.' + s.method('MinecraftServer', 'usesAuthentication') + '()'
-    files = {'Connection': render('Connection', {
+    def coord(axis):
+        if v < (1, 15):
+            return s.member('Entity', axis, 'F')[0]
+        return s.member('Entity', 'get' + axis.upper(), match=lambda d: d == '()D')[0] + '()'
+
+    mount = s.member('Entity', 'startRiding', match=lambda d: d.endswith('Z)Z'))
+    files = {'Riding': render('Riding', {
+        'ENTITY': s.cls('Entity'), 'MOUNT': ''.join(mount), 'PLAYER': s.cls(PLAYER),
+        'CONNECTION': s.member(PLAYER, 'connection', 'F')[0],
+    }), 'Connection': render('Connection', {
+        'PASSENGER': s.method('Entity', 'isPassenger'), 'STOP_RIDING': s.method('Entity', 'stopRiding'),
+        'RESTORE': s.member(PLAYER, 'teleportTo', match=lambda d: d == '(DDD)V')[0],
+        'X': coord('x'), 'Y': coord('y'), 'Z': coord('z'),
         'HANDLER':s.cls(HANDLER), 'FIELD':s.member(HANDLER,'player','F')[0], 'PLAYER':s.cls(PLAYER),
         'ID':s.method('Entity','getUUID'), 'NAME':s.method('Entity','getScoreboardName'),
         'IP':s.method(PLAYER,'getIpAddress'), 'ADMIN':admin, 'SEND':send,

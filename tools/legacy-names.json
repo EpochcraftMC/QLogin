@@ -23,7 +23,14 @@
         "getScoreboardName": "m_6689989",
         "getUUID": "m_2013188",
         "hasPermissions": "m_3648734",
-        "sendMessage": "m_3031403"
+        "isPassenger": "m_1888316",
+        "sendMessage": "m_3031403",
+        "startRiding": "m_7212753",
+        "stopRiding": "m_7968444",
+        "teleportTo": "m_1264493",
+        "x": "f_6638345",
+        "y": "f_1187082",
+        "z": "f_9103758"
       }
     ],
     "MinecraftServer": [
@@ -42,7 +49,10 @@
         "handleInteract": "m_9185796",
         "handleMovePlayer": "m_1306845",
         "handleMoveVehicle": "m_3336576",
+        "handlePaddleBoat": "m_3377314",
         "handlePlayerAction": "m_3629746",
+        "handlePlayerCommand": "m_9322272",
+        "handlePlayerInput": "m_8117360",
         "handleSetCreativeModeSlot": "m_9360551",
         "handleUseItem": "m_1848453",
         "handleUseItemOn": "m_6339371",
@@ -55,10 +65,14 @@
     "ServerPlayer": [
       "net/minecraft/unmapped/C_3292284",
       {
+        "connection": "f_2111610",
         "getIpAddress": "m_3595163",
         "hasPermissions": "m_3648734",
         "sendMessage": "m_3031403",
-        "server": "f_1088264"
+        "server": "f_1088264",
+        "startRiding": "m_7212753",
+        "stopRiding": "m_7968444",
+        "teleportTo": "m_1264493"
       }
     ],
     "ServerboundChatPacket": [
@@ -109,7 +123,14 @@
         "getScoreboardName": "m_5037942",
         "getUUID": "m_2013188",
         "hasPermissions": "m_1399022",
-        "sendMessage": "m_3031403"
+        "isPassenger": "m_1888316",
+        "sendMessage": "m_3031403",
+        "startRiding": "m_7212753",
+        "stopRiding": "m_7968444",
+        "teleportTo": "m_1264493",
+        "x": "f_6638345",
+        "y": "f_1187082",
+        "z": "f_9103758"
       }
     ],
     "MinecraftServer": [
@@ -127,7 +148,10 @@
         "handleInteract": "m_9185796",
         "handleMovePlayer": "m_1306845",
         "handleMoveVehicle": "m_3336576",
+        "handlePaddleBoat": "m_3377314",
         "handlePlayerAction": "m_3629746",
+        "handlePlayerCommand": "m_9322272",
+        "handlePlayerInput": "m_8117360",
         "handleSetCreativeModeSlot": "m_9360551",
         "handleUseItem": "m_1848453",
         "handleUseItemOn": "m_6339371",
@@ -140,9 +164,13 @@
     "ServerPlayer": [
       "net/minecraft/unmapped/C_3292284",
       {
+        "connection": "f_2111610",
         "getIpAddress": "m_3595163",
         "sendMessage": "m_3031403",
-        "server": "f_1088264"
+        "server": "f_1088264",
+        "startRiding": "m_7212753",
+        "stopRiding": "m_7968444",
+        "teleportTo": "m_1264493"
       }
     ],
     "ServerboundChatPacket": [
@@ -193,8 +221,15 @@
         "getScoreboardName": "method_5820",
         "getUUID": "method_5667",
         "hasPermissions": "method_5687",
+        "isPassenger": "method_5765",
         "sendMessage": "method_9203",
-        "tick": "method_5773"
+        "startRiding": "method_5873",
+        "stopRiding": "method_5848",
+        "teleportTo": "method_5859",
+        "tick": "method_5773",
+        "x": "field_5987",
+        "y": "field_6010",
+        "z": "field_6035"
       }
     ],
     "MinecraftServer": [
@@ -213,7 +248,10 @@
         "handleInteract": "method_12062",
         "handleMovePlayer": "method_12063",
         "handleMoveVehicle": "method_12078",
+        "handlePaddleBoat": "method_12064",
         "handlePlayerAction": "method_12066",
+        "handlePlayerCommand": "method_12045",
+        "handlePlayerInput": "method_12067",
         "handleSetCreativeModeSlot": "method_12070",
         "handleUseItem": "method_12065",
         "handleUseItemOn": "method_12046",
@@ -227,10 +265,14 @@
     "ServerPlayer": [
       "net/minecraft/class_3222",
       {
+        "connection": "field_13987",
         "disconnect": "method_14231",
         "getIpAddress": "method_14209",
         "sendMessage": "method_9203",
         "server": "field_13995",
+        "startRiding": "method_5873",
+        "stopRiding": "method_5848",
+        "teleportTo": "method_5859",
         "tick": "method_5773"
       }
     ],
@@ -269,7 +311,14 @@
         "getScoreboardName": "method_2518",
         "getUUID": "method_6099",
         "hasPermissions": "method_3333",
-        "sendMessage": "method_5505"
+        "isPassenger": "method_12980",
+        "sendMessage": "method_5505",
+        "startRiding": "method_12975",
+        "stopRiding": "method_13014",
+        "teleportTo": "method_2577",
+        "x": "field_3252",
+        "y": "field_3253",
+        "z": "field_3254"
       }
     ],
     "MinecraftServer": [
@@ -288,7 +337,10 @@
         "handleInteract": "method_7937",
         "handleMovePlayer": "method_7939",
         "handleMoveVehicle": "method_12679",
+        "handlePaddleBoat": "method_12680",
         "handlePlayerAction": "method_7941",
+        "handlePlayerCommand": "method_7942",
+        "handlePlayerInput": "method_7943",
         "handleSetCreativeModeSlot": "method_7945",
         "handleUseItem": "method_12681",
         "handleUseItemOn": "method_7947",
@@ -301,10 +353,14 @@
     "ServerPlayer": [
       "net/minecraft/class_798",
       {
+        "connection": "field_2823",
         "getIpAddress": "method_2163",
         "hasPermissions": "method_3333",
         "sendMessage": "method_5505",
-        "server": "field_2824"
+        "server": "field_2824",
+        "startRiding": "method_12975",
+        "stopRiding": "method_13014",
+        "teleportTo": "method_2577"
       }
     ],
     "ServerboundChatPacket": [
@@ -355,7 +411,14 @@
         "getScoreboardName": "method_15586",
         "getUUID": "method_6099",
         "hasPermissions": "method_15592",
-        "sendMessage": "method_5505"
+        "isPassenger": "method_12980",
+        "sendMessage": "method_5505",
+        "startRiding": "method_12975",
+        "stopRiding": "method_13014",
+        "teleportTo": "method_2577",
+        "x": "field_3252",
+        "y": "field_3253",
+        "z": "field_3254"
       }
     ],
     "MinecraftServer": [
@@ -373,7 +436,10 @@
         "handleInteract": "method_7937",
         "handleMovePlayer": "method_7939",
         "handleMoveVehicle": "method_12679",
+        "handlePaddleBoat": "method_12680",
         "handlePlayerAction": "method_7941",
+        "handlePlayerCommand": "method_7942",
+        "handlePlayerInput": "method_7943",
         "handleSetCreativeModeSlot": "method_7945",
         "handleUseItem": "method_12681",
         "handleUseItemOn": "method_7947",
@@ -386,9 +452,13 @@
     "ServerPlayer": [
       "net/minecraft/class_798",
       {
+        "connection": "field_2823",
         "getIpAddress": "method_2163",
         "sendMessage": "method_5505",
-        "server": "field_2824"
+        "server": "field_2824",
+        "startRiding": "method_12975",
+        "stopRiding": "method_13014",
+        "teleportTo": "method_2577"
       }
     ],
     "ServerboundChatPacket": [

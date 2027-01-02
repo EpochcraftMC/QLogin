@@ -37,6 +37,11 @@ public final class LoginMod {
 
     private final java.util.Map<Object,double[]> positions = new java.util.WeakHashMap<>();
 
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
+    public void mount(net.minecraftforge.event.entity.EntityMountEvent event) {
+        if (event.isMounting() && blocked(event.getEntityMounting())) event.setCanceled(true);
+    }
+
     @SubscribeEvent
     public void logout(PlayerLoggedOutEvent event) {
         if (@LEFT@ instanceof @P@) {
@@ -92,6 +97,15 @@ public final class LoginMod {
         public UUID qlogin$id() { return p.func_110124_au(); }
         public String qlogin$name() { return p.@NAME@(); }
         public String qlogin$ip() { return p.func_71114_r(); }
+        public boolean qlogin$detach() {
+            if (!p.func_184218_aH()) return true;
+            @P@ player = p;
+            double x = @X@, y = @Y@, z = @Z@;
+            player.func_184210_p();
+            if (player.func_184218_aH()) return false;
+            if (x != @X@ || y != @Y@ || z != @Z@) player.func_70634_a(x, y, z);
+            return !player.func_184218_aH();
+        }
         public boolean qlogin$online() { return p.field_71133_b.func_71266_T(); }
         public void qlogin$display(String title, String subtitle, String actionBar) {
             p.field_71135_a.func_147359_a(new @TITLE@(0, 30, 5));

@@ -11,7 +11,7 @@ public final class LegacyProbe {
         if(!ModGate.Player.class.isAssignableFrom(bridge))throw new AssertionError();
         if(adapter.getDeclaredAnnotations().length==0)throw new AssertionError("No mod annotation");
         if(bridge.getDeclaredMethods().length<8)throw new AssertionError("No player adapter");
-        Set<String> events=new TreeSet<>(Arrays.asList("tick","logout","chat","interact","attack","command","breakBlock","pickup","damage","open"));
+        Set<String> events=new TreeSet<>(Arrays.asList("tick","mount","logout","chat","interact","attack","command","breakBlock","pickup","damage","open"));
         for(Method m:adapter.getDeclaredMethods()) {
             if(m.getDeclaredAnnotations().length>0 && m.getParameterCount()==1)events.remove(m.getName());
         }

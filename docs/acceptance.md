@@ -29,3 +29,11 @@ The loopback fixture in [tests/paper](../tests/paper/WorldCheck.java) uses a rea
 | Operator after TOTP | All three accepted | Normal riding |
 
 Initial checks used Paper 1.21.11 build 133 and Leaf 1.21.11 build 188 on Java 25, each with and without ViaVersion 5.13.2, Geyser-Spigot 2.13.0 build 1361 and Floodgate 2.2.5 build 143. All six rows passed on each stack. A local Java client was used even with the bridge loaded. Actual Bedrock sign-in and production proxy forwarding remain unverified. The unit tests additionally cover a separate connection with the same UUID, a shared vehicle, an already cancelled event, a failed dismount and a denied position restore.
+
+Paper 26.4.1 build 103 and Leaf 26.3 build 52 passed the same six rows via ViaVersion and ViaBackwards 5.13.2 with a 1.21.11 Java client. This checks translated Java connections on those servers.
+
+### Mod hosts
+
+The generated `Riding` mixin guards the server-side forced mount method. The connection mixin also blocks steering and paddling packets and checks for restored mounts before committing a login. Forge through 1.16.5 uses `EntityMountEvent` plus the per-tick passenger check. A failed detach blocks login and closes the connection. Do not equate packet interception with protection against a mod directly changing world data.
+
+The six scenarios above also passed on Minecraft 1.21.11 Fabric, Quilt, Forge 61.2.7 and NeoForge 21.11.48 (Java 21). The server console summoned each of the three entities, attempted to mount the disposable client with `ride`, and checked actual passenger state using `execute as <player> on vehicle`. Mod tests checked passenger state. Inventory snapshots were checked on the plugin hosts only. The 1.12.2–1.16.5 Forge path has separate API checks and needs its own live-world pass.

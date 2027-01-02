@@ -52,7 +52,7 @@ def check(mc, loader, release, folder):
         }))
         entry = 'dev/qlogincheck/LoaderProbe.class'
         z.write(folder / entry, entry)
-    options = ['-Dcheck.handler=' + names.cls(HANDLER)]
+    options = ['-Dcheck.handler=' + names.cls(HANDLER), '-Dcheck.entity=' + names.cls('Entity')]
     if version(mc) >= (1,13):
         options.append('-Dcheck.commands=' + names.cls('Commands'))
     cmd = [JAVA, '-Xmx1500m', '-XX:ActiveProcessorCount=2', '-Djava.awt.headless=true', *options,
@@ -65,6 +65,7 @@ def check(mc, loader, release, folder):
 
 if __name__ == '__main__':
     mc, loader = sys.argv[1:]
-    release, = (ROOT / 'dist').glob(f'QLogin-*-{loader}-{mc}.jar')
+    version_id = (ROOT / 'VERSION').read_text().strip()
+    release = ROOT / 'dist' / f'QLogin-{version_id}-{loader}-{mc}.jar'
     with tempfile.TemporaryDirectory() as tmp:
         check(mc, loader, release, Path(tmp))

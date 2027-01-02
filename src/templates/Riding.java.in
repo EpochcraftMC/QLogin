@@ -1,0 +1,18 @@
+package epochcraft.cn.qlogin.mixin;
+
+import epochcraft.cn.qlogin.ModGate;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+/** Server-side mounts can originate from other mods or player data, without an interaction packet. */
+@Mixin(value=@ENTITY@.class, remap=false)
+public abstract class Riding {
+    @Inject(method="@MOUNT@", at=@At("HEAD"), cancellable=true, remap=false)
+    private void qlogin$mount(CallbackInfoReturnable<Boolean> result) {
+        if ((Object)this instanceof @PLAYER@ && ModGate.locked(((@PLAYER@)(Object)this).@CONNECTION@)) {
+            result.setReturnValue(false);
+        }
+    }
+}

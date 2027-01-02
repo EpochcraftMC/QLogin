@@ -50,6 +50,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;'''
         })
     return render('Forge', {
         'COMMANDS': commands, 'MOD': annotation, 'IMPORTS': imports, 'INIT': init,
+        'PRIORITY': 'net.minecraftforge.' + ('fml.common.eventhandler' if classic else 'eventbus.api') + '.EventPriority',
         'SUBSCRIBE': 'net.minecraftforge.' + ('fml.common.eventhandler' if classic else 'eventbus.api') + '.SubscribeEvent',
         'TICK': 'net.minecraftforge.' + ('fml.common.gameevent' if game_event else 'event') + '.TickEvent',
         'LOGOUT': 'net.minecraftforge.' + ('fml.common.gameevent' if game_event else 'event.entity.player') + '.PlayerEvent',

@@ -14,6 +14,12 @@ public final class GateTest implements ModGate.Player {
     final List<String> screens = new ArrayList<>();
     final List<epochcraft.cn.qlogin.api.LoginEvent> events = new ArrayList<>();
     String kicked;
+    boolean mounted, stuck;
+    public boolean qlogin$detach() {
+        if (stuck) return false;
+        mounted = false;
+        return true;
+    }
     public UUID qlogin$id() { return uuid; }
     public String qlogin$name() { return "TestPlayer"; }
     public String qlogin$ip() { return "192.0.2.8"; }
@@ -49,7 +55,9 @@ public final class GateTest implements ModGate.Player {
         AutoCloseable listener = ModGate.api().onLogin(events::add);
         Object key=new Object();
         checkLocked(key);
+        mounted = true;
         until(key,() -> !replies.isEmpty());
+        check(!mounted);
         check(screens.stream().anyMatch(line -> line.contains("/register") && line.contains("remaining")));
         checkLocked(key);
         check(ModGate.command(key,"reg test-registration test-registration",false));
@@ -57,7 +65,12 @@ public final class GateTest implements ModGate.Player {
         check(!ModGate.command(key,"help",false));
         check(events.size() == 1 && events.get(0).getPlayerId().equals(uuid));
         check(ModGate.api().isAuthenticated(uuid));
+        mounted = true;
+        ModGate.tick(key, this);
+        check(mounted);
         check(ModGate.command(key,"logout",false));
+        ModGate.tick(key, this);
+        check(!mounted);
         checkLocked(key);
         ModGate.leave(key);
         checkLocked(key);
@@ -84,6 +97,9 @@ public final class GateTest implements ModGate.Player {
         checkLocked(next);
         check(!ModGate.api().isAuthenticated(uuid));
         check(kicked == null);
+        stuck = mounted = true;
+        ModGate.tick(next, this);
+        check(kicked != null && ModGate.locked(next));
         System.out.println("PASS registration, login, admin check, logout, reconnect and pre-login restrictions");
     }
 

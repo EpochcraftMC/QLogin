@@ -22,6 +22,8 @@ public final class ModGate {
         String qlogin$ip();
         boolean qlogin$admin();
         boolean qlogin$online();
+        /** Called on the game thread while locked. False prevents the pending login from committing. */
+        boolean qlogin$detach();
         void qlogin$say(String text);
         void qlogin$kick(String text);
         void qlogin$display(String title, String subtitle, String actionBar);
@@ -85,6 +87,11 @@ public final class ModGate {
     }
 
     public static void tick(Object key, Player player) {
+        if (locked(key) && !player.qlogin$detach()) {
+            leave(key);
+            player.qlogin$kick("QLogin could not leave the vehicle.");
+            return;
+        }
         if (!READY.isDone()) return;
         Gate gate = READY.getNow(null);
         if (gate == null) {
