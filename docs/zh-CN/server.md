@@ -77,10 +77,33 @@
 | `qlogin reload` | 重载配置和翻译 |
 | `qlogin info <玩家名>` | 查看 UUID、账号时间和绑定状态 |
 | `qlogin lock <玩家名>` | 锁定该账号的活动连接，要求重新登录 |
-| `qlogin reset <玩家名> <新密码>` | 重置密码并锁定在线会话。已有验证器保留，请保护指令历史 |
+| `qlogin reset <玩家名>` | 仅控制台。发起或确认[本机密码重置](#本机密码重置) |
 | `qlogin unregister <玩家名>` | 删除账号及其绑定信息并断开连接，操作前先备份 |
 | `qlogin clear2fa <玩家名>` | 仅控制台。独立核实账号所有权后解除二步验证并断开该账号连接 |
 | `qlogin migrate preview <来源>` | 仅控制台。全部玩家离线后预览迁移 |
 | `qlogin migrate apply <来源>` | 仅控制台。备份目标库并执行迁移 |
 
 临时要求玩家重新验证时使用 `lock`。注销账号会删除数据。有关来源和冲突处理请参阅[迁移教程](migration.md)。
+
+## 本机密码重置
+
+1. 先在游戏外核实账号所有权。确保只有运行服务器的系统账号能访问数据目录。没有私密终端时不要继续。
+2. 在**服务端控制台**输入 `qlogin reset Alex`，不附带密码。一次只允许一个待处理请求。`resetpassword` 遵守相同限制。游戏内管理员也无法通过命令直接重置。
+3. 在服务器根目录另开一个**本机终端**，以运行服务器的系统账号执行下方对应命令。请替换为实际 JAR 文件名、目录和玩家名。按提示输入两次新密码，终端不会回显字符。不要将密码拼入命令行或通过管道传入。
+
+```sh
+java -cp plugins/QLogin-Paper-1.12.2-26.4.1-1.2.1.jar epochcraft.cn.qlogin.PasswordReset plugins/QLoginPaper Alex
+```
+
+```sh
+java -cp mods/QLogin-1.2.1-fabric-1.21.11.jar epochcraft.cn.qlogin.PasswordReset config/loginmod Alex
+```
+
+4. 从第 2 步起五分钟内，在**服务端控制台**再次输入 `qlogin reset Alex`。看到成功回复后，所有旧连接都会断开，原有二步验证保留。仅收到待确认提示时密码仍未更改。
+5. 用游戏外的私密渠道交接密码，并让账号所有者在确认不会记录敏感参数的环境中自行改密。
+
+数据目录内的 `.qlogin-reset-*` 临时文件包含一次性请求或加盐的密码校验值。不要公开或备份这些文件。请求在使用、超时或服务关闭后清理，重启后旧请求失效。
+
+### 检查指令日志
+
+Paper 可能在 QLogin 收到事件之前记录玩家的原始命令。Paper 1.21.11 请检查 `spigot.yml` 中的 `commands.log`，Paper 26.4.1 请检查 `config/paper-global.yml` 中的 `logging.command-execution`。评估审计影响，关闭敏感指令记录后重启，用临时账号验证。还要单独检查代理、其他监听器、控制台录像和客户端历史。登录、注册、找回密码、邮箱与 TOTP 指令都可能包含敏感内容。

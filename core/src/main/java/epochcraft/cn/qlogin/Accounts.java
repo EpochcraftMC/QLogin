@@ -3,16 +3,12 @@ package epochcraft.cn.qlogin;
 import at.favre.lib.crypto.bcrypt.BCrypt;
 import com.google.gson.Gson;
 
-import javax.crypto.SecretKeyFactory;
-import javax.crypto.spec.PBEKeySpec;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.security.GeneralSecurityException;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
-import java.security.SecureRandom;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
@@ -34,7 +30,6 @@ final class Accounts implements AutoCloseable {
     private final SecretStore secrets;
     private final Path directory;
     private final String nameColumn;
-    private static final SecureRandom RANDOM = new SecureRandom();
     private static final Gson GSON = new Gson();
 
     Accounts(Path dir) throws SQLException, IOException {
@@ -180,7 +175,7 @@ final class Accounts implements AutoCloseable {
     }
 
     void register(UUID id, String name, String password, String ip) throws SQLException {
-        insert(id, name, createHash(password), ip);
+        insert(id, name, PasswordReset.hash(password.toCharArray()), ip);
     }
 
     void insert(UUID id, String name, String hash, String ip) throws SQLException {
@@ -198,8 +193,12 @@ final class Accounts implements AutoCloseable {
     }
 
     void change(UUID id, String password) throws SQLException {
+        replaceHash(id, PasswordReset.hash(password.toCharArray()));
+    }
+
+    void replaceHash(UUID id, String hash) throws SQLException {
         if (update("UPDATE players SET password_hash=?" + (splitSalt ? ",salt=''" : "") +
-                " WHERE uuid=?", createHash(password), id.toString()) != 1) throw new SQLException("Unknown player");
+                " WHERE uuid=?", hash, id.toString()) != 1) throw new SQLException("Unknown player");
     }
 
     void success(UUID id, String name, String ip) throws SQLException {
@@ -238,7 +237,7 @@ final class Accounts implements AutoCloseable {
         if (saved.startsWith("pbkdf2$")) {
             String[] parts = saved.split("\\$", -1);
             if (parts.length != 4 || !parts[1].equals("600000")) return false;
-            boolean match = MessageDigest.isEqual(derive(password, Base64.getDecoder().decode(parts[2])),
+            boolean match = MessageDigest.isEqual(PasswordReset.derive(password.toCharArray(), Base64.getDecoder().decode(parts[2])),
                     Base64.getDecoder().decode(parts[3]));
             if (!match) recordFailure(id);
             return match;
@@ -257,24 +256,6 @@ final class Accounts implements AutoCloseable {
     private void recordFailure(UUID id) throws SQLException {
         if (!splitSalt && !paper) {
             update("UPDATE players SET login_fail_count=login_fail_count+1 WHERE uuid=?", id.toString());
-        }
-    }
-
-    private static String createHash(String password) {
-        byte[] salt = new byte[24];
-        RANDOM.nextBytes(salt);
-        Base64.Encoder enc = Base64.getEncoder();
-        return "pbkdf2$600000$" + enc.encodeToString(salt) + "$" + enc.encodeToString(derive(password, salt));
-    }
-
-    private static byte[] derive(String password, byte[] salt) {
-        PBEKeySpec spec = new PBEKeySpec(password.toCharArray(), salt, 600000, 256);
-        try {
-            return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
-        } catch (GeneralSecurityException e) {
-            throw new IllegalStateException("PBKDF2 unavailable", e);
-        } finally {
-            spec.clearPassword();
         }
     }
 

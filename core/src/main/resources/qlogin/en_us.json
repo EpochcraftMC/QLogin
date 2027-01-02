@@ -19,11 +19,9 @@
   "admin.unregister": "Unregistered player %s",
   "admin.unregister_not_found": "No unique account found for %s.",
   "admin.reset_password": "Reset password for %s",
-  "admin.reset_password_notify": "Admin %s reset your password",
   "kick.unregistered": "Your account has been unregistered by an admin",
   "ban.ip_kick": "Access is temporarily restricted.",
   "ban.too_many_attempts": "Too many failed attempts. Please try again later.",
-  "admin.usage": "/qlogin status · reload · info <player> · lock <player> · reset <player> <password> · unregister <player>",
   "command.denied": "Permission denied",
   "password.usage": "/changepassword <old> <new>",
   "admin.status": "QLogin: %d authenticated, %d online.",
@@ -66,5 +64,9 @@
   "admin.empty": "Disconnect all players before running an import.",
   "admin.migration_failed": "Import failed. Check the source copy, columns and backup directory.",
   "admin.lock": "Locked active sessions for %s.",
-  "admin.cleared": "Removed two-step verification for %s."
+  "admin.cleared": "Removed two-step verification for %s.",
+  "admin.help": "/qlogin status · reload · info <player> · lock <player> · unregister <player>",
+  "admin.reset_console": "Console only. Use qlogin reset <player> without a password.",
+  "admin.reset_pending": "Pending for %s. Within five minutes, use the local PasswordReset helper, then repeat the same console command.",
+  "admin.reset_rejected": "Reset refused. Check the account, active request and local permissions. No changes made."
 }

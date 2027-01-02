@@ -150,17 +150,27 @@ class GateTest {
         assertTrue(second.locked(), "The host must tick this connection before it is unlocked");
         second.tick(messages::add, kicks::add);
         assertFalse(second.locked());
-        console("resetpassword TestPlayer reset-pass");
+        assertTrue(console("resetpassword TestPlayer reset-pass").contains("without a password"));
+        assertFalse(session.locked());
+        assertTrue(console("resetpassword TestPlayer").contains("Pending"));
+        char[] value = "replacement".toCharArray();
+        PasswordReset.prepare(directory, "TestPlayer", PasswordReset.read(directory.resolve(PasswordReset.REQUEST)),
+                value, value);
+        assertTrue(console("reset TestPlayer").startsWith("Reset password"));
         assertTrue(session.locked());
         assertTrue(second.locked());
-        session.command("login reset-pass", false);
+        tick();
+        second.tick(messages::add, kicks::add);
+        assertEquals(2, kicks.size());
+        assertEquals("QLogin: 0 authenticated, 0 online.", console("status"));
+        session = gate.connect(id, "TestPlayer", IP);
+        session.command("login replacement", false);
         drain();
         assertFalse(session.locked());
         console("unregister TestPlayer");
         assertRestricted();
         tick();
-        second.tick(messages::add, kicks::add);
-        assertEquals(2, kicks.size());
+        assertEquals(3, kicks.size());
         assertEquals("QLogin: 0 authenticated, 0 online.", console("status"));
     }
 

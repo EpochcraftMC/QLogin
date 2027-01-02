@@ -16,6 +16,7 @@ run/
 *.db
 *.db-*
 *.key
+.qlogin-reset-*
 *.log
 *.env
 !gradle/wrapper/gradle-wrapper.jar

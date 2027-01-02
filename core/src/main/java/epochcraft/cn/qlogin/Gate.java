@@ -33,6 +33,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
     private final Path directory;
     private final LongSupplier nanoTime;
     private final Accounts db;
+    private final ResetRequest reset;
     private final Set<Session> sessions = ConcurrentHashMap.newKeySet();
     private final CopyOnWriteArrayList<Consumer<LoginEvent>> listeners = new CopyOnWriteArrayList<>();
     private final ThreadPoolExecutor worker = executor("QLogin SQLite", 128);
@@ -67,6 +68,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         this.nanoTime = time;
         this.mailer = mailer;
         config = Settings.read(directory);
+        reset = new ResetRequest(directory);
         db = new Accounts(directory);
     }
 
@@ -99,7 +101,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
             try {
                 return admin("Console", ("qlogin " + arguments).trim().split(" +"), true);
             } catch (Exception failure) {
-                LOG.log(Level.SEVERE, "QLogin console operation failed", failure);
+                LOG.severe("QLogin console operation failed (" + failure.getClass().getSimpleName() + ")");
                 return config.text("error.unavailable");
             }
         }, worker);
@@ -118,6 +120,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 try { worker.awaitTermination(1, TimeUnit.SECONDS); }
                 catch (InterruptedException e) { interrupted = true; }
             }
+            reset.close();
             db.close();
         } finally {
             if (interrupted) Thread.currentThread().interrupt();
@@ -226,7 +229,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
                         if (!inactive()) action.run();
                     } catch (Exception failure) {
                         kick = config.text("error.unavailable");
-                        LOG.log(Level.SEVERE, "QLogin operation failed", failure);
+                        LOG.severe("QLogin operation failed (" + failure.getClass().getSimpleName() + ")");
                     }
                 });
             } catch (RejectedExecutionException failure) {
@@ -422,6 +425,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         }
 
         private void invalidateOthers() {
+            reset.revoke(id);
             for (Session other : sessions) {
                 if (other != this && other.id.equals(id)) other.kick = config.text("account.changed");
             }
@@ -565,6 +569,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         if (args.length == 2 && args[1].equals("reload")) {
             try {
                 config = Settings.read(directory);
+                reset.close();
                 return config.text("admin.reload");
             } catch (IOException e) { return config.text("admin.reload_fail"); }
         }
@@ -574,37 +579,63 @@ public final class Gate implements QLoginApi, AutoCloseable {
             try { return db.migrate(args[2].equals("apply"), args[3]); }
             catch (IOException | SQLException e) { return config.text("admin.migration_failed"); }
         }
-        if (args.length < 3) return config.text("admin.usage");
+        if (args.length >= 2 && (args[1].equalsIgnoreCase("reset") || args[1].equalsIgnoreCase("resetpassword"))) {
+            return resetPassword(operator, args, console);
+        }
+        if (args.length < 3) return config.text("admin.help");
         UUID target = db.find(args[2]);
         if (target == null) return config.text("admin.unregister_not_found", args[2]);
         if (args[1].equals("info") && args.length == 3) return db.info(target);
         if (args[1].equals("lock") && args.length == 3) {
+            reset.revoke(target);
             for (Session other : sessions) if (other.id.equals(target)) other.logout();
             return config.text("admin.lock", args[2]);
         }
         if (args[1].equals("clear2fa") && args.length == 3 && console) {
+            reset.revoke(target);
             db.setFactor(target, "totp", null, -1);
             for (Session other : sessions) if (other.id.equals(target)) other.kick = config.text("account.changed");
             return config.text("admin.cleared", args[2]);
         }
         if (args[1].equals("unregister") && args.length == 3) {
+            reset.revoke(target);
             db.unregister(target);
             for (Session other : sessions) if (other.id.equals(target)) other.kick = config.text("kick.unregistered");
             return config.text("admin.unregister", args[2]);
         }
-        if ((args[1].equals("reset") || args[1].equals("resetpassword")) && args.length == 4) {
-            if (!config.valid(args[3])) {
-                return config.text("register.password_length", config.password_min_length, config.password_max_length);
-            }
-            db.change(target, args[3]);
-            for (Session other : sessions) {
-                if (other.id.equals(target)) {
-                    other.logout();
-                    other.say("admin.reset_password_notify", operator);
+        return config.text("admin.help");
+    }
+
+    private String resetPassword(String operator, String[] args, boolean console) {
+        // Never forward, echo or audit arbitrary command arguments, even on the old aliases.
+        if (!console || args.length != 3 || !args[2].matches("[A-Za-z0-9_.-]{1,32}")) {
+            LOG.info("Password reset operator=" + auditName(operator) + " target=- result=denied");
+            return config.text("admin.reset_console");
+        }
+        String name = args[2];
+        ResetRequest.Result result = ResetRequest.Result.REJECTED;
+        try {
+            UUID id = db.find(name);
+            if (id != null) {
+                result = reset.handle(db, config, id, name, nanoTime.getAsLong());
+                if (result == ResetRequest.Result.CHANGED) {
+                    for (Session session : sessions) {
+                        if (id.equals(session.id)) session.kick = config.text("account.changed");
+                    }
                 }
             }
-            return config.text("admin.reset_password", args[2]);
+        } catch (IOException | SQLException | RuntimeException failed) {
+            result = ResetRequest.Result.REJECTED;
         }
-        return config.text("admin.usage");
+        LOG.info("Password reset operator=Console target=" + name + " result=" + result);
+        switch (result) {
+            case CHANGED: return config.text("admin.reset_password", name);
+            case PREPARED: case WAITING: return config.text("admin.reset_pending", name);
+            default: return config.text("admin.reset_rejected");
+        }
+    }
+
+    private static String auditName(String name) {
+        return name.matches("[A-Za-z0-9_.-]{1,32}") ? name : "-";
     }
 }

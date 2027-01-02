@@ -26,6 +26,7 @@ final class ConflictCases implements Listener {
 
     ConflictCases(Plugin plugin) {
         this.plugin = plugin;
+        plugin.getServer().getPluginManager().registerEvents(this, plugin);
         for (Class<? extends Event> type : Arrays.asList(BlockBreakEvent.class, BlockPlaceEvent.class,
                 InventoryClickEvent.class, InventoryDragEvent.class, EntityPickupItemEvent.class,
                 PlayerDropItemEvent.class, PlayerInteractEvent.class, PlayerInteractEntityEvent.class,
@@ -45,6 +46,14 @@ final class ConflictCases implements Listener {
                             ((PlayerInteractEvent) event).setUseInteractedBlock(Event.Result.ALLOW);
                         }
                     }, plugin, false);
+        }
+    }
+
+    /** Only indicates whether a fixed non-secret test marker reached this listener. */
+    @EventHandler(priority = EventPriority.MONITOR)
+    public void marker(PlayerCommandPreprocessEvent event) {
+        if (event.getPlayer().getName().startsWith("QTest") && event.getMessage().endsWith("QLogin_Test_Marker")) {
+            plugin.getLogger().info("QCHECK command marker visible");
         }
     }
 

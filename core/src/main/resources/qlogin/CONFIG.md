@@ -74,11 +74,15 @@ Use `/qlogin` in game after signing in, or `qlogin` from the console. The old `l
 | `reload` | Reload settings and translations. |
 | `info <player>` | Show account dates, UUID and whether factors exist. |
 | `lock <player>` | Require a fresh login on all active connections of this account. |
-| `reset <player> <password>` | Replace the password and lock active sessions. Avoid command logging. |
+| `reset <player>` | Console only. Start or confirm a five-minute local reset. The old password argument is refused. |
 | `unregister <player>` | Delete the account and its factors, then disconnect the player. Back up first. |
 | `clear2fa <player>` | Console only. Remove an authenticator after independently verifying the owner's identity. |
 | `migrate preview <source>` | Console only, with all players disconnected. Count eligible, matching and rejected records. |
 | `migrate apply <source>` | Console only. Back up the destination and import eligible records in one transaction. |
+
+### Local password reset
+
+Verify ownership first. Run `qlogin reset <player>` from the server console. In a separate private terminal as the server account run `java -cp <jar> epochcraft.cn.qlogin.PasswordReset <data-directory> <player>`. Enter the new password twice at the hidden prompts. Repeat the initial console command within five minutes. Active connections are disconnected, the existing authenticator remains enrolled. Protect the server directory and disable host/proxy command logging for player logins.
 
 ## Backups and migration
 

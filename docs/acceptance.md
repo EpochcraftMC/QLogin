@@ -47,3 +47,16 @@ Use `qworld <name> conflict` on a flat, private modern Paper or Leaf test world.
 The modern mod hosts cancel restricted packets at handler entry. Legacy Forge uses LOWEST (late on the Forge bus) for cancellable hooks. These mechanisms cannot undo a different plugin's direct side effects, a later HIGHEST registration, a listener that changes an event at MONITOR or a mod replacing the host implementation. Validate the actual server stack. Never assume a cancelled command is absent from server or proxy logs.
 
 The same four Paper/Leaf hosts above passed all six player states, including 576 synthetic dispatches (12 types × 2 orderings × 6 states × 4 builds) and 24 in-world glass breaks. The 1.21.11 servers had the Geyser stack loaded. After logout the player's foot height may be below the flat world's surface. The test therefore places its temporary block two blocks above foot height. Ordinary players, signed-in operators and operators waiting for TOTP were included. No third-party production plugin suite, native Bedrock login or mod event conflict suite was used.
+
+## Private resets (#4)
+
+Use [the local reset procedure](administration.md#private-password-reset). A disposable Windows pseudo-terminal tested the packaged helper on the Paper JAR, Fabric 1.21.11 and Forge 1.12.2. All three hid both inputs and rejected redirected input. Core tests cover replay, timeout, restart, name/UUID binding, reload, wrong account, malformed files, password changes, account locks, retained TOTP, old aliases and disconnecting multiple sessions. Reset files inherit directory ACLs on Windows. Restrict the directory to the service account.
+
+| Loopback test | Host saw the dummy old-style argument | Later test listener saw it | Reset password during the new reset |
+| --- | --- | --- | --- |
+| Paper 1.21.11 and 26.4.1, original 1.2.0, default logging | Yes | Yes | N/A |
+| Same builds, candidate with default logging | Yes | No | Absent from both host outputs |
+| Same builds, candidate with host command logging off | No | No | Absent, including the subsequent player login |
+| Fabric, Quilt, Forge, NeoForge on 1.21.11 | No | No listener installed | Absent, including the subsequent player login |
+
+On all four mod servers the signed-in operator's old reset form was refused. The server console started and confirmed the private reset. The old connection was disconnected and the replacement password still led to a TOTP prompt. The two Paper builds also disconnected the previous player. We measured console output and local server logs with generated test values. Proxy logs, production auditing plugins and third-party client history were not tested. Never type a final password in an admin command. Other player commands may be logged by the host before QLogin handles them.

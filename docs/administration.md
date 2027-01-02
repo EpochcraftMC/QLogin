@@ -68,10 +68,33 @@ Use `qlogin` without a leading slash in the server console. Signed-in operators 
 | `qlogin reload` | Reload settings and language files. |
 | `qlogin info <player>` | Check account dates, UUID and whether factors exist. |
 | `qlogin lock <player>` | Require sign-in again on all active connections for the account. |
-| `qlogin reset <player> <new-password>` | Set a new password and lock active connections. Protect command history. |
+| `qlogin reset <player>` | Console only. [Prepare or confirm a private local reset](#private-password-reset). |
 | `qlogin unregister <player>` | Delete the account and its factors, then disconnect the player. Back up first. |
 | `qlogin clear2fa <player>` | Console only. Remove an authenticator and disconnect the account after independently verifying ownership. |
 | `qlogin migrate preview <source>` | Console only. [Review an import](migration.md) with all players disconnected. |
 | `qlogin migrate apply <source>` | Console only. Back up the destination and import eligible records. |
 
 A password reset keeps an existing authenticator. Reserve `unregister` for intentional deletion. Use `lock` for a temporary sign-out. Review [optional integrations](integrations.md) before enabling automatic identity or email recovery.
+
+## Private password reset
+
+1. Verify ownership outside Minecraft. Use a private host terminal and run the helper as the server account. Keep this data directory accessible only to that account. Stop if you cannot reach a private terminal.
+2. In the **server console**, enter `qlogin reset Alex`. One pending request is allowed per server. The alias `resetpassword` has the same restrictions. Never append a password.
+3. In a **separate terminal** in the server root, run the matching command below. Replace the example filename and player. The helper accepts only the data directory and the exact requested name. It reads the new password twice with terminal echo disabled.
+
+```sh
+java -cp plugins/QLogin-Paper-1.12.2-26.4.1-1.2.1.jar epochcraft.cn.qlogin.PasswordReset plugins/QLoginPaper Alex
+```
+
+```sh
+java -cp mods/QLogin-1.2.1-fabric-1.21.11.jar epochcraft.cn.qlogin.PasswordReset config/loginmod Alex
+```
+
+4. Within five minutes of step 2, repeat `qlogin reset Alex` in the **server console**. Verify the success response. QLogin disconnects all of Alex's sessions, retains the authenticator and invalidates the request. If the helper failed, a pending response alone does not change the password.
+5. Transfer the password privately outside chat. Have the owner sign in and choose their own password using a channel whose logging policy has been checked. If that is unavailable, defer the operation.
+
+The helper stores a one-time response containing a salted password verifier in the protected data directory. Treat both `.qlogin-reset-*` files as confidential. Exclude them from copies. The service removes them on consumption, expiry or shutdown and drops stale requests on startup. Restarting invalidates an unfinished request. The helper refuses redirected input. No client mod is needed.
+
+### Command logging
+
+Paper can log the original player command before QLogin receives its event. Check `commands.log` in `spigot.yml` on Paper 1.21.11 and `logging.command-execution` in `config/paper-global.yml` on Paper 26.4.1. Review the impact on server auditing, disable sensitive command logging, restart and check with disposable values. Inspect the proxy, console recorder, earlier listeners and client history separately. This applies to player login, registration, recovery, email and TOTP commands. QLogin cannot erase copies recorded upstream.
