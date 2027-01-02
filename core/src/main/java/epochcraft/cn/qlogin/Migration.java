@@ -65,11 +65,12 @@ final class Migration {
         Path folder = directory.resolve("import");
         if (!Files.isDirectory(folder, LinkOption.NOFOLLOW_LINKS)) throw new IOException("Missing import directory");
         Path file = folder.resolve(adapter.file());
-        byte[] before = fingerprint(file);
+        Path companion = adapter.companion() == null ? null : folder.resolve(adapter.companion());
+        byte[] before = inputs(file, companion);
         if (apply && !MessageDigest.isEqual(approved.file, before)) return REVIEW;
         MigrationPlan plan = new MigrationPlan(adapter);
         adapter.read(file, plan);
-        if (!MessageDigest.isEqual(before, fingerprint(file))) return REVIEW;
+        if (!MessageDigest.isEqual(before, inputs(file, companion))) return REVIEW;
         plan.compare(db, column);
         String result = plan.report();
         if (!apply) {
@@ -84,7 +85,7 @@ final class Migration {
         try {
             // Start the destination read transaction before checking its change counter.
             value(db, "SELECT count(*) FROM players");
-            if (!approved.current(db, clock.getAsLong()) || !MessageDigest.isEqual(before, fingerprint(file))) {
+            if (!approved.current(db, clock.getAsLong()) || !MessageDigest.isEqual(before, inputs(file, companion))) {
                 db.rollback();
                 finished = true;
                 return REVIEW;
@@ -111,6 +112,15 @@ final class Migration {
     private static MessageDigest sha256() {
         try { return MessageDigest.getInstance("SHA-256"); }
         catch (NoSuchAlgorithmException unavailable) { throw new IllegalStateException(unavailable); }
+    }
+
+    // The identity file is part of the approval, even when a spelling change decodes to the same UUID.
+    private static byte[] inputs(Path file, Path companion) throws IOException {
+        byte[] primary = fingerprint(file);
+        if (companion == null) return primary;
+        MessageDigest all = sha256();
+        all.update(primary);
+        return all.digest(fingerprint(companion));
     }
 
     private static byte[] fingerprint(Path file) throws IOException {

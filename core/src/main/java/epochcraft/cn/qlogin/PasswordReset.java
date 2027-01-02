@@ -116,7 +116,11 @@ public final class PasswordReset {
     }
 
     static byte[] derive(char[] password, byte[] salt) {
-        PBEKeySpec spec = new PBEKeySpec(password, salt, 600000, 256);
+        return derive(password, salt, 600_000);
+    }
+
+    static byte[] derive(char[] password, byte[] salt, int iterations) {
+        PBEKeySpec spec = new PBEKeySpec(password, salt, iterations, 256);
         try {
             return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA256").generateSecret(spec).getEncoded();
         } catch (GeneralSecurityException e) {

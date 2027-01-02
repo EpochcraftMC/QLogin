@@ -292,6 +292,7 @@ final class Accounts implements AutoCloseable {
         // Legacy accounts are upgraded only after a successful verification.
         if (!(saved.startsWith("$2") ? bcryptMatches(password, saved) :
                 saved.startsWith("$SHA$") ? authMeMatches(password, saved) :
+                saved.startsWith(DirectAuthPassword.PREFIX) ? DirectAuthPassword.matches(password, saved) :
                 saved.contains(":") ? paperMatches(password, saved) : legacyMatches(password, saved, salt != null && salt.isEmpty() ? null : salt))) {
             recordFailure(id);
             return false;

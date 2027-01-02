@@ -19,10 +19,11 @@ import java.util.Set;
 /** Trusted, offline format adapters. No class names, SQL, identifiers or filenames from command input. */
 interface MigrationSource {
     enum Mapping { EXPLICIT, OFFLINE_IF_MISSING }
-    enum Format { AUTHME_SQLITE, QLOGIN_CSV }
+    enum Format { AUTHME_SQLITE, QLOGIN_CSV, SOURCE_SQLITE }
     Format format();
     Mapping identity();
     String file();
+    default String companion() { return null; }
     boolean supports(String verifier);
     void read(Path copy, Sink sink) throws IOException, SQLException;
 
@@ -37,7 +38,9 @@ interface MigrationSource {
             case "csv": return new Csv();
             case "authme": return new AuthMe(Mapping.EXPLICIT);
             case "authme-offline": return new AuthMe(Mapping.OFFLINE_IF_MISSING);
-            default: throw new IOException("Unsupported migration source");
+            default:
+                for (SqliteSource adapter : SqliteSource.values()) if (adapter.label.equals(source)) return adapter;
+                throw new IOException("Unsupported migration source");
         }
     }
 
