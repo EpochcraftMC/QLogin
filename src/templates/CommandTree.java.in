@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.StringArgumentType;
+import @STRING_PACKAGE@.@STRING_TYPE@;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 
@@ -31,8 +31,8 @@ public abstract class CommandTree {
         for (String name : new String[]{"login","l","log","register","reg","logout","changepassword","cpw","changepw","loginmod","qlogin","recover","account"}) {
             if (dispatcher.getRoot().getChild(name) != null) continue;
             dispatcher.register(LiteralArgumentBuilder.<S>literal(name).executes(ctx -> qlogin$console(ctx.getSource(),name,""))
-                .then(RequiredArgumentBuilder.<S,String>argument("args",StringArgumentType.greedyString())
-                    .executes(ctx -> qlogin$console(ctx.getSource(),name,StringArgumentType.getString(ctx,"args")))));
+                .then(RequiredArgumentBuilder.<S,String>argument("args",@STRING_TYPE@.greedyString())
+                    .executes(ctx -> qlogin$console(ctx.getSource(),name,@STRING_TYPE@.getString(ctx,"args")))));
         }
     }
 }

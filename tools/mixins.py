@@ -177,7 +177,11 @@ def generate(base, mc, loader):
             privileged = ('source.' + s.method('CommandSourceStack', 'permissions') + '().' +
                           s.method('PermissionSet','hasPermission') + '(' + s.cls('Permissions') + '.' +
                           s.member('Permissions','COMMANDS_OWNER','F')[0] + ')')
+        # Since 26.4 SuggestionBox requires Minecraft's serializable Brigadier wrappers.
+        wrapped = v >= (26, 4)
         files['CommandTree'] = render('CommandTree', {
+            'STRING_PACKAGE': 'net.minecraft.commands.arguments' if wrapped else 'com.mojang.brigadier.arguments',
+            'STRING_TYPE': 'StringArgument' if wrapped else 'StringArgumentType',
             'COMMANDS':s.cls('Commands'), 'INJECT':inject, 'DISPATCHER':dispatcher,
             'SOURCE':s.cls('CommandSourceStack'), 'ENTITY':s.method('CommandSourceStack','getEntity'),
             'PRIVILEGED':privileged,
