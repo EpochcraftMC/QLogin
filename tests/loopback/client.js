@@ -15,12 +15,20 @@ function connect (username) {
   })
   bot.on('entityGone', e => { if (e.id === riding) riding = null })
   bot.once('spawn', () => console.log('SPAWNED'))
-  bot.on('kicked', () => console.log('KICKED'))
+  bot.on('kicked', reason => {
+    const summary = String(JSON.stringify(reason)).toLowerCase()
+    const labels = ['outdated', 'version', 'unsupported', 'protocol', 'translation', 'internal', 'exception',
+      'packet', 'decoder', 'registry', 'encoder', 'unexpected', 'configuration', 'disconnect', 'server',
+      'connect', 'read timeout', 'invalid', 'forge', 'chat', 'profile', 'auth', 'lobby', 'transfer',
+      'duplicate', 'unknown', 'required', 'whitelist', 'incompatible', 'too many', 'resource']
+    console.log('KICKED ' + labels.filter(s => summary.includes(s)).join(' '))
+  })
   bot.on('end', () => console.log('ENDED'))
   bot.on('error', () => console.log('ERROR'))
   bot.on('messagestr', (m, position, component) => {
     if (position === 'game_info') return
     if (component && /^commands[.]list[.]/.test(component.translate || '')) return console.log('LIST')
+    if (component && component.translate === 'commands.generic.permission') return console.log('HOST_DENIED')
     const results = [
       [/Email linked/i, 'ACCOUNT'],
       [/Log in before using other commands/i, 'BLOCKED'],
@@ -29,7 +37,8 @@ function connect (username) {
       [/login successful|registration successful/i, 'AUTH'],
       [/logged out/i, 'LOGOUT'],
       [/QLogin doctor/i, 'DOCTOR'],
-      [/permission denied|do not have permission/i, 'DENIED'],
+      [/do not have permission/i, 'HOST_DENIED'],
+      [/permission denied/i, 'DENIED'],
       [/password changed successfully/i, 'CHANGED'],
       [/console only.*without a password/i, 'CONSOLE'],
       [/\/account status .*password.*logout/i, 'MENU']

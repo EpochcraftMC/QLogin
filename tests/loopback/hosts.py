@@ -101,10 +101,15 @@ def legacy_forge(folder, vanilla):
         path = 'world/legacy/' + name
         mirrors = ['https://repo.maven.apache.org/maven2/', 'https://libraries.minecraft.net/',
                    'https://maven.minecraftforge.net/']
+        # LaunchWrapper uses the original folder name. These artifacts are published under modules.
+        if name.startswith(('org/scala-lang/scala-xml_', 'org/scala-lang/scala-swing_',
+                            'org/scala-lang/scala-parser-combinators_')):
+            mirrors.insert(0, 'https://repo.maven.apache.org/maven2/org/scala-lang/modules/')
         if '_mc/' in name:
             mirrors.reverse()
         for url in mirrors:
-            LOCK[path] = (url + name, libraries[name])
+            coordinate = name.removeprefix('org/scala-lang/') if url.endswith('/modules/') else name
+            LOCK[path] = (url + coordinate, libraries[name])
             try:
                 jar = resolve(path)
             except subprocess.CalledProcessError:

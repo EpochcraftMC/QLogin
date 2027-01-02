@@ -40,8 +40,13 @@ def prepare_proxy(folder):
     for plugin in ('ViaVersion', 'ViaBackwards'):
         shutil.copyfile(resolve('world/' + plugin + '.jar'), plugins / (plugin + '.jar'))
     (plugins / 'viaversion').mkdir()
-    (plugins / 'viaversion/config.yml').write_text(
-        'check-for-updates: false\nvelocity-ping-interval: -1\nvelocity-ping-save: false\n'
-        'velocity-servers:\n  default: 779\n  lobby: 779\n')
+    with ZipFile(plugins / 'ViaVersion.jar') as z:
+        via = z.read('assets/viaversion/config.yml').decode()
+    via = via.replace('velocity-ping-interval: 60', 'velocity-ping-interval: -1').replace(
+        'velocity-ping-save: true', 'velocity-ping-save: false').replace('check-for-updates: true',
+        'check-for-updates: false').replace('velocity-servers: {}', 'velocity-servers:\n  default: 779\n  lobby: 779')
+    if '  lobby: 779' not in via:
+        raise ValueError('Check the ViaVersion game mapping')
+    (plugins / 'viaversion/config.yml').write_text(via)
     return [HOST_JAVA, '-Xmx580m', '-XX:ActiveProcessorCount=2', '-Dterminal.jline=false',
             '-Dterminal.ansi=false', '-jar', velocity]

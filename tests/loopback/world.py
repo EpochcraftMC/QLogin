@@ -31,6 +31,9 @@ class Process:
         def read():
             for line in self.child.stdout:
                 clean = re.sub(r'\x1b\[[0-9;]*m', '', line.strip())
+                if not capture and clean.startswith('KICKED '):
+                    print('Client disconnect categories:', ' '.join(re.findall('[a-z]+', clean[7:]))[:170])
+                    clean = 'KICKED'
                 if capture:
                     self.history.append(clean)
                 self.lines.put(clean)
@@ -59,11 +62,12 @@ class Process:
         self.send(command)
         try:
             tag = self.wait('^(SPAWNED|KICKED|ENDED|ERROR|ON|OFF|MISSING|ACCOUNT|BLOCKED|LIST|'
-                            'FACTOR|AUTH|LOGOUT|DOCTOR|DENIED|CHANGED|CONSOLE|MENU)$', timeout)
+                            'FACTOR|AUTH|LOGOUT|DOCTOR|DENIED|HOST_DENIED|CHANGED|CONSOLE|MENU)$', timeout)
         except TimeoutError:
-            raise TimeoutError('Client did not report ' + expected) from None
-        if tag != expected:
-            raise AssertionError('Client reported ' + tag + ', expected ' + expected)
+            raise TimeoutError('Client did not report ' + str(expected)) from None
+        if tag not in (expected if isinstance(expected, tuple) else (expected,)):
+            raise AssertionError('Client reported ' + tag + ', expected ' + str(expected))
+        return tag
 
     def stop(self, line, timeout):
         if self.child.poll() is None:
@@ -97,6 +101,11 @@ def running(folder, cmd):
             if '127.0.0.1:' + str(CLIENT_PORT) not in listener:
                 raise RuntimeError('Unexpected bridge listener')
             proxy.wait(r'Done \(', 90)
+            time.sleep(2)
+            # Report only the target protocol found in the generated configuration.
+            cfg = route / 'plugins/viaversion/config.yml'
+            if 'lobby: 779' not in cfg.read_text():
+                raise AssertionError('Target protocol changed during loading')
         client = Process(folder, ['node', HERE / 'client.js', str(CLIENT_PORT if TRANSLATED else PORT),
                                   '26.1' if TRANSLATED else MC])
         yield server, client, proxy
@@ -107,6 +116,16 @@ def running(folder, cmd):
                       'Failed to download', 'Could not find', 'lost connection', 'UnsupportedClassVersionError')
         print('Host observations:', {k: sum(k in line for line in server.history) for k in categories
                                      if any(k in line for line in server.history)}, flush=True)
+        if proxy:
+            categories = ('ViaBackwards', 'viabackwards', 'viaversion', 'ERROR', 'WARN', 'Exception',
+                          'Could not load', 'protocol', 'incompatible', 'outdated', 'disconnect', 'failed',
+                          'timed out', 'Unknown packet', 'Decoder', 'Encoder', 'translation', 'Invalid',
+                          'client version', 'server version', 'Configuration', 'not supported', 'unexpectedly',
+                          'Unable to connect', 'registry', 'Failed to handle', 'mapping', 'disconnected by')
+            print('Proxy observations:', {k: sum(k in line for line in proxy.history) for k in categories
+                                         if any(k in line for line in proxy.history)}, flush=True)
+            print('Proxy exception types:', sorted({t for line in proxy.history for t in
+                  re.findall(r'\b[A-Za-z]+(?:Exception|Error)\b', line)}))
         for line in server.history:
             if 'QCHECK FAIL' in line:
                 print('Fixture:', re.sub('[^a-zA-Z =]', '', line.split('QCHECK FAIL')[-1])[:100])
@@ -185,7 +204,11 @@ def exercise(server, client, plugin, operator, password, key, record):
     original, changed = secrets.token_hex(10), secrets.token_hex(10)
     def check(phase, who, locked):
         print('Checking', phase, flush=True)
-        client.expect('/list', 'BLOCKED' if locked else 'LIST')
+        # Vanilla 1.12.2 can reserve /list for operators. Distinguish the host decision from QLogin.
+        choices = ('HOST_DENIED', 'LIST') if MC == '1.12.2' and not plugin and who != operator else 'LIST'
+        result = client.expect('/list', 'BLOCKED' if locked else choices)
+        if not locked and who != operator:
+            record['ordinary_list'] = result
         client.expect('/account status', 'BLOCKED' if locked else 'ACCOUNT')
         client.expect('/qlogin doctor', 'BLOCKED' if locked else ('DOCTOR' if who == operator else 'DENIED'))
         if not locked:

@@ -11,7 +11,7 @@ HOSTS = json.loads((ROOT / 'tests/loopback/hosts.json').read_text())
 STAGES = ['console', 'registration required', 'registered', 'logout', 'reconnect from cart',
           'operator awaiting TOTP', 'operator verified']
 HEADERS = ['file', 'sha256', 'minecraft', 'host', 'build', 'java', 'client', 'route',
-           'stages', 'mounts', 'mount_observation', 'world_breaks', 'private_reset', 'host_logged_player_arguments',
+           'stages', 'ordinary_list', 'mounts', 'mount_observation', 'world_breaks', 'private_reset', 'host_logged_player_arguments',
            'host_logged_rejected_marker', 'proxy_logged_player_arguments', 'result', 'ci_run']
 GAMES = ('1.12.2', '1.21.11', '26.4.1')
 PROXY = 'loopback Velocity 4.4.2 b1 + ViaVersion and ViaBackwards 5.13.2, no identity forwarding'
@@ -70,6 +70,9 @@ def verified_worlds(hashes, paper, run):
                         java=target['java'], **profile(host, mc), passed=STAGES, mounts=18,
                         private_reset='hidden input, no log match, connection ended',
                         run=os.environ['GITHUB_RUN_ID'], commit=os.environ['GITHUB_SHA'], result='pass')
+        allowed = ('HOST_DENIED', 'LIST') if mc == '1.12.2' and not plugin else ('LIST',)
+        if obs.get('ordinary_list') not in allowed:
+            raise ValueError('Missing host permission decision for ' + host + ' ' + mc)
         if plugin:
             required['world_breaks'] = 0 if mc == '1.12.2' else 6
         if mc.startswith('26.'):
@@ -85,7 +88,7 @@ def verified_worlds(hashes, paper, run):
         else:
             results[jar] = 'pass'
         rows.append([jar, names[jar], mc, host, obs['build'], obs['java'], obs['client'], obs['route'],
-                     ' | '.join(STAGES), obs['mounts'], obs['mount_observation'], obs.get('world_breaks', ''),
+                     ' | '.join(STAGES), obs['ordinary_list'], obs['mounts'], obs['mount_observation'], obs.get('world_breaks', ''),
                      obs['private_reset'], obs['host_logged_player_arguments'], obs['host_logged_rejected_marker'],
                      obs.get('proxy_logged_player_arguments', ''), 'pass', run])
     if plugin_checks:

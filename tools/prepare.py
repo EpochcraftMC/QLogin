@@ -40,8 +40,12 @@ def resolve(key):
         if url.startswith(forge) and not url.startswith(forge + 'releases/'):
             # Forge serves the same Maven coordinates on the explicit releases route.
             # The default route sometimes returns a transient 404 on hosted runners.
-            urls.append(forge + 'releases/' + url[len(forge):])
-        for attempt in range(4 if len(urls) > 1 else 1):
+            coordinate = url[len(forge):]
+            urls.append(forge + 'releases/' + coordinate)
+            if coordinate.startswith('org/spongepowered/mixin/'):
+                urls.extend(base + coordinate for base in ('https://repo.spongepowered.org/repository/maven-public/',
+                                                            'https://repo.spongepowered.org/maven/'))
+        for attempt in range(max(4, len(urls)) if len(urls) > 1 else 1):
             if attempt:
                 time.sleep(2 ** attempt)
             candidate = urls[attempt % len(urls)]
