@@ -11,7 +11,7 @@ HOSTS = json.loads((ROOT / 'tests/loopback/hosts.json').read_text())
 STAGES = ['console', 'registration required', 'registered', 'logout', 'reconnect from cart',
           'operator awaiting TOTP', 'operator verified']
 HEADERS = ['file', 'sha256', 'minecraft', 'host', 'build', 'java', 'client', 'route',
-           'stages', 'ordinary_list', 'mounts', 'mount_observation', 'world_breaks', 'private_reset', 'host_logged_player_arguments',
+           'stages', 'ordinary_list', 'completions', 'mounts', 'mount_observation', 'world_breaks', 'private_reset', 'host_logged_player_arguments',
            'host_logged_rejected_marker', 'proxy_logged_player_arguments', 'result', 'ci_run']
 MIDDLE = ('1.17.1', '1.18.2', '1.21.1')
 GAMES = ('1.12.2', *MIDDLE, '1.21.11', '26.4.1')
@@ -68,7 +68,7 @@ def verified_worlds(hashes, paper, run):
         plugin = host in ('paper', 'leaf')
         jar = paper.name if plugin else f'QLogin-{RELEASE}-{host}-{mc}.jar'
         required = dict(file=jar, sha256=names[jar], minecraft=mc, host=host, build=build_id(host, mc),
-                        java=target['java'], **profile(host, mc), passed=STAGES, mounts=18,
+                        java=target['java'], **profile(host, mc), passed=STAGES, mounts=18, completions=3,
                         private_reset='hidden input, no log match, connection ended',
                         run=os.environ['GITHUB_RUN_ID'], commit=os.environ['GITHUB_SHA'], result='pass')
         allowed = ('HOST_DENIED', 'LIST') if mc == '1.12.2' and not plugin else ('LIST',)
@@ -89,7 +89,7 @@ def verified_worlds(hashes, paper, run):
         else:
             results[jar] = 'pass'
         rows.append([jar, names[jar], mc, host, obs['build'], obs['java'], obs['client'], obs['route'],
-                     ' | '.join(STAGES), obs['ordinary_list'], obs['mounts'], obs['mount_observation'], obs.get('world_breaks', ''),
+                     ' | '.join(STAGES), obs['ordinary_list'], obs['completions'], obs['mounts'], obs['mount_observation'], obs.get('world_breaks', ''),
                      obs['private_reset'], obs['host_logged_player_arguments'], obs['host_logged_rejected_marker'],
                      obs.get('proxy_logged_player_arguments', ''), 'pass', run])
     if plugin_checks:

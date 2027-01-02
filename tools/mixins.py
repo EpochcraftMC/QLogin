@@ -168,7 +168,11 @@ def generate(base, mc, loader):
         'INTERACTIONS':'@Inject(method={\n        '+targets+'\n    }, at=@At("HEAD"), cancellable=true, remap=false)',
     })}
     if v < (1,13):
+        suggest, signature = s.member('Commands', 'suggestCommands')
+        position = signature.split('Ljava/lang/String;L', 1)[1].split(';', 1)[0].replace('/', '.')
         files['LegacyConsole'] = render('LegacyConsole', {
+            'SUGGEST': suggest + signature, 'POSITION': position, 'PLAYER': s.cls(PLAYER),
+            'CONNECTION': s.member(PLAYER, 'connection', 'F')[0],
             'COMMANDS':s.cls('Commands'), 'SENDER':s.cls('CommandSourceStack'), 'SERVER':s.cls('MinecraftServer'),
             'EXECUTE':''.join(s.member('Commands','executeCommand')),
         })

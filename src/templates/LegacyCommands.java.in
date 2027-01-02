@@ -5,7 +5,10 @@
 
     @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void command(CommandEvent event) {
-        if (blocked(@SENDER@) && !(@COMMAND@ instanceof AuthCommand)) event.setCanceled(true);
+        if (blocked(@SENDER@) && !(@COMMAND@ instanceof AuthCommand)) {
+            event.setCanceled(true);
+            ModGate.commandBlocked(((@P@) @SENDER@).field_71135_a);
+        }
     }
 
     private static final class AuthCommand extends CommandBase {
@@ -25,6 +28,16 @@
                 return Gate.allowed(name) || !blocked(player);
             }
             return sender == server && management();
+        }
+
+        @Override public java.util.List<String> func_184883_a(net.minecraft.server.MinecraftServer server,
+                ICommandSender sender, String[] args, net.minecraft.util.math.BlockPos position) {
+            if (sender instanceof @P@) {
+                @P@ player = (@P@) sender;
+                return ModGate.complete(player.field_71135_a, name, String.join(" ", args), new Bridge(player).qlogin$admin());
+            }
+            if (sender == server && management()) return Gate.consoleCompletions(args);
+            return java.util.Collections.emptyList();
         }
 
         @Override public void @EXECUTE@ICommandSender sender, String[] args) {

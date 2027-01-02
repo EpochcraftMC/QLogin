@@ -62,7 +62,8 @@ class Process:
         self.send(command)
         try:
             tag = self.wait('^(SPAWNED|KICKED|ENDED|ERROR|ON|OFF|MISSING|ACCOUNT|BLOCKED|LIST|'
-                            'FACTOR|AUTH|LOGOUT|DOCTOR|DENIED|HOST_DENIED|CHANGED|CONSOLE|MENU)$', timeout)
+                            'LITERALS|EXTRA|INCOMPLETE|NO_COMPLETIONS|FACTOR|AUTH|LOGOUT|DOCTOR|'
+                            'DENIED|HOST_DENIED|CHANGED|CONSOLE|MENU)$', timeout)
         except TimeoutError:
             raise TimeoutError('Client did not report ' + str(expected)) from None
         if tag not in (expected if isinstance(expected, tuple) else (expected,)):
@@ -163,7 +164,7 @@ def plugin_actions(server, client, who, locked):
     assert inspect('state') == 'state locked=' + lock + ' riding=false'
 
 
-def mod_mount(server, client, who, kind, locked):
+def mod_mount(server, client, who, kind, locked, retries=2):
     legacy = MC == '1.12.2'
     entity = 'oak_boat' if kind == 'boat' and version(MC) >= (1, 21, 2) else kind
     prefix = ('execute ' + who + ' ~ ~ ~ ') if legacy else ('execute at ' + who + ' run ')
@@ -175,7 +176,13 @@ def mod_mount(server, client, who, kind, locked):
         server.send('ride ' + who + ' mount @e[tag=qtest,limit=1]')
         time.sleep(.4)
     else:
-        client.expect('mount ' + kind, 'OFF' if locked else 'ON')
+        expected = 'OFF' if locked else 'ON'
+        result = client.expect('mount ' + kind, (expected, 'MISSING') if retries else expected)
+        if result == 'MISSING':
+            # Only repeat a fixture the client never observed. A wrong mount result always fails.
+            server.send('kill @e[tag=qtest]')
+            time.sleep(1.5)
+            return mod_mount(server, client, who, kind, locked, retries - 1)
     time.sleep(.25)
     if version(MC) < (1, 19, 4):
         client.expect('riding', 'OFF' if locked else 'ON')
@@ -205,13 +212,19 @@ def exercise(server, client, plugin, operator, ordinary, password, key, record):
         print('Checking', phase, flush=True)
         # Vanilla 1.12.2 can reserve /list for operators. Distinguish the host decision from QLogin.
         choices = ('HOST_DENIED', 'LIST') if MC == '1.12.2' and not plugin and who != operator else 'LIST'
-        result = client.expect('/list', 'BLOCKED' if locked else choices)
+        legacy_forge = MC == '1.12.2' and record['host'] == 'forge'
+        # Forge can reject a command at its permission callback before the command event fires.
+        rejected = ('BLOCKED', 'HOST_DENIED') if legacy_forge else 'BLOCKED'
+        result = client.expect('/list', rejected if locked else choices)
         if not locked and who != operator:
             record['ordinary_list'] = result
-        client.expect('/account status', 'BLOCKED' if locked else 'ACCOUNT')
-        client.expect('/qlogin doctor', 'BLOCKED' if locked else ('DOCTOR' if who == operator else 'DENIED'))
+        client.expect('/account status', rejected if locked else 'ACCOUNT')
+        client.expect('/qlogin doctor', rejected if locked else ('DOCTOR' if who == operator else 'DENIED'))
         if not locked:
             client.expect('/account', 'MENU')
+            client.expect('tab account', 'LITERALS')
+            if who == operator:
+                client.expect('tab qlogin', 'LITERALS')
         if plugin:
             plugin_actions(server, client, who, locked)
         else:
@@ -258,7 +271,7 @@ def exercise(server, client, plugin, operator, ordinary, password, key, record):
     client.expect('/l ' + changed, 'AUTH')
     hold()
     client.expect('disconnect', 'ENDED')
-    time.sleep(1.1)
+    time.sleep(4 if TRANSLATED else 2)
     join(ordinary)
     client.expect('riding', 'OFF')
     if not plugin:
@@ -269,7 +282,7 @@ def exercise(server, client, plugin, operator, ordinary, password, key, record):
     client.expect('/logout', 'LOGOUT')
     client.expect('/log ' + original, 'AUTH')
     client.expect('disconnect', 'ENDED')
-    time.sleep(.8)
+    time.sleep(4 if TRANSLATED else .8)
     join(operator)
     server.send('op ' + operator)
     time.sleep(.8)
@@ -289,6 +302,7 @@ def exercise(server, client, plugin, operator, ordinary, password, key, record):
         if MC == '1.12.2':
             assert sum('CHECKED dispatch only' in line for line in server.history) == 6
         assert not any('QCHECK command marker visible' in line for line in server.history)
+    record['completions'] = 3
     record['mounts'] = 18
     return [original, changed, password, 'QLogin_Test_Marker']
 
@@ -316,7 +330,7 @@ def main(host):
             plugin = host in ('paper', 'leaf')
             markers = exercise(server, client, plugin, operator, ordinary, password, key, record)
             print('Checking private operator reset', flush=True)
-            time.sleep(1.1)
+            time.sleep(4 if TRANSLATED else 1.1)
             client.expect('connect ' + operator, 'SPAWNED', 60)
             time.sleep(1.1)
             client.expect('/login ' + password, 'FACTOR')

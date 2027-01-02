@@ -118,6 +118,11 @@ public final class ModGate {
         return connection == null || connection.session.locked();
     }
 
+    static void commandBlocked(Object key) {
+        Connection connection = key == null ? null : SESSIONS.get(key);
+        if (connection != null) connection.session.commandBlocked();
+    }
+
     public static boolean command(Object key, String line, boolean admin) {
         Connection connection = key == null ? null : SESSIONS.get(key);
         return connection == null || connection.session.command(line, admin);

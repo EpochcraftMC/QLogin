@@ -261,6 +261,11 @@ jobs:
         with:
           name: ${{ (matrix.host == 'paper' || matrix.host == 'leaf') && 'QLogin-Paper' || format('QLogin-{0}-{1}', matrix.host, matrix.mc) }}
           path: build/loopback
+      - if: matrix.host == 'forge' || matrix.host == 'neoforge'
+        uses: actions/cache@v5
+        with:
+          path: .cache/world/
+          key: qlogin-host-${{ matrix.host }}-${{ matrix.mc }}-${{ hashFiles('tests/loopback/hosts.json', 'tests/loopback/legacy-forge.json') }}
       - name: Check the tested JAR in a temporary local-only world
         env:
           QLOGIN_LOOPBACK_EULA: accepted

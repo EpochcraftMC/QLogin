@@ -1,6 +1,9 @@
 package epochcraft.cn.qlogin.mixin;
 
+import epochcraft.cn.qlogin.Gate;
 import epochcraft.cn.qlogin.ModGate;
+import java.util.List;
+import java.util.Locale;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -9,6 +12,24 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Before Brigadier, the dedicated server itself is the local console sender. */
 @Mixin(value=@COMMANDS@.class, remap=false)
 public abstract class LegacyConsole {
+    @Inject(method="@SUGGEST@", at=@At("HEAD"), cancellable=true, remap=false)
+    private void qlogin$suggest(@SENDER@ sender, String raw, @POSITION@ position,
+                                CallbackInfoReturnable<List<String>> result) {
+        if (!Gate.ownsInput(raw)) return;
+        String line = raw.startsWith("/") ? raw.substring(1) : raw;
+        int end = line.indexOf(' ');
+        if (end < 0) return;
+        String name = line.substring(0, end).toLowerCase(Locale.ROOT);
+        String partial = line.substring(end + 1);
+        if (sender instanceof @PLAYER@) {
+            Object connection = ((@PLAYER@) sender).@CONNECTION@;
+            boolean admin = connection instanceof ModGate.Player && ((ModGate.Player) connection).qlogin$admin();
+            result.setReturnValue(ModGate.complete(connection, name, partial, admin));
+        } else if (sender instanceof @SERVER@ && (name.equals("qlogin") || name.equals("loginmod"))) {
+            result.setReturnValue(Gate.consoleCompletions(partial.split(" +", -1)));
+        }
+    }
+
     @Inject(method="@EXECUTE@", at=@At("HEAD"), cancellable=true, remap=false)
     private void qlogin$console(@SENDER@ sender, String raw, CallbackInfoReturnable<Integer> result) {
         if (!(sender instanceof @SERVER@)) return;

@@ -20,7 +20,8 @@ function connect (username) {
     const labels = ['outdated', 'version', 'unsupported', 'protocol', 'translation', 'internal', 'exception',
       'packet', 'decoder', 'registry', 'encoder', 'unexpected', 'configuration', 'disconnect', 'server',
       'connect', 'read timeout', 'invalid', 'forge', 'chat', 'profile', 'auth', 'lobby', 'transfer',
-      'duplicate', 'unknown', 'required', 'whitelist', 'incompatible', 'too many', 'resource']
+      'duplicate', 'unknown', 'required', 'whitelist', 'incompatible', 'too many', 'resource',
+      'illegal', 'malformed', 'flood', 'timeout', 'payload', 'rate', 'encode', 'decode', 'login', 'throttle']
     console.log('KICKED ' + labels.filter(s => summary.includes(s)).join(' '))
   })
   bot.on('end', () => console.log('ENDED'))
@@ -68,8 +69,24 @@ function mount (kind) {
   }
   acquire()
 }
+async function completions (root) {
+  const allowed = root === 'account'
+    ? ['status', 'password', 'totp', 'logout']
+    : ['status', 'doctor', 'reload', 'info', 'lock', 'unregister']
+  try {
+    const list = await bot.tabComplete('/' + root + ' ', false, false, 8500)
+    const labels = list.map(item => typeof item === 'string' ? item : item.match)
+    if (labels.some(label => !allowed.includes(label))) return console.log('EXTRA')
+    if (allowed.some(label => !labels.includes(label))) return console.log('INCOMPLETE')
+    console.log('LITERALS')
+  } catch {
+    console.log('NO_COMPLETIONS')
+  }
+}
+
 input.on('line', line => {
   if (line.startsWith('connect ')) connect(line.slice(8))
+  else if (line === 'tab account' || line === 'tab qlogin') completions(line.slice(4))
   else if (line.startsWith('mount ')) mount(line.slice(6))
   else if (line === 'riding') console.log(riding === null ? 'OFF' : 'ON')
   else if (line === 'exitRide') { if (riding !== null && bot.vehicle) bot.dismount() }

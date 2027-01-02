@@ -431,7 +431,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
             String[] args = line.split(" +", -1);
             String cmd = args[0].toLowerCase(Locale.ROOT);
             if (!authenticated && !allowed(cmd)) {
-                if (replies.size() < 3) say("command.blocked");
+                commandBlocked();
                 return true;
             }
             // Resolve only our own namespace, after the exact pre-login whitelist check.
@@ -449,6 +449,11 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 });
             }
             return true;
+        }
+
+        /** A legacy host may cancel another command before its text reaches the account dispatcher. */
+        void commandBlocked() {
+            if (!inactive() && !authenticated && replies.size() < 3) say("command.blocked");
         }
 
         private boolean banned() throws SQLException {

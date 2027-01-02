@@ -20,7 +20,8 @@
     "Commands": [
       "net/minecraft/unmapped/C_6466407",
       {
-        "executeCommand": "m_9274967"
+        "executeCommand": "m_9274967",
+        "suggestCommands": "m_3901694"
       }
     ],
     "Component": [
@@ -336,7 +337,8 @@
     "Commands": [
       "net/minecraft/class_981",
       {
-        "executeCommand": "method_3310"
+        "executeCommand": "method_3310",
+        "suggestCommands": "method_10746"
       }
     ],
     "Component": [
