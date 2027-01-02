@@ -3,7 +3,7 @@
         for (String label : LABELS) event.registerServerCommand(new AuthCommand(label));
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void command(CommandEvent event) {
         if (blocked(@SENDER@) && !(@COMMAND@ instanceof AuthCommand)) event.setCanceled(true);
     }

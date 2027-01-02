@@ -14,9 +14,11 @@ import java.util.Arrays;
 /** Test-only fixture for an isolated loopback world. Never bundle in a player-facing JAR. */
 public final class WorldCheck extends JavaPlugin {
     private QLoginPaper auth;
+    private ConflictCases conflicts;
 
     @Override public void onEnable() {
         if (!"127.0.0.1".equals(getServer().getIp())) throw new IllegalStateException("Loopback only");
+        conflicts = new ConflictCases(this);
         auth = (QLoginPaper) getServer().getPluginManager().getPlugin("QLoginPaper");
     }
 
@@ -39,6 +41,13 @@ public final class WorldCheck extends JavaPlugin {
             Location pos = p.getLocation();
             ItemStack[] inventory = Arrays.stream(p.getInventory().getContents())
                     .map(item -> item == null ? null : item.clone()).toArray(ItemStack[]::new);
+            if (action.equals("conflict")) {
+                conflicts.check(p, locked);
+                require(pos.distanceSquared(p.getLocation()) == 0.0, "position changed");
+                require(Arrays.equals(inventory, p.getInventory().getContents()), "inventory changed");
+                getLogger().info("QCHECK PASS conflict locked=" + locked);
+                return true;
+            }
             boolean hold = action.equals("hold");
             Entity ride;
             switch (action) {

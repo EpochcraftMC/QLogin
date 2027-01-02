@@ -50,32 +50,32 @@ public final class LoginMod {
         }
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void chat(ServerChatEvent event) {
         if (blocked(@CHAT@)) event.setCanceled(true);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void interact(PlayerInteractEvent event) {
         if (event.isCancelable() && blocked(@ACTOR@)) event.setCanceled(true);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void attack(AttackEntityEvent event) {
         if (blocked(@ACTOR@)) event.setCanceled(true);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void breakBlock(net.minecraftforge.event.world.BlockEvent.BreakEvent event) {
         if (blocked(event.getPlayer())) event.setCanceled(true);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void pickup(net.minecraftforge.event.entity.player.EntityItemPickupEvent event) {
         if (blocked(@ACTOR@)) event.setCanceled(true);
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void damage(net.minecraftforge.event.entity.living.LivingAttackEvent event) {
         if (blocked(event.getEntityLiving())) event.setCanceled(true);
     }

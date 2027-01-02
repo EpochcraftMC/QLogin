@@ -19,7 +19,7 @@
         return 1;
     }
 
-    @SubscribeEvent
+    @SubscribeEvent(priority = @PRIORITY@.LOWEST)
     public void command(CommandEvent event) {
         CommandSource source=event.getParseResults().getContext().getSource();
         if (!blocked(source.func_197022_f())) return;

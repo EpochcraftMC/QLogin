@@ -46,6 +46,10 @@ public final class CheckApi {
                             }
                         }
                         return new MethodVisitor(Opcodes.ASM9) {
+                            @Override public void visitLdcInsn(Object value) {
+                                if (value instanceof Type t && t.getSort() == Type.OBJECT &&
+                                        t.getInternalName().startsWith("org/bukkit/")) types.add(t.getInternalName());
+                            }
                             @Override public void visitMethodInsn(int op,String owner,String name,String d,boolean itf) {
                                 if (owner.startsWith("org/bukkit/")) refs.add(new Ref(owner,name,d));
                             }

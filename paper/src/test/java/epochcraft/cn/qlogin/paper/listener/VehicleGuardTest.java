@@ -23,8 +23,9 @@ class VehicleGuardTest {
     @TempDir Path folder;
     private final List<Player> disconnected = new ArrayList<>();
     private final Map<Player, Gate.Session> sessions = new IdentityHashMap<>();
-    private final VehicleGuard guard = new VehicleGuard(p -> !sessions.containsKey(p) ||
-            sessions.get(p).locked(), disconnected::add);
+    private final java.util.function.Predicate<Player> locked = p -> !sessions.containsKey(p) || sessions.get(p).locked();
+    private final VehicleGuard guard = new VehicleGuard(locked, disconnected::add);
+    private final AccessGuard access = new AccessGuard(null, locked, (p, raw) -> false);
 
     static <T> T proxy(Class<T> type, InvocationHandler handler) {
         return type.cast(Proxy.newProxyInstance(type.getClassLoader(), new Class<?>[]{type}, handler));
@@ -70,15 +71,15 @@ class VehicleGuardTest {
     private void events(Player rider, boolean blocked) {
         Vehicle vehicle = vehicle();
         VehicleEnterEvent entry = new VehicleEnterEvent(vehicle, rider);
-        guard.enter(entry);
+        access.check(entry, locked.test(rider), true);
         assertEquals(blocked, entry.isCancelled());
         EntityMountEvent mount = new EntityMountEvent(rider, vehicle);
-        guard.mount(mount);
+        access.check(mount, locked.test(rider), true);
         assertEquals(blocked, mount.isCancelled());
         entry.setCancelled(true);
         mount.setCancelled(true);
-        guard.enter(entry);
-        guard.mount(mount);
+        access.check(entry, locked.test(rider), true);
+        access.check(mount, locked.test(rider), true);
         assertTrue(entry.isCancelled());
         assertTrue(mount.isCancelled());
     }
@@ -134,7 +135,7 @@ class VehicleGuardTest {
     @Test void nonPlayerMountsRemainIndependent() {
         Vehicle cart = vehicle();
         VehicleEnterEvent event = new VehicleEnterEvent(cart, vehicle());
-        guard.enter(event);
+        access.check(event, false, true);
         assertFalse(event.isCancelled());
         guard.move(new VehicleMoveEvent(cart, null, null));
     }

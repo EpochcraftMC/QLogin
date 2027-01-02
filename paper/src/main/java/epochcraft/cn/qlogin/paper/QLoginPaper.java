@@ -5,6 +5,7 @@ import com.google.gson.JsonObject;
 import epochcraft.cn.qlogin.Gate;
 import epochcraft.cn.qlogin.IdentityResolver;
 import epochcraft.cn.qlogin.api.QLoginApi;
+import epochcraft.cn.qlogin.paper.listener.AccessGuard;
 import epochcraft.cn.qlogin.paper.listener.PlayerListener;
 import epochcraft.cn.qlogin.paper.listener.VehicleGuard;
 import net.md_5.bungee.api.ChatMessageType;
@@ -42,7 +43,7 @@ public final class QLoginPaper extends JavaPlugin {
     @Override public void onEnable() {
         getServer().getPluginManager().registerEvents(new PlayerListener(this), this);
         try {
-            vehicles.register(this);
+            new AccessGuard(this, this::locked, this::dispatch).register(vehicles);
             Path directory = getDataFolder().toPath();
             migrateConfig(directory);
             gate = new Gate(directory);

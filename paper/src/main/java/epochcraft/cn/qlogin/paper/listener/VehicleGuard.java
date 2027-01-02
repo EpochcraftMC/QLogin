@@ -4,7 +4,6 @@ import org.bukkit.Location;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Cancellable;
-import org.bukkit.event.Event;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
@@ -29,20 +28,18 @@ public final class VehicleGuard implements Listener {
         this.disconnect = disconnect;
     }
 
-    public void register(Plugin plugin) {
+    void register(Plugin plugin, AccessGuard access) {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
+        access.protect(VehicleEnterEvent.class, event -> restricted(event.getEntered()));
         // The event moved from Spigot into Bukkit. Transitional APIs expose both classes.
         boolean registered = false;
         for (String name : new String[]{"org.bukkit.event.entity.EntityMountEvent",
                 "org.spigotmc.event.entity.EntityMountEvent"}) {
             try {
-                Class<? extends Event> type = Class.forName(name, false, getClass().getClassLoader())
+                Class<? extends EntityEvent> type = Class.forName(name, false, getClass().getClassLoader())
                         .asSubclass(EntityEvent.class);
                 if (!Cancellable.class.isAssignableFrom(type)) throw new IllegalStateException(name);
-                plugin.getServer().getPluginManager().registerEvent(type, this, EventPriority.HIGHEST,
-                        (listener, event) -> {
-                            if (type.isInstance(event)) mount((EntityEvent) event);
-                        }, plugin, false);
+                access.protect(type, event -> restricted(event.getEntity()));
                 registered = true;
             } catch (ClassNotFoundException absent) {
                 // Only one of the two names is available on most server versions.
@@ -53,15 +50,6 @@ public final class VehicleGuard implements Listener {
 
     private boolean restricted(Entity entity) {
         return entity instanceof Player && locked.test((Player) entity);
-    }
-
-    void mount(EntityEvent event) {
-        if (restricted(event.getEntity())) ((Cancellable) event).setCancelled(true);
-    }
-
-    @EventHandler(priority = EventPriority.HIGHEST)
-    public void enter(VehicleEnterEvent event) {
-        if (restricted(event.getEntered())) event.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
