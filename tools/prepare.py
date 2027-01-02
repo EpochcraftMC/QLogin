@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 from zipfile import ZipFile
 from concurrent.futures import ThreadPoolExecutor
@@ -34,11 +35,27 @@ def resolve(key):
     with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as tmp:
         pending = Path(tmp.name)
     try:
-        subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location', '--retry', '4',
-                        '--max-time', '180', '--output', str(pending), url], check=True)
-        if digest(pending) != sha:
-            raise ValueError(f'Checksum mismatch for {key}')
-        pending.replace(path)
+        forge = 'https://maven.minecraftforge.net/'
+        urls = [url]
+        if url.startswith(forge) and not url.startswith(forge + 'releases/'):
+            # Forge serves the same Maven coordinates on the explicit releases route.
+            # The default route sometimes returns a transient 404 on hosted runners.
+            urls.append(forge + 'releases/' + url[len(forge):])
+        for attempt in range(4 if len(urls) > 1 else 1):
+            if attempt:
+                time.sleep(2 ** attempt)
+            candidate = urls[attempt % len(urls)]
+            result = subprocess.run(['curl', '--fail', '--silent', '--show-error', '--location',
+                                     '--retry', '2' if len(urls) > 1 else '4', '--connect-timeout', '20',
+                                     '--max-time', '180', '--output', str(pending), candidate])
+            if result.returncode == 0:
+                if digest(pending) == sha:
+                    pending.replace(path)
+                    break
+                raise ValueError(f'Checksum mismatch for {key}')
+            print('Dependency unavailable:', key, 'attempt', attempt + 1, flush=True)
+        else:
+            result.check_returncode()
     finally:
         pending.unlink(missing_ok=True)
     return path
