@@ -150,6 +150,15 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 label.equals("qlogin") || label.equals("account");
     }
 
+    /** Include the plugin's own Bukkit namespace when filtering logs and completions. */
+    public static boolean ownsInput(String raw) {
+        int begin = raw.startsWith("/") ? 1 : 0;
+        int end = begin;
+        while (end < raw.length() && !Character.isWhitespace(raw.charAt(end))) end++;
+        String label = raw.substring(begin, end).toLowerCase(Locale.ROOT);
+        return owns(label) || (label.startsWith("qlogin:") && owns(label.substring(7)));
+    }
+
     /** Each live connection has its own state. UUID lookups are never used for enforcement. */
     public final class Session implements AutoCloseable {
         private final UUID id;
@@ -325,15 +334,17 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 if (replies.size() < 3) say("command.blocked");
                 return true;
             }
-            if (!owns(cmd)) return locked();
+            // Resolve only our own namespace, after the exact pre-login whitelist check.
+            final String action = cmd.startsWith("qlogin:") ? cmd.substring(7) : cmd;
+            if (!owns(action)) return locked() || ownsInput(raw);
             if (line.length() > 1024 || line.indexOf('\n') >= 0 || line.indexOf('\r') >= 0) return true;
-            if (cmd.equals("logout")) {
+            if (action.equals("logout")) {
                 logout();
                 say("logout.success");
                 say("login.registered");
             } else if (pending == null && busy.compareAndSet(false, true)) {
                 enqueue(() -> {
-                    try { if (pending == null) execute(cmd, args, admin); }
+                    try { if (pending == null) execute(action, args, admin); }
                     finally { busy.set(false); }
                 });
             }
@@ -603,7 +614,10 @@ public final class Gate implements QLoginApi, AutoCloseable {
         if (args.length >= 2 && (args[1].equalsIgnoreCase("reset") || args[1].equalsIgnoreCase("resetpassword"))) {
             return resetPassword(operator, args, console);
         }
-        if (args.length < 3) return config.text("admin.help");
+        // Never echo an arbitrary positional argument or look up a target for a denied action.
+        if (args.length != 3 || !args[2].matches("[A-Za-z0-9_.-]{1,32}") ||
+                !(args[1].equals("info") || args[1].equals("lock") || args[1].equals("unregister")
+                        || (console && args[1].equals("clear2fa")))) return config.text("admin.help");
         UUID target = db.find(args[2]);
         if (target == null) return config.text("admin.unregister_not_found", args[2]);
         if (args[1].equals("info") && args.length == 3) return db.info(target);

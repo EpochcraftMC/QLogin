@@ -86,6 +86,17 @@ class PasswordResetTest {
         assertFalse(session.locked());
     }
 
+    @Test void deniedAndMalformedAdminRequestsDoNotDiscloseUnexpectedArguments() throws Exception {
+        for (String command : new String[]{"unknown sensitive-dummy", "clear2fa sensitive-dummy extra",
+                "info sensitive-dummy extra", "resetpassword Alex sensitive-dummy", "reset Alex sensitive-dummy"}) {
+            assertFalse(console(command).contains("sensitive-dummy"));
+            execute("/qlogin:loginmod " + command);
+            assertFalse(output.toString().contains("sensitive-dummy"));
+        }
+        assertFalse(Files.exists(dir.resolve(PasswordReset.REQUEST)));
+        assertFalse(session.locked());
+    }
+
     @Test void onlyTheMatchingAccountCanConsumeOnce() throws Exception {
         String old = begin();
         assertTrue(console("reset Other").startsWith("Reset refused"));

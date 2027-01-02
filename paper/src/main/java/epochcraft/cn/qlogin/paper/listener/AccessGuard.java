@@ -24,7 +24,6 @@ import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 import java.util.WeakHashMap;
 import java.util.function.BiPredicate;
@@ -144,10 +143,10 @@ public final class AccessGuard {
                 String raw = command.getMessage();
                 if (!action.isCancelled()) {
                     if (dispatch.test(command.getPlayer(), raw)) blocked = true;
-                } else {
-                    String label = raw.split(" ", 2)[0].toLowerCase(Locale.ROOT);
-                    if (Gate.owns(label.startsWith("/") ? label.substring(1) : label)) blocked = true;
-                }
+                } else if (Gate.ownsInput(raw)) blocked = true;
+            } else if (Gate.ownsInput(command.getMessage())) {
+                // A later plugin may have rewritten an unrelated command. Never dispatch it here.
+                blocked = true;
             }
             if (blocked) command.setMessage("/qlogin:blocked");
         }

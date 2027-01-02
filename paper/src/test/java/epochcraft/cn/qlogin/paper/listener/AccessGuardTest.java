@@ -51,6 +51,29 @@ class AccessGuardTest {
         assertEquals(1, calls.get());
     }
 
+    @Test void laterAuditListenersSeeNoPrivateArgumentsForCancelledOrRewrittenCommands() {
+        for (String raw : Arrays.asList("/qlogin:loginmod reset Alex dummy-value", "/QLoGiN:account password dummy-value",
+                "/qlogin resetpassword Alex dummy-value", "/account email bind dummy-value", "/l dummy-value")) {
+            PlayerCommandPreprocessEvent event = new PlayerCommandPreprocessEvent(player, raw, Collections.emptySet());
+            event.setCancelled(true);
+            guard.check(event, false, true);
+            assertEquals("/qlogin:blocked", event.getMessage());
+            event.setCancelled(false);
+            event.setMessage(raw);
+            guard.check(event, false, false);
+            assertTrue(event.isCancelled());
+            assertEquals("/qlogin:blocked", event.getMessage());
+        }
+        assertEquals(0, calls.get());
+        PlayerCommandPreprocessEvent changed = new PlayerCommandPreprocessEvent(player, "/help", Collections.emptySet());
+        guard.check(changed, false, true);
+        changed.setMessage("/qlogin:account password dummy-value");
+        guard.check(changed, false, false);
+        assertTrue(changed.isCancelled());
+        assertEquals("/qlogin:blocked", changed.getMessage());
+        assertEquals(1, calls.get());
+    }
+
     @Test void lockedCompletionsAreEmptyEvenAfterAnInterveningProvider() {
         TabCompleteEvent tab = new TabCompleteEvent(player, "/account ", new ArrayList<>(Arrays.asList("private")));
         guard.check(tab, true, true);
