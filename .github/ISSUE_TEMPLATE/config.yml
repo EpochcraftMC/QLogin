@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Report a security issue privately
+    url: https://github.com/EpochcraftMC/QLogin/security/advisories/new
+    about: Report authentication or data exposure concerns privately. Exclude secrets and player data.
   - name: Download QLogin
     url: https://github.com/EpochcraftMC/QLogin/releases/latest
     about: Find the server packages and compatibility table for the latest release.
