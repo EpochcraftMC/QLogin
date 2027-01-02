@@ -258,8 +258,13 @@ jobs:
 
   bundle:
     name: Verify and assemble tested server packages
-    needs: [plan, core, paper, mod]
-    if: needs.plan.outputs.assemble == 'true'
+    needs: [plan, core, paper, mod, worlds]
+    if: >-
+      !cancelled() && needs.plan.outputs.assemble == 'true' &&
+      needs.plan.result == 'success' && needs.core.result == 'success' &&
+      needs.paper.result == 'success' && needs.mod.result == 'success' &&
+      (needs.worlds.result == 'success' || (needs.worlds.result == 'skipped' &&
+      !contains(github.event.head_commit.message, '[worlds]')))
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
@@ -275,8 +280,15 @@ jobs:
         with:
           name: QLogin-Paper
           path: paper/target
+      - if: needs.worlds.result == 'success'
+        uses: actions/download-artifact@v5
+        with:
+          pattern: world-*
+          path: build/observations
+          merge-multiple: true
       - name: Compare SHA-256 with each tested JAR and generate the matrix
         env:
+          WORLD_CHECKS: ${{ needs.worlds.result }}
           MATRIX: ${{ needs.plan.outputs.matrix }}
           PAPER_SHA: ${{ needs.paper.outputs.sha }}
           API_MEMBERS: ${{ needs.paper.outputs.members }}

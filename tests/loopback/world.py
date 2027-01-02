@@ -247,7 +247,8 @@ def main(host):
         raise ValueError('Unexpected test host')
     jar, = (ROOT / 'build/loopback').glob('*.jar')
     record = dict(minecraft=MC, host=host, java=21, client='Mineflayer ' + MC,
-                  file=jar.name, sha256=digest(jar), passed=[], run=os.environ['GITHUB_RUN_ID'])
+                  file=jar.name, sha256=digest(jar), passed=[], run=os.environ['GITHUB_RUN_ID'],
+                  commit=os.environ['GITHUB_SHA'])
     with tempfile.TemporaryDirectory(prefix='qlogin-') as temp:
         folder = Path(temp)
         operator = 'QTest' + secrets.token_hex(3)

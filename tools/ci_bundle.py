@@ -12,6 +12,7 @@ from zipfile import ZipFile
 from build import INDEX, RELEASE, ROOT, java_level
 from bundle import selected
 from prepare import digest
+from world_manifest import HEADERS, verified_worlds
 
 PARTS = ROOT / 'build/parts'
 CANDIDATE = ROOT / 'build/candidate'
@@ -106,6 +107,15 @@ def assemble():
         uploads.append([name, tag, loader, game, 'server', dependency, mapping, checked])
     if len(hashes) != len(expected) + 1 or len(runtime) != len(hashes) + 4:
         raise ValueError('Incomplete verification manifest')
+    tested, checks = verified_worlds(hashes, paper, run)
+    for row in matrix:
+        row[12] = tested.get(row[6], 'not tested')
+    write_table('server-checks.csv', HEADERS, checks)
+    metadata = dict(version=RELEASE, commit=os.environ['GITHUB_SHA'], ci_run=run, coverage=suffix,
+                    packages=len(hashes), runtime_checks=len(runtime), upgrade_checks=len(upgrade),
+                    paper_apis=len(api), paper_api_members=members, world_checks=len(checks),
+                    packages_with_world_checks=len(tested))
+    (CANDIDATE / 'BUILD-INFO.json').write_text(json.dumps(metadata, indent=2) + '\n')
     write_table('paper-api.csv', ['minecraft','api_check','members','spigot_api','api_sha256','artifact_url',
                 'plugin_sha256','ci_run'], [[version,'pass',members,url.split('/')[-1],sha,url,os.environ['PAPER_SHA'],run]
                                           for version,(url,sha) in api.items()])
@@ -129,7 +139,7 @@ def assemble():
         name = doc.relative_to(ROOT)
         (PAYLOAD / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(doc, PAYLOAD / name)
-    for name in ['paper-api.csv','runtime-checks.csv','support-matrix.csv','upgrade-checks.csv']:
+    for name in ['paper-api.csv','runtime-checks.csv','support-matrix.csv','upgrade-checks.csv','server-checks.csv']:
         shutil.copy2(CANDIDATE / name, PAYLOAD / 'docs' / name)
     seven = shutil.which('7z') or shutil.which('7zz')
     if not seven:
