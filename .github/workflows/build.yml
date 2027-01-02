@@ -40,6 +40,8 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
+      - name: Verify offline BeaconAuth export and identity checks
+        run: python3 tests/export_beacon_test.py
       - name: Test the shared authentication library
         env:
           JAVA8_HOME: ${{ steps.java8.outputs.path }}

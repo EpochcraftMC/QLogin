@@ -36,6 +36,8 @@ interface MigrationSource {
     static MigrationSource select(String source) throws IOException {
         switch (source) {
             case "csv": return new Csv();
+            case "mixauth-export": return new Csv(Export.MIXAUTH);
+            case "beaconauth-export": return new Csv(Export.BEACON);
             case "authme": return new AuthMe(Mapping.EXPLICIT);
             case "authme-offline": return new AuthMe(Mapping.OFFLINE_IF_MISSING);
             default:
@@ -44,12 +46,61 @@ interface MigrationSource {
         }
     }
 
+    enum Export { GENERIC, MIXAUTH, BEACON }
+
     final class Csv implements MigrationSource {
         private static final int LINE_LIMIT = 512;
+        private final Export export;
+        Csv() { this(Export.GENERIC); }
+        Csv(Export export) { this.export = export; }
         @Override public Format format() { return Format.QLOGIN_CSV; }
         @Override public Mapping identity() { return Mapping.EXPLICIT; }
-        @Override public String file() { return "accounts.csv"; }
-        @Override public boolean supports(String hash) { return Accounts.supportedHash(hash); }
+        @Override public String file() {
+            if (export == Export.MIXAUTH) return "mixauth.csv";
+            return export == Export.BEACON ? "beaconauth.csv" : "accounts.csv";
+        }
+        @Override public boolean supports(String hash) {
+            if (export == Export.MIXAUTH) return hash != null && hash.startsWith("$2a$12$") && Accounts.supportedHash(hash);
+            if (export == Export.BEACON) return ArgonPassword.valid(hash, ArgonPassword.LOONG);
+            return Accounts.supportedHash(hash);
+        }
+
+        private String header() {
+            if (export == Export.MIXAUTH)
+                return "\"uuid\",\"username\",\"login_mode\",\"blocked\",\"aliased\",\"password_hash\"";
+            return export == Export.BEACON ? "uuid,username,login_key,password_hash" : "uuid,username,password_hash";
+        }
+
+        private void record(Sink sink, int line, String value) throws IOException {
+            // Only the last BeaconAuth field is quoted and may include commas (PHC parameters).
+            String[] fields = value.split(",", export == Export.BEACON ? 4 : -1);
+            if (export == Export.GENERIC && fields.length == 3) {
+                sink.add(line, fields[0], fields[1], fields[2], false, false);
+            } else if (export == Export.MIXAUTH && fields.length == 6) {
+                // H2 CSVWRITE quotes TEXT. These fields cannot legally contain commas or escapes.
+                for (int i = 0; i < fields.length; i++) {
+                    String item = fields[i];
+                    if (item.length() < 2 || item.charAt(0) != '"' || item.charAt(item.length()-1) != '"') {
+                        sink.add(line, null, null, null, false, true);
+                        return;
+                    }
+                    fields[i] = item.substring(1, item.length()-1);
+                }
+                boolean review = !"OFFLINE".equals(fields[2]) || !"0".equals(fields[3]) || !"0".equals(fields[4]);
+                offline(sink, line, fields, review);
+            } else if (export == Export.BEACON && fields.length == 4) {
+                String encoded = fields[3];
+                boolean quoted = encoded.length() >= 2 && encoded.charAt(0) == '"'
+                        && encoded.charAt(encoded.length() - 1) == '"';
+                fields[3] = quoted ? encoded.substring(1, encoded.length() - 1) : null;
+                offline(sink, line, fields, !quoted || !fields[1].toLowerCase(Locale.ROOT).equals(fields[2]));
+            } else sink.add(line, null, null, null, false, true);
+        }
+
+        private static void offline(Sink sink, int line, String[] fields, boolean review) throws IOException {
+            review |= !fields[1].matches("[A-Za-z0-9_]{1,16}") || !OfflineNames.id(fields[1]).equalsIgnoreCase(fields[0]);
+            sink.add(line, fields[0], fields[1], fields[fields.length - 1], false, review);
+        }
 
         @Override public void read(Path file, Sink sink) throws IOException {
             try (BufferedReader in = new BufferedReader(new InputStreamReader(
@@ -66,12 +117,11 @@ interface MigrationSource {
                     int n = row.length();
                     if (ch == '\n' && n > 0 && row.charAt(n - 1) == '\r') row.setLength(n - 1);
                     if (line == 1) {
-                        if (!row.toString().equals("uuid,username,password_hash"))
+                        if (!row.toString().equals(header()))
                             throw new IOException("Invalid CSV header");
                     } else if (row.length() != 0) {
-                        String[] fields = row.toString().split(",", -1);
-                        if (fields.length != 3 || n > LINE_LIMIT) sink.add(line, null, null, null, false, true);
-                        else sink.add(line, fields[0], fields[1], fields[2], false, false);
+                        if (n > LINE_LIMIT) sink.add(line, null, null, null, false, true);
+                        else record(sink, line, row.toString());
                     }
                     if (ch < 0) break;
                     line++;

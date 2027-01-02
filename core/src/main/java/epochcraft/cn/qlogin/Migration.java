@@ -93,7 +93,7 @@ final class Migration {
             plan.insert(accounts);
             db.commit();
             finished = true;
-        } catch (SQLException | RuntimeException failure) {
+        } catch (IOException | SQLException | RuntimeException failure) {
             // Never let setAutoCommit(true) implicitly commit after a failed rollback.
             try {
                 db.rollback();

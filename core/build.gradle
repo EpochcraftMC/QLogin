@@ -13,7 +13,13 @@ repositories {
     mavenCentral()
 }
 
+// The H2 tool is only used to check our SQL export against a synthetic in-memory schema.
+configurations {
+    h2Fixture { canBeConsumed = false }
+}
+
 dependencies {
+    h2Fixture 'com.h2database:h2:2.4.240'
     implementation 'org.bouncycastle:bcprov-jdk18on:1.87'
     implementation 'at.favre.lib:bcrypt:0.10.2'
     implementation 'com.google.code.gson:gson:2.15.0'
@@ -48,6 +54,11 @@ def testJava = providers.gradleProperty('testJava').map { it.toInteger() }
 
 test {
     useJUnitPlatform()
+    if (testJava.getOrElse(JavaVersion.current().majorVersion.toInteger()) >= 17) {
+        classpath += configurations.h2Fixture
+        inputs.file(rootProject.file('tools/export-mixauth.sql'))
+        systemProperty 'qlogin.mixauth.sql', rootProject.file('tools/export-mixauth.sql').absolutePath
+    }
     if (testJava.isPresent()) {
         javaLauncher = javaToolchains.launcherFor {
             languageVersion = JavaLanguageVersion.of(testJava.get())

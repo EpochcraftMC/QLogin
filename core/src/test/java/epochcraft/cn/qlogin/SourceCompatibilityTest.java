@@ -5,6 +5,8 @@ import com.password4j.Argon2Function;
 import com.password4j.types.Argon2;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.api.condition.EnabledForJreRange;
+import org.junit.jupiter.api.condition.JRE;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -14,6 +16,7 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -65,6 +68,9 @@ class SourceCompatibilityTest {
         if (source.companion() != null) Files.write(folder.resolve(source.companion()),
                 Arrays.asList("uuid,username", ID + ",Alex"), StandardCharsets.UTF_8);
         switch (mode) {
+            case "mixauth-export": case "beaconauth-export":
+                Files.write(copy, Arrays.asList(exportHeader(mode), exportRow(mode, "Alex")), StandardCharsets.UTF_8);
+                break;
             case "openlogin-offline":
                 sql(copy, "CREATE TABLE openlogin(name TEXT,realname TEXT,password TEXT,address TEXT,lastlogin INTEGER,regdate INTEGER)",
                         "INSERT INTO openlogin VALUES('alex','Alex','" + COST10 + "','192.0.2.57',10,10)");
@@ -115,7 +121,7 @@ class SourceCompatibilityTest {
 
     @ParameterizedTest
     @ValueSource(strings={"simpleauth-offline","openlogin-offline","librelogin","libreloginnext","authcore",
-            "easyauth","directauth-offline","loongauth"})
+            "easyauth","directauth-offline","loongauth","mixauth-export","beaconauth-export"})
     void verifiesOriginalPasswordAndPreservesExactIdentityWithoutTransferringSessions(String mode) throws Exception {
         Path input = fixture(mode);
         byte[] original = Files.readAllBytes(input);
@@ -158,7 +164,7 @@ class SourceCompatibilityTest {
     private void blocked(Accounts db, String mode) throws Exception {
         String report = db.migrate(false, mode);
         assertTrue(report.contains("apply=blocked"), report);
-        assertFalse(report.contains("private-marker") || report.contains("$2") || report.contains("192.0.2.57")
+        assertFalse(report.contains("private-marker") || report.contains("$2") || report.contains("$argon2") || report.contains("192.0.2.57")
                 || report.contains("Alex") || report.contains(ID.toString()));
         assertTrue(db.migrate(true, mode).startsWith("No changes"));
         assertFalse(db.exists(ID));
@@ -251,6 +257,79 @@ class SourceCompatibilityTest {
             blocked(db, "loongauth");
             sql(file, "PRAGMA application_id=0");
             assertThrows(IOException.class, () -> db.migrate(false, "loongauth"));
+        }
+    }
+
+    private static String exportHeader(String mode) {
+        return "mixauth-export".equals(mode)
+                ? "\"uuid\",\"username\",\"login_mode\",\"blocked\",\"aliased\",\"password_hash\""
+                : "uuid,username,login_key,password_hash";
+    }
+
+    private static String exportRow(String mode, String player) {
+        String uuid = OfflineNames.id(player);
+        if ("mixauth-export".equals(mode))
+            return "\"" + uuid + "\",\"" + player + "\",\"OFFLINE\",\"0\",\"0\",\"" + COST12 + "\"";
+        return uuid + "," + player + "," + player.toLowerCase(Locale.ROOT) + ",\"" + argon(19456,2,32) + "\"";
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings={"mixauth-export","beaconauth-export"})
+    void exportsRequireAnExactUnchangedBatchAndRollBackTheSecondInsert(String mode) throws Exception {
+        Path file = fixture(mode);
+        String header = exportHeader(mode), a = exportRow(mode,"Alex"), b = exportRow(mode,"Steve");
+        try (Accounts db = new Accounts(dir)) {
+            for (String wrong : new String[]{b.replace(OfflineNames.id("Steve"),UUID.randomUUID().toString()),
+                    b.replace("Steve","steve"), b + ",private-marker", a, exportRow(mode, "ALEX"),
+                    b.replace("OFFLINE","ONLINE").replace(",steve,",",different,"),
+                    b.replace("$2a$12$","$2a$10$").replace("m=19456","m=16384")}) {
+                Files.write(file, Arrays.asList(header,a,wrong));
+                blocked(db,mode);
+            }
+            Files.write(file, Arrays.asList(header,a));
+            assertTrue(db.migrate(false,mode).contains("eligible=1"));
+            Files.write(file, Arrays.asList(header,a,b));
+            assertTrue(db.migrate(true,mode).startsWith("No changes"));
+            sql(dir.resolve("players.db"), "CREATE TRIGGER stop_import BEFORE INSERT ON players WHEN new.username='Steve' "
+                    + "BEGIN SELECT RAISE(ABORT, 'fixture'); END");
+            assertTrue(db.migrate(false,mode).contains("eligible=2"));
+            assertThrows(SQLException.class, () -> db.migrate(true,mode));
+            assertFalse(db.hasName("Alex"));
+            assertFalse(db.hasName("Steve"));
+        }
+    }
+
+    @Test @EnabledForJreRange(min=JRE.JAVA_17)
+    void mixAuthH2ToolQuotesFieldsAndNeverFiltersUnresolvedRows() throws Exception {
+        Path output = Files.createDirectory(dir.resolve("import")).resolve("mixauth.csv");
+        Path script = Paths.get(System.getProperty("qlogin.mixauth.sql"));
+        String sql = new String(Files.readAllBytes(script), StandardCharsets.UTF_8)
+                .replace("'mixauth.csv'", "'" + output.toAbsolutePath().toString().replace("'","''") + "'");
+        Class.forName("org.h2.Driver");
+        try (Connection db = DriverManager.getConnection("jdbc:h2:mem:");
+             Statement st = db.createStatement(); Accounts target = new Accounts(dir)) {
+            st.execute("CREATE TABLE offline_users(player_uuid VARCHAR PRIMARY KEY, password_hash VARCHAR NOT NULL)");
+            st.execute("CREATE TABLE known_players(player_uuid VARCHAR PRIMARY KEY, username VARCHAR_IGNORECASE, login_mode VARCHAR)");
+            st.execute("CREATE TABLE offline_login_blocks(player_uuid VARCHAR PRIMARY KEY)");
+            st.execute("CREATE TABLE offline_client_aliases(canonical_offline_uuid VARCHAR,client_uuid VARCHAR)");
+            st.execute("INSERT INTO offline_users VALUES('" + ID + "','" + COST12 + "')");
+            for (String change : new String[]{"INSERT INTO offline_login_blocks VALUES('" + ID + "')",
+                    "INSERT INTO known_players VALUES('" + ID + "','Alex','OFFLINE')",
+                    "DELETE FROM offline_login_blocks; INSERT INTO offline_client_aliases VALUES('" + ID + "','other')",
+                    "UPDATE offline_client_aliases SET client_uuid='" + ID + "',canonical_offline_uuid='other'",
+                    "DELETE FROM offline_client_aliases; UPDATE known_players SET login_mode='ONLINE'"}) {
+                st.execute(change);
+                st.execute(sql);
+                blocked(target, "mixauth-export");
+                Files.delete(output);
+            }
+            st.execute("UPDATE known_players SET login_mode='OFFLINE'");
+            st.execute(sql);
+            assertEquals(Arrays.asList(exportHeader("mixauth-export"), exportRow("mixauth-export","Alex")),
+                    Files.readAllLines(output));
+            assertTrue(target.migrate(false,"mixauth-export").contains("eligible=1"));
+            assertTrue(target.migrate(true,"mixauth-export").startsWith("Imported"));
+            assertTrue(target.verify(ID,PASS));
         }
     }
 
