@@ -59,7 +59,7 @@ Both settings are required. Start with the two auto-login switches off so that y
 
 A local password login or registration must finish all required factors. After an explicit transport timeout, the server keeps a single in-memory opportunity for the same verified online Java or directly verified Floodgate identity, UUID, exact name and unchanged peer address. A new connection and identity check are required. Shared IP, Geyser detection and ordinary offline UUIDs confer no access. Floodgate link changes invalidate the match. TOTP is requested again, with a fresh code, before the window and login timer expire. A recovered login never renews its own opportunity.
 
-Normal quit, logout, concurrent connections, administrative lock, password or factor changes, reset, reload, restart and failed identity checks prevent reuse. No recovery record is written to disk. Paper needs a reliable timed-out quit reason. The modern mod adapter needs a matching socket and Netty read timeout. Old Forge through 1.16.5, Spigot without a reason, local or unrecognized addresses, and unsupported transports fall back to the normal login policy. Expect the password prompt whenever the host cannot establish the required facts.
+Normal quit, logout, concurrent connections, administrative lock, password or factor changes, reset, reload, restart and failed identity checks prevent reuse. A connection whose eligibility has been revoked cannot issue another grant, even after signing in again on that connection. Start a fresh connection and complete all factors to become eligible again. No recovery record is written to disk. Paper needs a reliable timed-out quit reason. The modern mod adapter needs a matching socket and Netty read timeout. Old Forge through 1.16.5, Spigot without a reason, local or unrecognized addresses, and unsupported transports fall back to the normal login policy. Expect the password prompt whenever the host cannot establish the required facts.
 
 ## Authenticator
 
@@ -91,7 +91,7 @@ Use `/qlogin` in game after signing in, or `qlogin` from the console. The old `l
 | --- | --- |
 | `status` | Show authenticated and connected counts. |
 | `doctor` | Read-only check of database access, key and active policy. Verify forwarding separately on the host. |
-| `reload` | Reload settings and translations. |
+| `reload` | Reload settings and translations. A successful reload clears pending enrollment, email challenges, reset requests, migration previews and timeout recovery state. Bound factors remain in place. |
 | `info <player>` | Show account dates, UUID and whether factors exist. |
 | `lock <player>` | Require a fresh login on all active connections of this account. |
 | `reset <player>` | Console only. Start or confirm a five-minute local reset. The old password argument is refused. |

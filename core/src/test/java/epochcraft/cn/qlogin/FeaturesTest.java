@@ -16,6 +16,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
@@ -177,6 +179,66 @@ class FeaturesTest {
             assertFalse(session.complete("account", new String[]{"email",""}, false).contains("unbind"));
             assertFalse(messages.toString().contains(address));
             assertFalse(messages.toString().contains(code));
+        }
+    }
+
+    @Test void aReloadDiscardsOutstandingEnrollmentButKeepsTheSignedInAccount() throws Exception {
+        settings("{\"email_enabled\":true,\"smtp_host\":\"smtp.example.org\",\"smtp_username\":\"test\"," +
+                "\"smtp_from\":\"noreply@example.org\",\"email_cooldown_seconds\":1}");
+        try (Gate gate = start()) {
+            command(gate, "reg example-pass example-pass");
+            command(gate, "account totp setup example-pass");
+            command(gate, "account email bind " + address + " example-pass");
+            String code = receive(gate);
+            String[] totp = {"totp", ""}, mail = {"email", ""};
+            assertTrue(session.complete("account", totp, false).contains("confirm"));
+            assertTrue(session.complete("account", mail, false).contains("verify"));
+            assertEquals("Configuration reloaded", console(gate, "reload"));
+            assertFalse(session.locked());
+            assertFalse(session.complete("account", totp, false).contains("confirm"));
+            assertFalse(session.complete("account", mail, false).contains("verify"));
+            command(gate, "account email verify " + code);
+            assertFalse(session.complete("account", mail, false).contains("unbind"));
+            command(gate, "account totp setup example-pass");
+            assertTrue(session.complete("account", totp, false).contains("confirm"));
+        }
+    }
+
+    @Test void logoutDuringEnrollmentSuppressesLateSetupAndKeepsThePlayerLocked() throws Exception {
+        CountDownLatch entered = new CountDownLatch(1), resume = new CountDownLatch(1);
+        AtomicBoolean pause = new AtomicBoolean();
+        Thread host = Thread.currentThread();
+        try (Gate gate = new Gate(directory, () -> {
+            if (Thread.currentThread() != host && pause.compareAndSet(true, false)) {
+                entered.countDown();
+                try {
+                    if (!resume.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("No host response");
+                } catch (InterruptedException error) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException(error);
+                }
+            }
+            return clock.get();
+        })) {
+            session = gate.connect(id, "Alex", ip);
+            drain(gate);
+            command(gate, "reg example-pass example-pass");
+            messages.clear();
+            pause.set(true);
+            try {
+                assertTrue(session.command("account totp setup example-pass", false));
+                assertTrue(entered.await(10, TimeUnit.SECONDS));
+                assertTrue(session.command("account logout", false));
+                assertTrue(session.locked());
+            } finally {
+                resume.countDown();
+            }
+            drain(gate);
+            assertEquals(2, messages.size(), "Only the logout and sign-in prompt should be delivered");
+            assertTrue(session.locked());
+            command(gate, "login example-pass");
+            assertFalse(session.locked());
+            assertFalse(session.complete("account", new String[]{"totp",""}, false).contains("confirm"));
         }
     }
 

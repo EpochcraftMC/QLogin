@@ -159,9 +159,11 @@ class ReconnectWindowTest {
             registered(gate, online()).closeAfterTimeout();
             Gate.Session next = gate.connect(id, "Alex", IP, Identity.ONLINE_MODE, online());
             gate.console("status").get();
+            output.clear();
             time.set(TimeUnit.MINUTES.toNanos(2));
             flush(gate, next);
             assertTrue(next.locked());
+            assertFalse(output.toString().toLowerCase(java.util.Locale.ROOT).contains("login successful"));
             assertEquals(1, logins.size());
         }
     }

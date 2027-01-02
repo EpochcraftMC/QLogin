@@ -218,6 +218,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         private final Queue<String> replies = new ArrayBlockingQueue<>(24);
         private volatile long start = nanoTime.getAsLong();
         private volatile boolean authenticated;
+        private volatile long loginEpoch;
         private volatile boolean disconnected;
         private volatile String kick;
         private volatile String hint;
@@ -305,6 +306,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         }
 
         private synchronized void logout() {
+            loginEpoch++;
             revokeReconnect(id);
             authenticated = false;
             grant = null;
@@ -348,6 +350,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 mayIssue = event.getMethod() == Method.PASSWORD || event.getMethod() == Method.REGISTRATION;
                 authenticated = true;
                 hint = null;
+                say(event.getMethod() == Method.REGISTRATION ? "register.success" : "login.success", name);
                 return event;
             }
         }
@@ -423,6 +426,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         /** True consumes or blocks the command. Only false may continue through host dispatch. */
         public boolean command(String raw, boolean admin) {
             if (inactive()) return true;
+            long epoch = loginEpoch;
             String line = raw.startsWith("/") ? raw.substring(1) : raw;
             String[] args = line.split(" +", -1);
             String cmd = args[0].toLowerCase(Locale.ROOT);
@@ -440,7 +444,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 say("login.registered");
             } else if (pending == null && busy.compareAndSet(false, true)) {
                 enqueue(() -> {
-                    try { if (pending == null) execute(action, args, admin); }
+                    try { if (pending == null && loginEpoch == epoch) execute(action, args, admin); }
                     finally { busy.set(false); }
                 });
             }
@@ -533,12 +537,13 @@ public final class Gate implements QLoginApi, AutoCloseable {
             if (method != Method.REGISTRATION && localAccount) db.success(id, name, ip);
             throttle.success(id);
             resetSecrets();
-            say(method == Method.REGISTRATION ? "register.success" : "login.success", name);
             pending = new LoginEvent(id, name, method, secondFactor);
         }
 
         private boolean confirmPassword(String password) throws SQLException {
-            if (db.verify(id, password)) return true;
+            boolean confirmed = db.verify(id, password);
+            if (locked()) return false;
+            if (confirmed) return true;
             fail();
             return false;
         }
@@ -576,6 +581,21 @@ public final class Gate implements QLoginApi, AutoCloseable {
             }
         }
 
+        // Never hold a host-tick lock across password verification, random generation or network I/O.
+        private synchronized void offerSetup(AccountCommand command, String key, long until) {
+            if (locked()) return;
+            setupUntil = until;
+            setupKey = key;
+            hint(command);
+            say("totp.setup", key);
+        }
+
+        private synchronized void discardChallenges() {
+            if (setupKey != null || challenge != null) replies.clear();
+            setupKey = null;
+            challenge = null;
+        }
+
         private void account(AccountCommand command) throws SQLException {
             if (command.action == AccountCommand.Action.HELP) {
                 if (!localAccount) say("login.unregistered");
@@ -602,10 +622,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
                     if (!config.totp_enrollment) break;
                     if (db.factor(id, "totp") != null) say("totp.exists");
                     else if (confirmPassword(first)) {
-                        setupKey = Totp.generate();
-                        setupUntil = nanoTime.getAsLong() + TimeUnit.MINUTES.toNanos(5);
-                        hint(command);
-                        say("totp.setup", setupKey);
+                        offerSetup(command, Totp.generate(), nanoTime.getAsLong() + TimeUnit.MINUTES.toNanos(5));
                     }
                     return;
                 case TOTP_CONFIRM:
@@ -691,7 +708,10 @@ public final class Gate implements QLoginApi, AutoCloseable {
                 return;
             }
             Challenge next = new Challenge(address, recovery, now, settings.email_code_seconds);
-            challenge = next;
+            synchronized (this) {
+                if (inactive() || authenticated == recovery) return;
+                challenge = next;
+            }
             String body = settings.text(recovery ? "email.recovery_body" : "email.bind_body",
                     next.code, settings.email_code_seconds);
             try {
@@ -699,7 +719,8 @@ public final class Gate implements QLoginApi, AutoCloseable {
                     if (inactive() || challenge != next) return;
                     try {
                         mailer.send(settings, address, body);
-                        if (challenge == next) {
+                        synchronized (this) {
+                            if (inactive() || challenge != next || nanoTime.getAsLong() - next.until >= 0) return;
                             next.sent = true;
                             say(recovery ? "email.sent" : "email.confirm");
                         }
@@ -748,6 +769,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
                     config = next;
                     clearReconnect();
                 }
+                for (Session session : sessions) session.discardChallenges();
                 reset.close();
                 db.discardPreview();
                 return config.text("admin.reload");
