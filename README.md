@@ -1,20 +1,24 @@
-# QLogin 1.2.0
+# QLogin 1.2.1 candidate
 
-[Download server builds](https://github.com/EpochcraftMC/QLogin/releases) · [Configuration](core/src/main/resources/qlogin/CONFIG.md) · [Developer API](docs/api.md) · [Report an issue](https://github.com/EpochcraftMC/QLogin/issues/new/choose)
+[Published builds](https://github.com/EpochcraftMC/QLogin/releases) · [Configuration](core/src/main/resources/qlogin/CONFIG.md) · [Developer API](docs/api.md) · [Report an issue](https://github.com/EpochcraftMC/QLogin/issues/new/choose)
 
 Server-side sign-in for Fabric, Quilt, Forge, NeoForge and Paper. Players use the standard Minecraft title and action bar. They do not need a client mod.
 
+**Unreleased.** This branch is for testing the 1.2.1 candidate. For the published 1.2.0 build use [its original guides and checksums](https://github.com/EpochcraftMC/QLogin/tree/1.2.0/docs). Keep a stopped backup of the database and its matching key.
+
 ## Documentation
 
-[English guides](docs/README.md) · [简体中文教程](docs/zh-CN/README.md)
+[English guides](docs/README.md) · [简体中文教程](docs/zh-CN/README.md) · [中文验收指南](docs/zh-CN/verification.md)
 
 | Start with | What you will find |
 | --- | --- |
+| [Upgrade from 1.2.0](docs/upgrade-1.2.1.md) · [中文升级指南](docs/zh-CN/upgrade-1.2.1.md) | Rehearse the update and restore the previous JAR, database, key and settings. |
 | [Install or upgrade](docs/installation.md) | Pick one server file, back up accounts and verify the first sign-in. |
 | [Player guide](docs/players.md) | Register, log in, change a password, link email or add an authenticator. |
 | [Administration](docs/administration.md) | Adjust the countdown, translate prompts and manage accounts. |
 | [Integrations](docs/integrations.md) | Configure SMTP, Java online mode, Geyser and Floodgate. |
 | [Migration](docs/migration.md) | Preview an AuthMe or CSV import, resolve rejected rows and roll back. |
+| [Candidate checks](docs/verification.md) · [Known limits](docs/acceptance.md) | Distinguish real player tests, loader checks, API coverage and untested combinations. |
 | [API](docs/api.md) · [Troubleshooting](docs/troubleshooting.md) | Handle login events and diagnose common setup problems. |
 
 ## Install
@@ -25,10 +29,10 @@ Server-side sign-in for Fabric, Quilt, Forge, NeoForge and Paper. Players use th
 
 | Server | Package | Destination | Data directory |
 | --- | --- | --- | --- |
-| Fabric, Quilt, Forge, NeoForge | `QLogin-1.2.0-<loader>-<minecraft>.jar` | `mods/` | `config/loginmod/` |
-| Paper or Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.0.jar` | `plugins/` | `plugins/QLoginPaper/` |
+| Fabric, Quilt, Forge, NeoForge | `QLogin-1.2.1-<loader>-<minecraft>.jar` | `mods/` | `config/loginmod/` |
+| Paper or Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.1.jar` | `plugins/` | `plugins/QLoginPaper/` |
 
-The release targets 54 Minecraft versions from 1.12.2 through 26.4.1. Available loader combinations vary by game version. There are 54 Fabric, 54 Quilt, 46 Forge and 25 NeoForge builds, plus one shared Paper plugin. See [verification scope](docs/verification.md) for test coverage and limitations.
+The candidate targets 54 Minecraft versions from 1.12.2 through 26.4.1. Available loader combinations vary by game version. There are 54 Fabric, 54 Quilt, 46 Forge and 25 NeoForge builds, plus one shared Paper plugin. See [verification scope](docs/verification.md) for test coverage and limitations.
 
 ## Player guide
 
@@ -47,8 +51,10 @@ Use a unique password. Some game clients, proxies and server plugins keep chat o
 
 ## Server owners
 
-Run `qlogin status` in the console. Signed-in operators use `/qlogin` with the same subcommands. The [configuration and migration guide](core/src/main/resources/qlogin/CONFIG.md) covers settings, administration, account recovery, AuthMe (SHA-256 and BCrypt), CSV, backups and rollback.
+Run `qlogin status` and `qlogin doctor` in the console. Signed-in operators use `/qlogin` with the same subcommands. The [configuration and migration guide](core/src/main/resources/qlogin/CONFIG.md) covers settings, administration, account recovery, AuthMe (SHA-256 and BCrypt), CSV, backups and rollback.
 
+- To [reset a password](docs/administration.md#private-password-reset), start and confirm the request from the console. Enter the new password in a separate private terminal. Never append it to the command. Review host and proxy command logs before testing with real players.
+- Review the [migration sources](docs/migration-sources.md) before importing. Only a subset of AuthMe SQLite has a tested native reader. A clean preview is required before each import.
 - Set `language` to `zh_cn` for Simplified Chinese, or edit a file in `lang/`. Reload with `qlogin reload`.
 - Email recovery, Java online-mode auto-login and Floodgate auto-login start disabled. Geyser players can use normal commands. Automatic sign-in never replaces an enrolled authenticator.
 - Keep exactly one active account database. QLogin recognizes both legacy mod schemas and the old Paper database. A successful password check upgrades an old hash. The mod and plugin share one implementation.
@@ -61,13 +67,13 @@ The default branch contains the generic authentication library. This release bra
 ```sh
 ./gradlew :core:build
 python tools/build.py 1.21.1 fabric
-python tools/test.py dist/QLogin-1.2.0-fabric-1.21.1.jar
+python tools/test.py dist/QLogin-1.2.1-fabric-1.21.1.jar
 python tools/loader_test.py 1.21.1 fabric
 mvn -B -f paper/pom.xml clean package
 python paper/check.py
 ```
 
-On Windows use `gradlew.bat`. The server mod is written to `dist/`. The shaded plugin is written to `paper/target/`. To create the complete ZIP, build every entry from `python tools/matrix.py` first, then run `python tools/bundle.py QLogin-1.2.0-all.zip`.
+On Windows use `gradlew.bat`. The server mod is written to `dist/`. The shaded plugin is written to `paper/target/`. To create the complete ZIP, build every entry from `python tools/matrix.py` first, then run `python tools/bundle.py QLogin-1.2.1-all.zip`.
 
 ## Source layout
 
@@ -80,4 +86,4 @@ On Windows use `gradlew.bat`. The server mod is written to `dist/`. The shaded p
 | [tools](tools) | Version matrix, mapping, reproducible mod packaging and verification |
 | [tests](tests) | Packaged JAR tests and disposable loader probes |
 
-[MIT license](LICENSE) · [Release notes](CHANGELOG.md) · [Previous release and build history](https://github.com/EpochcraftMC/QLogin/tree/1.1.0/docs)
+[MIT license](LICENSE) · [Change history](CHANGELOG.md) · [Private security reports](SECURITY.md) · [Published 1.2.0 verification](https://github.com/EpochcraftMC/QLogin/blob/1.2.0/docs/verification.md)

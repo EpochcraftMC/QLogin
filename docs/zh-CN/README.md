@@ -1,11 +1,15 @@
-# QLogin 1.2.0 使用教程
+# QLogin 1.2.1 候选版使用教程
 
-[English](../README.md) · [下载安装包](https://github.com/EpochcraftMC/QLogin/releases) · [版本支持表](https://github.com/EpochcraftMC/QLogin/blob/update/qlogin-1.2.0/docs/support-matrix.csv) · [提交问题](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
+[English](../README.md) · [下载安装包](https://github.com/EpochcraftMC/QLogin/releases) · [版本支持表](../support-matrix.csv) · [提交问题](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
+
+**1.2.1 尚未正式发布。** 使用已发布的 1.2.0 时请查看[对应版本教程](https://github.com/EpochcraftMC/QLogin/tree/1.2.0/docs/zh-CN)。
 
 QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标题显示当前步骤，副标题给出命令，物品栏上方显示剩余时间。服主可以在语言文件中修改这些提示。
 
 | 想完成的事 | 教程 |
 | --- | --- |
+| 从 1.2.0 升级、备份密钥和回退 | [1.2.1 升级指南](upgrade-1.2.1.md) |
+| 查看实服、加载器和 API 检查范围 | [中文验收指南](verification.md) · [实服明细](../server-checks.csv) · [已知限制](../acceptance.md) |
 | 选择 JAR、首次开服、升级旧版本 | [安装与升级](#安装与升级) |
 | 注册、登录、改密码、绑定邮箱、开启二步验证 | [玩家操作](#玩家操作) |
 | 修改界面和语言、管理账号 | [服主配置与管理](server.md) |
@@ -18,15 +22,15 @@ QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标�
 
 ### 第一步，选对文件
 
-从服务端启动日志确认 Minecraft 版本、加载器和 Java 版本。在 [Releases](https://github.com/EpochcraftMC/QLogin/releases) 找到 1.2.0，按对应行下载。每台服务器只安装一个 JAR。完整压缩包要先解压，再取出需要的文件。
+从服务端启动日志确认 Minecraft 版本、加载器和 Java 版本。在[候选版支持表](../support-matrix.csv)找到对应的文件，核对 SHA-256。每台服务器只安装一个 JAR。完整压缩包要先解压，再取出需要的文件。
 
 | 服务端示例 | 文件名 | 放置位置 |
 | --- | --- | --- |
-| Fabric 1.21.1 | `QLogin-1.2.0-fabric-1.21.1.jar` | `mods/` |
-| Quilt 1.21.1 | `QLogin-1.2.0-quilt-1.21.1.jar` | `mods/` |
-| Forge 1.21.1 | `QLogin-1.2.0-forge-1.21.1.jar` | `mods/` |
-| NeoForge 1.21.1 | `QLogin-1.2.0-neoforge-1.21.1.jar` | `mods/` |
-| Paper 或 Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.0.jar` | `plugins/` |
+| Fabric 1.21.1 | `QLogin-1.2.1-fabric-1.21.1.jar` | `mods/` |
+| Quilt 1.21.1 | `QLogin-1.2.1-quilt-1.21.1.jar` | `mods/` |
+| Forge 1.21.1 | `QLogin-1.2.1-forge-1.21.1.jar` | `mods/` |
+| NeoForge 1.21.1 | `QLogin-1.2.1-neoforge-1.21.1.jar` | `mods/` |
+| Paper 或 Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.1.jar` | `plugins/` |
 
 本版覆盖 1.12.2 至 26.4.1，具体组合以版本支持表为准。旧版 Fabric 和 Quilt 要核对映射列，启动器可能需要 Legacy Fabric Intermediary 或 Ornithe Calamus。Paper 共检查了 53 份 Spigot API，1.16 没有独立的 API 检查结果。
 
@@ -35,7 +39,7 @@ QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标�
 1. 停服。升级前先把原 JAR 和整个数据目录备份到服务器运行目录之外，包括已有的 `qlogin.key` 和 SQLite 附属文件。
 2. 移走旧 JAR，放入新文件。模组数据目录是 `config/loginmod/`，Paper 数据目录是 `plugins/QLoginPaper/`。
 3. 已有 `players.db`、`loginmod.db` 或 `qlogin.db` 时保留原文件名。同一数据目录只保留一个有效账号库。旧版 Paper 首次启动且没有 JSON 配置时，会读取旧 `config.yml` 里的超时、尝试次数和密码长度。
-4. 限制外部访问后开服，在控制台输入 `qlogin status`。模组首次调用时可能仍在初始化，稍后再执行一次。
+4. 限制外部访问后开服，在控制台输入 `qlogin status` 和 `qlogin doctor`。模组首次调用时可能仍在初始化，稍后再执行一次。
 5. 用普通测试账号进服，注册后执行 `/logout`，确认普通指令处于锁定状态。重新登录，再断线重连。若开启了免登录，还要单独检查受信任身份和二步验证。
 6. 升级时再用已有测试账号登录并重启复查。需要回滚时先停服，另存当前数据，然后一起恢复原 JAR 和同一时间备份的完整数据目录。旧备份之后新增的数据需要单独核对。
 
@@ -78,4 +82,4 @@ QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标�
 | 身份冲突 | 先用 `qlogin info <玩家名>` 私下核对 UUID，检查正版模式、代理转发和 Floodgate 账号关联 |
 | 密钥丢失 | 停服备份现状，找回原数据库对应的 `qlogin.key`。新建密钥无法恢复旧数据。 |
 
-[提交问题](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)时附上 JAR 文件名、游戏版本、加载器版本、Java 版本和复现步骤。请先遮盖密码、验证码、密钥、令牌、邮箱、玩家标识和 IP。不要上传账号数据库。
+安全问题请走[私密报告](../../SECURITY.md)。普通问题[提交反馈](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)时附上 JAR 文件名、游戏版本、加载器版本、Java 版本和复现步骤。请先遮盖密码、验证码、密钥、令牌、邮箱、玩家标识和 IP。不要上传账号数据库。

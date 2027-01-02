@@ -107,7 +107,7 @@ java -cp mods/QLogin-1.2.1-fabric-1.21.11.jar epochcraft.cn.qlogin.PasswordReset
 
 ### 检查指令日志
 
-Paper 可能在 QLogin 收到事件之前记录玩家的原始命令。Paper 1.21.11 请检查 `spigot.yml` 中的 `commands.log`，Paper 26.4.1 请检查 `config/paper-global.yml` 中的 `logging.command-execution`。评估审计影响，关闭敏感指令记录后重启，用临时账号验证。还要单独检查代理、其他监听器、控制台录像和客户端历史。登录、注册、找回密码、邮箱与 TOTP 指令都可能包含敏感内容。
+Paper 可能在 QLogin 收到事件之前记录玩家的原始命令。Paper 1.21.11 请检查 `spigot.yml` 中的 `commands.log`，Paper 26.4.1 请检查 `config/paper-global.yml` 中的 `logging.command-execution`。评估审计影响，关闭敏感指令记录后重启，用临时账号验证。本机测试所用的 Velocity 4.4.2 在 `velocity.toml` 的 `[advanced]` 下设置了 `log-command-executions = false`。还要单独检查代理插件、其他监听器、控制台录像和客户端历史。登录、注册、找回密码、邮箱与 TOTP 指令都可能包含敏感内容。
 
 ## 只读诊断
 

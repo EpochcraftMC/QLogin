@@ -2,39 +2,41 @@
 
 [Guides](README.md) · [Player commands](players.md) · [中文](zh-CN/README.md)
 
+This page describes the **unreleased 1.2.1 candidate**. Upgrading an existing 1.2.0 server? Follow [the backup, upgrade and restore guide](upgrade-1.2.1.md). The [1.2.0 installation guide](https://github.com/EpochcraftMC/QLogin/blob/1.2.0/docs/installation.md) applies to published packages.
+
 ## Choose one server file
 
-Check the server startup log for the **Minecraft version**, **loader** and **Java version**. A game version alone is insufficient to identify a mod. The [support matrix](https://github.com/EpochcraftMC/QLogin/blob/update/qlogin-1.2.0/docs/support-matrix.csv) lists available combinations. Use the Java runtime required by your server distribution.
+Check the server startup log for the **Minecraft version**, **loader** and **Java version**. A game version alone is insufficient to identify a mod. The [support matrix](support-matrix.csv) lists available combinations. Use the Java runtime required by your server distribution.
 
-| Example server | File from the 1.2.0 release | Destination |
+| Example server | 1.2.1 candidate file | Destination |
 | --- | --- | --- |
-| Fabric 1.21.1 | `QLogin-1.2.0-fabric-1.21.1.jar` | `mods/` |
-| Quilt 1.21.1 | `QLogin-1.2.0-quilt-1.21.1.jar` | `mods/` |
-| Forge 1.21.1 | `QLogin-1.2.0-forge-1.21.1.jar` | `mods/` |
-| NeoForge 1.21.1 | `QLogin-1.2.0-neoforge-1.21.1.jar` | `mods/` |
-| Paper or Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.0.jar` | `plugins/` |
+| Fabric 1.21.1 | `QLogin-1.2.1-fabric-1.21.1.jar` | `mods/` |
+| Quilt 1.21.1 | `QLogin-1.2.1-quilt-1.21.1.jar` | `mods/` |
+| Forge 1.21.1 | `QLogin-1.2.1-forge-1.21.1.jar` | `mods/` |
+| NeoForge 1.21.1 | `QLogin-1.2.1-neoforge-1.21.1.jar` | `mods/` |
+| Paper or Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.1.jar` | `plugins/` |
 
 For older Fabric and Quilt targets, check the mapping column for **Legacy Fabric Intermediary** or **Ornithe Calamus**. Configure a compatible launcher before installing the mod. The shared Paper file targets the Bukkit API. There is no separate API check for Minecraft 1.16.
 
 ## New server
 
-1. Stop the server. Download the matching JAR from [GitHub Releases](https://github.com/EpochcraftMC/QLogin/releases). If you downloaded an archive, extract just your JAR.
-2. Optionally compare its SHA-256 with the published checksum. For example, run one of these commands in the download directory.
+1. Stop the server. Select the matching candidate JAR from the verified build. If you downloaded an archive, extract just your JAR.
+2. Compare its SHA-256 with the candidate matrix. For example, run one of these commands in the download directory.
 
    Windows PowerShell
 
    ```powershell
-   Get-FileHash -Algorithm SHA256 .\QLogin-1.2.0-fabric-1.21.1.jar
+   Get-FileHash -Algorithm SHA256 .\QLogin-1.2.1-fabric-1.21.1.jar
    ```
 
    Linux
 
    ```sh
-   sha256sum QLogin-1.2.0-fabric-1.21.1.jar
+   sha256sum QLogin-1.2.1-fabric-1.21.1.jar
    ```
 
 3. Copy the file to the destination above. Keep one authentication provider active on the test server.
-4. Start the server and run `qlogin status` in the console. On a mod server the first request can start the service. If it reports that startup is in progress, retry after initialization.
+4. Start the server and run `qlogin status` and `qlogin doctor` in the console. On a mod server the first request can start the service. If it reports that startup is in progress, retry after initialization.
 5. Confirm the [data directory](administration.md) contains `loginmod.json`, `lang/` and the account database. Run the [first sign-in check](README.md#first-sign-in) before allowing public connections.
 
 ## Upgrade from QLogin 1.1

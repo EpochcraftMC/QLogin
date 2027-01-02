@@ -2,7 +2,7 @@
 
 [教程首页](README.md) · [服主配置](server.md) · [英文迁移指南](../migration.md)
 
-原有 QLogin 用户直接按[升级步骤](README.md#安装与升级)操作。下面以其他登录方案迁入 QLogin 为例。
+原有 QLogin 用户直接按[1.2.0 升级与回退指南](upgrade-1.2.1.md)或[旧版升级步骤](README.md#安装与升级)操作。下面以其他登录方案迁入 QLogin 为例。
 
 ## 13 个来源的支持情况
 

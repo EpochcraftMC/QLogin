@@ -2,7 +2,7 @@
 
 [教程首页](README.md) · [API 参考](../api.md) · [接口源码](../../core/src/main/java/epochcraft/cn/qlogin/api)
 
-1.2.0 的 Java 根包名为 `epochcraft.cn.qlogin`，公开接口位于 `epochcraft.cn.qlogin.api`。编译时引用对应平台的 QLogin 服务端 JAR，运行时由服务器加载。避免把 QLogin 的类再次打包进自己的项目。
+从 1.2.0 起，Java 根包名为 `epochcraft.cn.qlogin`，公开接口位于 `epochcraft.cn.qlogin.api`。编译时引用对应平台的 QLogin 服务端 JAR，运行时由服务器加载。避免把 QLogin 的类再次打包进自己的项目。
 
 ## Paper 或 Spigot
 

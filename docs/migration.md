@@ -4,7 +4,7 @@
 
 See the [13-source compatibility review](migration-sources.md) before preparing a copy.
 
-For an existing QLogin installation, follow [the upgrade instructions](installation.md#upgrade-from-qlogin-11). The importer below is for another login provider.
+For an existing QLogin installation, follow the upgrade instructions for [1.2.0](upgrade-1.2.1.md) or [1.1](installation.md#upgrade-from-qlogin-11). The importer below is for another login provider.
 
 ## Prepare a private migration
 

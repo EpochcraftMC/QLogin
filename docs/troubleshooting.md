@@ -2,11 +2,11 @@
 
 [Guides](README.md) · [Configuration](../core/src/main/resources/qlogin/CONFIG.md) · [中文](zh-CN/README.md)
 
-Keep the server private while investigating account or access problems. Start with `qlogin status` in the console and read the first QLogin startup error. Redact personal data before sharing any output.
+Keep the server private while investigating account or access problems. Start with `qlogin status` and [`qlogin doctor`](administration.md#diagnostics) in the console and read the first QLogin startup error. Redact personal data before sharing any output.
 
 ## The server cannot load the JAR
 
-- Verify the exact game version, loader, server Java runtime and filename against the [support table](https://github.com/EpochcraftMC/QLogin/blob/update/qlogin-1.2.0/docs/support-matrix.csv). Keep one active QLogin JAR.
+- Verify the exact game version, loader, server Java runtime and filename against the [support table](support-matrix.csv). Keep one active QLogin JAR.
 - Check that the mod is in `mods/` or the Paper plugin is in `plugins/`. A distribution archive, core library or sources JAR cannot start QLogin on its own.
 - For legacy Fabric or Quilt, check whether the target requires Legacy Fabric Intermediary or Ornithe Calamus mappings.
 - For an initialization error, inspect JSON syntax, directory access and the active database filename. Restore the matching backup if a database or key was lost.
@@ -38,4 +38,4 @@ Review the [preview fields](migration.md#preview-and-apply). Check duplicate nam
 
 ## Report a reproducible problem
 
-Use the [bug report form](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml). Include the exact JAR filename, Minecraft and Java versions, loader or server build, reproduction steps with a test account, and the shortest relevant redacted error. Keep passwords, tokens, codes, email addresses, player identifiers, IP addresses, database files and keys private.
+Use [private reporting](../SECURITY.md) for security issues. For ordinary bugs, use the [bug report form](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml). Include the exact JAR filename, Minecraft and Java versions, loader or server build, reproduction steps with a test account, and the shortest relevant redacted error. Keep passwords, tokens, codes, email addresses, player identifiers, IP addresses, database files and keys private.

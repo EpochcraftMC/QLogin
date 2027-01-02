@@ -98,7 +98,7 @@ The helper stores a one-time response containing a salted password verifier in t
 
 ### Command logging
 
-Paper can log the original player command before QLogin receives its event. Check `commands.log` in `spigot.yml` on Paper 1.21.11 and `logging.command-execution` in `config/paper-global.yml` on Paper 26.4.1. Review the impact on server auditing, disable sensitive command logging, restart and check with disposable values. Inspect the proxy, console recorder, earlier listeners and client history separately. This applies to player login, registration, recovery, email and TOTP commands. QLogin cannot erase copies recorded upstream.
+Paper can log the original player command before QLogin receives its event. Check `commands.log` in `spigot.yml` on Paper 1.21.11 and `logging.command-execution` in `config/paper-global.yml` on Paper 26.4.1. Review the impact on server auditing, disable sensitive command logging, restart and check with disposable values. The local Velocity 4.4.2 test used `log-command-executions = false` under `[advanced]` in `velocity.toml`. Inspect proxy plugins, console recorders, earlier listeners and client history separately. This applies to player login, registration, recovery, email and TOTP commands. QLogin cannot erase copies recorded upstream.
 
 ## Diagnostics
 

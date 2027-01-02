@@ -30,6 +30,17 @@ Start on a private test server. Email and both automatic sign-in options are dis
 
 Enable `require_verified_identity` only if all intended users can meet that policy. Retain console access in case you need to turn it off.
 
+### Check a Bedrock connection before rollout
+
+Use a private test world with a disposable account. Record the Bedrock client version, server build, Geyser and Floodgate versions, forwarding mode, QLogin JAR hash and operator status. Keep credentials and player identifiers out of the report.
+
+1. With both automatic sign-in options off, join from a Bedrock client. Before sign-in try a minecart, a boat, a horse, a block change and an unrelated command. Check the passenger list, player position, inventory and block on the server.
+2. Sign in fully and confirm normal use. Sign out while riding and check that the rider detaches. Sign in again, disconnect while mounted, then reconnect. Verify that the previous session grants no access.
+3. Repeat with an operator who has an enrolled authenticator. After the password step, confirm the same restrictions. After a valid code, confirm the same permitted actions.
+4. Enable only the intended identity provider and rejoin. Verify that its recognized profile skips only the password and still needs an enrolled second factor. Compare with an ordinary, unverified connection. Repeat for each proxy route.
+
+Record each step as passed, failed or untested. The [candidate server table](server-checks.csv) identifies the Java clients used with Geyser loaded. A separate Bedrock result requires a Bedrock client.
+
 ## Email binding and recovery
 
 Use a distinct SMTP account with a verified sender address. Confirm the provider supports authenticated submission using TLS with PLAIN or LOGIN authentication. The following values are placeholders. Replace them with your provider's actual settings.
