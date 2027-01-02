@@ -57,14 +57,14 @@ final class Settings {
     static Settings read(Path dir) throws IOException {
         Files.createDirectories(dir);
         Path file = dir.resolve("loginmod.json");
-        Path guide = dir.resolve("CONFIG-1.2.1.md");
+        Path guide = dir.resolve("CONFIG-1.2.2.md");
         if (!Files.exists(guide)) {
             try (InputStream in = Settings.class.getResourceAsStream("/qlogin/CONFIG.md")) {
                 if (in != null) Files.copy(in, guide);
             }
         }
         byte[] defaults = JSON.toJson(new Settings()).getBytes(StandardCharsets.UTF_8);
-        Path reference = dir.resolve("loginmod.defaults-1.2.1.json");
+        Path reference = dir.resolve("loginmod.defaults-1.2.2.json");
         if (!Files.exists(reference)) Files.write(reference, defaults, StandardOpenOption.CREATE_NEW);
         if (!Files.exists(file)) {
             Files.write(file, defaults, StandardOpenOption.CREATE_NEW);

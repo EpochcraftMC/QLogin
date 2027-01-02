@@ -40,8 +40,8 @@ class DiagnosticsTest {
         assertArrayEquals(json, Files.readAllBytes(config));
         assertArrayEquals(existing, Files.readAllBytes(locale));
         assertArrayEquals(new byte[]{1,2}, Files.readAllBytes(reference));
-        assertTrue(Files.exists(directory.resolve("CONFIG-1.2.1.md")));
-        String defaults = new String(Files.readAllBytes(directory.resolve("loginmod.defaults-1.2.1.json")),
+        assertTrue(Files.exists(directory.resolve("CONFIG-1.2.2.md")));
+        String defaults = new String(Files.readAllBytes(directory.resolve("loginmod.defaults-1.2.2.json")),
                 StandardCharsets.UTF_8);
         assertTrue(defaults.contains("\"config-version\": 1"));
         for (String value : Arrays.asList("2", "0", "-1", "true", "null", "\"1\"", "{}")) {

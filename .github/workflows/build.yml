@@ -1,7 +1,7 @@
 name: Build QLogin
 on:
   push:
-    branches: [update/qlogin-1.2.1]
+    branches: [update/qlogin-1.2.2]
     paths-ignore: ['README.md', 'MODRINTH.md', 'docs/**', 'CHANGELOG.md']
   workflow_dispatch:
     inputs:
@@ -46,6 +46,12 @@ jobs:
         run: |
           ./gradlew :core:build -PtestJava=8 -Dorg.gradle.java.installations.fromEnv=JAVA8_HOME
           ./gradlew :core:build -PtestJava=25
+      - uses: actions/upload-artifact@v5
+        with:
+          name: QLogin-core
+          path: core/build/libs/*.jar
+          retention-days: 7
+          if-no-files-found: error
 
   plan:
     runs-on: ubuntu-latest
@@ -57,7 +63,7 @@ jobs:
           persist-credentials: false
       - id: list
         env:
-          MC: ${{ inputs.minecraft }}
+          MC: ${{ inputs.minecraft || (contains(github.event.head_commit.message, '[focused]') && '1.21.11') || 'all' }}
           LOADER: ${{ inputs.loader }}
         run: |
           set -eo pipefail
@@ -110,6 +116,8 @@ jobs:
       - name: Verify mixins in the actual server loader before launch
         if: matrix.loader == 'fabric' || matrix.loader == 'quilt'
         run: python3 tools/loader_test.py "${{ matrix.mc }}" "${{ matrix.loader }}"
+      - name: Exercise upgrade and recovery from the last public package
+        run: python3 tools/previous.py dist/*.jar
       - if: inputs.upload
         uses: actions/upload-artifact@v5
         with:
@@ -134,6 +142,8 @@ jobs:
           cache-dependency-path: paper/pom.xml
       - run: mvn -B -f paper/pom.xml clean package
       - run: python3 paper/check.py
+      - name: Exercise upgrade and recovery from the last public plugin
+        run: python3 tools/previous.py paper/target/QLogin-Paper-*.jar
       - uses: actions/upload-artifact@v5
         with:
           name: QLogin-Paper
