@@ -83,6 +83,11 @@ def metadata(mc, loader, entry, mixin_names, bytecode):
         files['mcmod.info'] = json_bytes([{'modid':'qlogin','name':'QLogin','version':RELEASE,
                                            'mcversion':mc,'description':desc,'authorList':['aqing']}])
     else:
+        if loader == 'forge' and v < (1, 17):
+            # These Forge versions register every mod as a pack, including server-only
+            # mods. Forge 32.0.108 cannot enumerate packs with missing metadata.
+            pack_format = 4 if v < (1, 15) else 5 if v < (1, 16, 2) else 6
+            files['pack.mcmeta'] = json_bytes({'pack': {'description': 'QLogin', 'pack_format': pack_format}})
         neo = loader == 'neoforge' and v >= (1,20,2)
         new_toml = neo and v >= (1,20,5)
         key = 'META-INF/neoforge.mods.toml' if new_toml else 'META-INF/mods.toml'

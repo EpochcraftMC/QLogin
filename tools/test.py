@@ -1,4 +1,5 @@
 """Test the actual release mod with SQLite, sign-in state and optional identity bridges."""
+import json
 import os
 import subprocess
 import sys
@@ -6,6 +7,17 @@ import tempfile
 from pathlib import Path
 from zipfile import ZipFile
 from prepare import JAVA, JAVAC, ROOT, INDEX, resolve, version
+
+
+def check_legacy_pack(jar, mc):
+    with ZipFile(resolve('mc/' + mc + '.jar')) as server:
+        # The 1.13.2 server predates version.json.
+        expected = 4 if mc == '1.13.2' else json.loads(server.read('version.json'))['pack_version']
+    with ZipFile(jar) as archive:
+        pack = json.loads(archive.read('pack.mcmeta'))['pack']
+        if not pack.get('description') or pack.get('pack_format') != expected:
+            raise ValueError('Wrong Forge resource pack metadata for ' + mc)
+    print('PASS Forge resource pack metadata', mc, expected)
 
 
 def check_command_tree(jar, mc, tmp):
@@ -33,5 +45,7 @@ with tempfile.TemporaryDirectory() as tmp:
         subprocess.run([JAVA, '--enable-native-access=ALL-UNNAMED', '-Djava.io.tmpdir=' + tmp, '-cp', cp,
                         'epochcraft.cn.qlogin.' + name], cwd=tmp, check=True, timeout=120)
     mc = jar.stem.rsplit('-', 1)[-1]
+    if '-forge-' in jar.stem and mc in INDEX and (1, 13) <= version(mc) < (1, 17):
+        check_legacy_pack(jar, mc)
     if mc in INDEX and version(mc) >= (26, 4):
         check_command_tree(jar, mc, tmp)
