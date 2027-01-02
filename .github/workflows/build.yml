@@ -1,7 +1,7 @@
 name: Build QLogin
 on:
   push:
-    branches: [update/qlogin-1.2.0]
+    branches: [update/qlogin-1.2.1]
     paths-ignore: ['README.md', 'MODRINTH.md', 'docs/**', 'CHANGELOG.md']
   workflow_dispatch:
     inputs:
