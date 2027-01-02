@@ -57,7 +57,7 @@ Notifications run on the host tick after all required factors succeed. A fresh s
 
 ## Embedding the standalone core
 
-Open one `Gate` per data directory. Provide Gson, BCrypt (including Bytes) and SQLite JDBC as declared in [core/build.gradle](../core/build.gradle). Use a fresh `Gate.Session` on every connection. The default `connect(uuid, name, ip)` trusts no external identity. Only a trusted server adapter may call the overload accepting an `Identity`.
+Open one `Gate` per data directory. Provide Gson, BCrypt (including Bytes), Bouncy Castle and SQLite JDBC as declared in [core/build.gradle](../core/build.gradle). Use a fresh `Gate.Session` on every connection. The default `connect(uuid, name, ip)` trusts no external identity. Only a trusted server adapter may call the overload accepting an `Identity`.
 
 Call `session.tick(sendMessage, disconnect, display)` on the host thread. Treat `session.command(raw, isAdmin)` returning true as consumed or blocked. Derive privileges from server state. Gate protected actions with `session.locked()`. Call `session.close()` on disconnect and `gate.close()` on shutdown. Startup failure must leave access locked. Reserve `gate.console(arguments)` for trusted server console input.
 

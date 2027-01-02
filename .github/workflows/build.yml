@@ -50,7 +50,7 @@ jobs:
         run: |
           ./gradlew :core:build -PtestJava=8 -Dorg.gradle.java.installations.fromEnv=JAVA8_HOME
           ./gradlew :core:build -PtestJava=25
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: QLogin-core
           path: core/build/libs/*.jar
@@ -94,7 +94,7 @@ jobs:
                       key.startswith("deps/") and url.startswith("https://repo.maven.apache.org/maven2/")):
                   resolve(key)
           PY
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: verified-library-inputs
           path: |
@@ -127,7 +127,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '25'
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: verified-library-inputs
           path: .cache/deps
@@ -147,6 +147,13 @@ jobs:
           GAME_HOME: ${{ steps.game.outputs.path }}
           GAME_JAVA: ${{ matrix.java }}
         run: python3 tools/test.py dist/*.jar
+      - name: Check guide examples and mail delivery with the oldest Forge JAR on Java 8 and 25
+        if: matrix.mc == '1.12.2' && matrix.loader == 'forge'
+        env:
+          JAVA8_HOME: ${{ steps.game.outputs.path }}
+        run: |
+          python3 tools/guides.py dist/*.jar
+          python3 tests/mail/local_delivery.py dist/*.jar
       - name: Verify mixins in the actual server loader before launch
         if: matrix.loader == 'fabric' || matrix.loader == 'quilt'
         run: python3 tools/loader_test.py "${{ matrix.mc }}" "${{ matrix.loader }}"
@@ -156,7 +163,7 @@ jobs:
         name: Store verified bytes without repeating the SQLite natives
         run: python3 tools/ci_bundle.py split dist/*.jar
       - if: needs.plan.outputs.assemble == 'true'
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: part-${{ matrix.loader }}-${{ matrix.mc }}
           path: build/parts/
@@ -164,7 +171,7 @@ jobs:
           compression-level: 0
           if-no-files-found: error
       - if: inputs.upload || (contains(needs.plan.outputs.worlds, format('"mc":"{0}"', matrix.mc)) && contains(github.event.head_commit.message, '[worlds]'))
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: QLogin-${{ matrix.loader }}-${{ matrix.mc }}
           path: dist/*.jar
@@ -216,11 +223,17 @@ jobs:
           TEST_JAVA_16: ${{ steps.java16.outputs.path }}
           TEST_JAVA_17: ${{ steps.java17.outputs.path }}
           TEST_JAVA_21: ${{ steps.java21.outputs.path }}
+      - name: Check guide examples and mail delivery with the shaded plugin on Java 8 and 25
+        env:
+          JAVA8_HOME: ${{ steps.java8.outputs.path }}
+        run: |
+          python3 tools/guides.py paper/target/QLogin-Paper-*.jar
+          python3 tests/mail/local_delivery.py paper/target/QLogin-Paper-*.jar
       - name: Exercise upgrade and recovery from the last public plugin
         run: python3 tools/previous.py paper/target/QLogin-Paper-*.jar
       - id: digest
         run: echo "sha=$(sha256sum paper/target/QLogin-Paper-*.jar | cut -d ' ' -f1)" >> "$GITHUB_OUTPUT"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: QLogin-Paper
           path: paper/target/QLogin-Paper-*.jar
@@ -257,7 +270,7 @@ jobs:
       - name: Install integrity-pinned test client without lifecycle scripts
         working-directory: tests/loopback
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: ${{ (matrix.host == 'paper' || matrix.host == 'leaf') && 'QLogin-Paper' || format('QLogin-{0}-{1}', matrix.host, matrix.mc) }}
           path: build/loopback
@@ -273,7 +286,7 @@ jobs:
           GAME_HOME: ${{ steps.server.outputs.path }}
           PYTHONUNBUFFERED: '1'
         run: python3 tests/loopback/world.py "${{ matrix.host }}"
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: world-${{ matrix.host }}-${{ matrix.mc }}
           path: build/observations/*.json
@@ -295,17 +308,17 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: part-*
           path: build/parts
           merge-multiple: true
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: QLogin-Paper
           path: paper/target
       - if: needs.worlds.result == 'success'
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           pattern: world-*
           path: build/observations
@@ -317,7 +330,7 @@ jobs:
           PAPER_SHA: ${{ needs.paper.outputs.sha }}
           API_MEMBERS: ${{ needs.paper.outputs.members }}
         run: python3 tools/ci_bundle.py assemble
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: QLogin-tested-packages
           path: build/candidate/

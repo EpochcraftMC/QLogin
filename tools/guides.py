@@ -1,7 +1,11 @@
 """Check local Markdown targets and point source-only links at the build commit in offline copies."""
 import json
+import os
 from pathlib import Path
 import re
+import subprocess
+import sys
+import tempfile
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -54,6 +58,44 @@ def package_guides(payload, repository, commit):
         dest.write_text(LINK.sub(replacement, page.read_text(encoding='utf-8')), encoding='utf-8')
 
 
+def snippets(page, language):
+    fence = chr(96) * 3
+    return re.findall(fence + language + r'\n(.*?)\n\s*' + fence, page.read_text(encoding='utf-8'), re.S)
+
+
+def examples(jar):
+    from prepare import JAVAC, LOCK, resolve
+    service, listener, mod = snippets(ROOT / 'docs/api.md', 'java')
+    welcome, subscription = snippets(ROOT / 'docs/zh-CN/developer.md', 'java')
+    imports = 'import java.util.UUID;\nimport epochcraft.cn.qlogin.api.QLoginApi;\n'
+    classpath = [jar]
+    if jar.name.startswith('QLogin-Paper-'):
+        LOCK['spigot/1.12.2.jar'] = json.loads((ROOT / 'paper/api.json').read_text())['1.12.2']
+        classpath.append(resolve('spigot/1.12.2.jar'))
+        sources = {
+            'Welcome': welcome,
+            'PaperService': imports + 'import org.bukkit.plugin.java.JavaPlugin;\n'
+                'public final class PaperService extends JavaPlugin { public void onEnable() {\n' + service + '\n}}',
+            'PaperEvents': imports + 'import org.bukkit.event.*;\nimport epochcraft.cn.qlogin.api.LoginEvent;\n'
+                'import epochcraft.cn.qlogin.paper.QLoginLoginEvent;\n'
+                'public final class PaperEvents implements Listener {\n' + listener + '\n}',
+        }
+    else:
+        start = imports + 'import epochcraft.cn.qlogin.ModGate;\nclass '
+        end = '\nreturn subscription; }}'
+        sources = {name: start + name + ' { AutoCloseable subscribe() {\n' + sample + end
+                   for name, sample in [('ModEvents', mod), ('ModExample', subscription)]}
+    with tempfile.TemporaryDirectory() as folder:
+        files = []
+        for name, source in sources.items():
+            path = Path(folder) / (name + '.java')
+            path.write_text(source, encoding='utf-8')
+            files.append(path)
+        subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '-Xlint:-options', '--release', '8',
+                        '-cp', os.pathsep.join(map(str, classpath)), '-d', folder, *files], check=True)
+    print('Compiled', len(sources), 'developer examples with', jar.name)
+
+
 def check():
     count = 0
     for page in pages():
@@ -74,9 +116,21 @@ def check():
     for key in english:
         if re.findall(r'%[sd]', english[key]) != re.findall(r'%[sd]', chinese[key]):
             raise ValueError('Mismatched translation arguments: ' + key)
-    print('Verified', count, 'local links,', len(fields) + 1, 'configuration keys and', len(english),
+    examples_count = 0
+    for page in pages():
+        for block in snippets(page, 'json'):
+            data = json.loads(block)
+            unknown = set(data) - set(english) - set(fields) - {'config-version'}
+            if unknown:
+                raise ValueError('Unknown option in ' + page.name + ': ' + str(unknown))
+            examples_count += 1
+    print('Verified', examples_count, 'JSON examples,', count, 'local links,', len(fields) + 1, 'configuration keys and', len(english),
           'translation pairs')
 
 
 if __name__ == '__main__':
-    check()
+    if len(sys.argv) == 1:
+        check()
+    else:
+        path, = sys.argv[1:]
+        examples(Path(path).resolve())

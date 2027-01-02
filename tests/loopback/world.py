@@ -117,6 +117,13 @@ def running(folder, cmd):
                       'Failed to download', 'Could not find', 'lost connection', 'UnsupportedClassVersionError')
         print('Host observations:', {k: sum(k in line for line in server.history) for k in categories
                                      if any(k in line for line in server.history)}, flush=True)
+        # Restrict failure output to Java exception types and engine/adapter call sites.
+        types = sorted({match for line in server.history
+                        for match in re.findall(r'\b[A-Za-z]+(?:Exception|Error)\b', line)})
+        frames = [m[1] for line in server.history if (m := re.search(
+            r'^at ((?:net\.minecraft(?:forge)?\.|net\.neoforged\.|epochcraft\.cn\.qlogin\.)'
+            r'[A-Za-z0-9_$.]+\([A-Za-z0-9_$.]+\.java:\d+\))', line))]
+        print('Server exception types:', types, 'frames:', frames[-10:], flush=True)
         if proxy:
             categories = ('ViaBackwards', 'viabackwards', 'viaversion', 'ERROR', 'WARN', 'Exception',
                           'Could not load', 'protocol', 'incompatible', 'outdated', 'disconnect', 'failed',

@@ -21,7 +21,9 @@ function connect (username) {
       'packet', 'decoder', 'registry', 'encoder', 'unexpected', 'configuration', 'disconnect', 'server',
       'connect', 'read timeout', 'invalid', 'forge', 'chat', 'profile', 'auth', 'lobby', 'transfer',
       'duplicate', 'unknown', 'required', 'whitelist', 'incompatible', 'too many', 'resource',
-      'illegal', 'malformed', 'flood', 'timeout', 'payload', 'rate', 'encode', 'decode', 'login', 'throttle']
+      'illegal', 'malformed', 'flood', 'timeout', 'payload', 'rate', 'encode', 'decode', 'login', 'throttle',
+      'handle', 'corrupt', 'unrecognized', 'send', 'failed', 'network', 'size', 'large',
+      'player', 'plugin', 'channel', 'read', 'sequence', 'missing', 'brand', 'handshake']
     console.log('KICKED ' + labels.filter(s => summary.includes(s)).join(' '))
   })
   bot.on('end', () => console.log('ENDED'))
