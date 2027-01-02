@@ -147,6 +147,18 @@ public final class GateTest implements ModGate.Player {
             catch (SQLException expected) { check(a.find("TestPlayer").equals(uuid)); }
         }
         try (Accounts a=new Accounts(dir)) {
+            Path csv=Files.createDirectory(dir.resolve("import")).resolve("accounts.csv");
+            UUID staged=UUID.randomUUID();
+            String line=staged+",Candidate,$2y$06$PiQp.CeKpqu5VD028iDKSuwbR/iSYqteilco55yTcsO50db682d2G";
+            Files.write(csv,Arrays.asList("uuid,username,password_hash",line),StandardCharsets.UTF_8);
+            check(a.migrate(true,"csv").startsWith("No changes"));
+            check(a.migrate(false,"csv").contains("eligible=1"));
+            check(!a.exists(staged));
+            Files.write(csv,new byte[]{10},StandardOpenOption.APPEND);
+            check(a.migrate(true,"csv").startsWith("No changes"));
+            check(a.migrate(false,"csv").contains("eligible=1"));
+            check(a.migrate(true,"csv").startsWith("Imported"));
+            check(a.verify(staged,"Example-User"));
             check(a.verify(uuid,"new-password"));
             a.unregister(uuid);
             check(!a.exists(uuid));

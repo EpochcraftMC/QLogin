@@ -30,9 +30,15 @@ final class Accounts implements AutoCloseable {
     private final SecretStore secrets;
     private final Path directory;
     private final String nameColumn;
+    private final Migration migration;
     private static final Gson GSON = new Gson();
 
     Accounts(Path dir) throws SQLException, IOException {
+        this(dir, System::nanoTime);
+    }
+
+    Accounts(Path dir, java.util.function.LongSupplier clock) throws SQLException, IOException {
+        migration = new Migration(clock);
         Files.createDirectories(dir);
         directory = dir;
         secrets = new SecretStore(dir);
@@ -167,7 +173,12 @@ final class Accounts implements AutoCloseable {
     }
 
     String migrate(boolean apply, String source) throws IOException, SQLException {
-        return Migration.run(this, db, directory, source, apply);
+        return migration.run(this, db, directory, nameColumn,
+                paper ? "qlogin.db" : splitSalt ? "loginmod.db" : "players.db", source, apply);
+    }
+
+    void discardPreview() {
+        migration.invalidate();
     }
 
     void unregister(UUID id) throws SQLException {

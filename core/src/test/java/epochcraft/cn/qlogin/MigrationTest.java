@@ -74,14 +74,14 @@ class MigrationTest {
         }
         byte[] before = Files.readAllBytes(directory.resolve("import/authme.db"));
         try (Accounts db = new Accounts(directory)) {
-            assertTrue(db.migrate(true, "authme").contains("rejected=1"));
+            assertTrue(db.migrate(false, "authme").contains("rejected=1"));
             assertTrue(db.migrate(false, "authme-offline").contains("eligible=1"));
             assertFalse(db.hasName("Alex"));
             assertTrue(db.migrate(true, "authme-offline").startsWith("Imported"));
             UUID player = UUID.nameUUIDFromBytes("OfflinePlayer:Alex".getBytes(StandardCharsets.UTF_8));
             assertFalse(db.verify(player, "wrong"));
             assertTrue(db.verify(player, "old-pass"));
-            assertTrue(db.migrate(true, "authme-offline").contains("existing=1"));
+            assertTrue(db.migrate(false, "authme-offline").contains("existing=1"));
             try (Stream<Path> backups = Files.list(directory.resolve("backups"))) {
                 assertEquals(1, backups.count());
             }
@@ -96,15 +96,16 @@ class MigrationTest {
             st.execute("INSERT INTO authme VALUES('Alex','" + authMeHash() + "','existing-factor')");
         }
         try (Accounts db = new Accounts(directory)) {
-            assertTrue(db.migrate(true, "authme-offline").contains("rejected=1"));
+            assertTrue(db.migrate(false, "authme-offline").contains("rejected=1"));
             assertFalse(db.hasName("Alex"));
             Path csv = directory.resolve("import/accounts.csv");
             Files.write(csv, Arrays.asList("uuid,username,password_hash", id + ",Alex," + authMeHash(),
                     UUID.randomUUID() + ",Steve,unsupported"), StandardCharsets.UTF_8);
-            assertTrue(db.migrate(true, "csv").contains("rejected=1"));
+            assertTrue(db.migrate(false, "csv").contains("rejected=1"));
             assertFalse(db.hasName("Alex"));
             Files.write(csv, Arrays.asList("uuid,username,password_hash", id + ",Alex," + authMeHash()),
                     StandardCharsets.UTF_8);
+            assertTrue(db.migrate(false, "csv").contains("eligible=1"));
             assertTrue(db.migrate(true, "csv").startsWith("Imported"));
             assertTrue(db.verify(id, "old-pass"));
         }
@@ -141,7 +142,7 @@ class MigrationTest {
             assertFalse(Accounts.supportedHash(sample.replace("$06$", "$30$")));
             Files.write(directory.resolve("import/accounts.csv"), Arrays.asList("uuid,username,password_hash",
                     UUID.randomUUID() + ",Unknown,unsupported"), StandardCharsets.UTF_8);
-            assertTrue(db.migrate(true, "csv").contains("resetRequired=1"));
+            assertTrue(db.migrate(false, "csv").contains("resetRequired=1"));
             assertFalse(db.hasName("Unknown"));
         }
     }
@@ -154,6 +155,7 @@ class MigrationTest {
              Connection db = open("players.db"); Statement st = db.createStatement()) {
             st.execute("CREATE TRIGGER abort_second BEFORE INSERT ON players WHEN new.username='Steve' " +
                     "BEGIN SELECT RAISE(ABORT, 'test'); END");
+            assertTrue(accounts.migrate(false, "csv").contains("eligible=2"));
             assertThrows(java.sql.SQLException.class, () -> accounts.migrate(true, "csv"));
             assertFalse(accounts.hasName("Alex"));
             assertFalse(accounts.hasName("Steve"));

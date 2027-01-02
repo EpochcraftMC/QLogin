@@ -42,6 +42,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
     private final Mailer mailer;
     private volatile Settings config;
     private volatile boolean closed;
+    private boolean migrating;
 
     private static ThreadPoolExecutor executor(String name, int bound) {
         return new ThreadPoolExecutor(1, 1, 0L, TimeUnit.MILLISECONDS, new ArrayBlockingQueue<>(bound), runnable -> {
@@ -69,7 +70,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         this.mailer = mailer;
         config = Settings.read(directory);
         reset = new ResetRequest(directory);
-        db = new Accounts(directory);
+        db = new Accounts(directory, time);
     }
 
     @Override public boolean isAuthenticated(UUID id) {
@@ -89,7 +90,13 @@ public final class Gate implements QLoginApi, AutoCloseable {
     public synchronized Session connect(UUID id, String name, String ip, Identity identity) {
         if (closed) throw new IllegalStateException("QLogin is closed");
         Session session = new Session(id, name, ip);
-        sessions.add(session);
+        synchronized (sessions) {
+            if (migrating) {
+                session.kick = config.text("error.unavailable");
+                return session;
+            }
+            sessions.add(session);
+        }
         session.enqueue(() -> session.begin(Objects.requireNonNull(identity)));
         return session;
     }
@@ -172,6 +179,7 @@ public final class Gate implements QLoginApi, AutoCloseable {
         }
 
         private void begin(Identity identity) throws SQLException {
+            db.discardPreview();
             if (banned()) return;
             if (config.require_verified_identity && identity != Identity.ONLINE_MODE && identity != Identity.FLOODGATE) {
                 kick = config.text("identity.required");
@@ -570,14 +578,24 @@ public final class Gate implements QLoginApi, AutoCloseable {
             try {
                 config = Settings.read(directory);
                 reset.close();
+                db.discardPreview();
                 return config.text("admin.reload");
             } catch (IOException e) { return config.text("admin.reload_fail"); }
         }
         if (args.length == 4 && args[1].equals("migrate") && console &&
                 (args[2].equals("preview") || args[2].equals("apply"))) {
-            if (!sessions.isEmpty()) return config.text("admin.empty");
+            synchronized (sessions) {
+                if (!sessions.isEmpty()) {
+                    db.discardPreview();
+                    return config.text("admin.empty");
+                }
+                migrating = true;
+            }
             try { return db.migrate(args[2].equals("apply"), args[3]); }
-            catch (IOException | SQLException e) { return config.text("admin.migration_failed"); }
+            catch (IOException | SQLException | RuntimeException e) { return config.text("admin.migration_failed"); }
+            finally {
+                synchronized (sessions) { migrating = false; }
+            }
         }
         if (args.length >= 2 && (args[1].equalsIgnoreCase("reset") || args[1].equalsIgnoreCase("resetpassword"))) {
             return resetPassword(operator, args, console);
