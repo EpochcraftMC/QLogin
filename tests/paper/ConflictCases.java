@@ -98,7 +98,13 @@ final class ConflictCases implements Listener {
     }
 
     void check(Player p, boolean locked) {
-        worldBreak(p, locked);
+        try {
+            Player.class.getMethod("breakBlock", Block.class);
+            worldBreak(p, locked);
+            plugin.getLogger().info("CHECKED world break");
+        } catch (NoSuchMethodException oldApi) {
+            plugin.getLogger().info("CHECKED dispatch only");
+        }
         Block block = p.getLocation().getBlock().getRelative(BlockFace.DOWN);
         ItemStack sample = new ItemStack(Material.STONE);
         Item item = p.getWorld().dropItem(p.getLocation(), sample);

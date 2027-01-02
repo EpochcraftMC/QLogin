@@ -30,7 +30,7 @@ public final class VehicleGuard implements Listener {
 
     void register(Plugin plugin, AccessGuard access) {
         plugin.getServer().getPluginManager().registerEvents(this, plugin);
-        access.protect(VehicleEnterEvent.class, event -> restricted(event.getEntered()));
+        access.protect(VehicleEnterEvent.class, event -> rejectMount(event.getEntered()));
         // The event moved from Spigot into Bukkit. Transitional APIs expose both classes.
         boolean registered = false;
         for (String name : new String[]{"org.bukkit.event.entity.EntityMountEvent",
@@ -39,13 +39,22 @@ public final class VehicleGuard implements Listener {
                 Class<? extends EntityEvent> type = Class.forName(name, false, getClass().getClassLoader())
                         .asSubclass(EntityEvent.class);
                 if (!Cancellable.class.isAssignableFrom(type)) throw new IllegalStateException(name);
-                access.protect(type, event -> restricted(event.getEntity()));
+                access.protect(type, event -> rejectMount(event.getEntity()));
                 registered = true;
             } catch (ClassNotFoundException absent) {
                 // Only one of the two names is available on most server versions.
             }
         }
         if (!registered) throw new IllegalStateException("Missing cancellable mount event");
+    }
+
+    boolean rejectMount(Entity entity) {
+        if (!restricted(entity)) return false;
+        // Some legacy hosts set the rider's vehicle before dispatching the cancellable
+        // event. Clear that reference as well as denying the vehicle's passenger update.
+        Player player = (Player) entity;
+        if (player.isInsideVehicle()) detach(player);
+        return true;
     }
 
     private boolean restricted(Entity entity) {

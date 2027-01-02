@@ -26,6 +26,36 @@ public final class WorldCheck extends JavaPlugin {
         if (!result) throw new IllegalStateException(step);
     }
 
+    // Some legacy worlds accept a passenger before the vehicle is tracked and dispatch
+    // no mount event. Exercise recovery on a host tick separately from immediate denial.
+    private void untrackedCart(Player p, Location pos, ItemStack[] inventory) {
+        require(auth.locked(p), "expected a locked connection");
+        Minecart cart = p.getWorld().spawn(pos, Minecart.class);
+        try {
+            cart.setGravity(false);
+            require(!cart.isValid(), "fixture needs an untracked cart");
+            cart.addPassenger(p);
+            require(cart.equals(p.getVehicle()) && cart.getPassengers().contains(p), "fixture did not mount");
+            getServer().getScheduler().runTaskLater(this, () -> {
+                try {
+                    require(p.isOnline() && auth.locked(p), "connection changed");
+                    require(!p.isInsideVehicle() && p.getVehicle() == null
+                            && !cart.getPassengers().contains(p), "untracked passenger remained");
+                    require(pos.distanceSquared(p.getLocation()) == 0.0, "position changed");
+                    require(Arrays.equals(inventory, p.getInventory().getContents()), "inventory changed");
+                    getLogger().info("QCHECK PASS untracked locked=true mounted=false");
+                } catch (RuntimeException | AssertionError failure) {
+                    getLogger().severe("QCHECK FAIL " + failure.getMessage());
+                } finally {
+                    cart.remove();
+                }
+            }, 2L);
+        } catch (RuntimeException | AssertionError failure) {
+            cart.remove();
+            throw failure;
+        }
+    }
+
     @Override public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof ConsoleCommandSender) || args.length != 2 || auth == null) return true;
         Player p = getServer().getPlayerExact(args[0]);
@@ -41,11 +71,27 @@ public final class WorldCheck extends JavaPlugin {
             Location pos = p.getLocation();
             ItemStack[] inventory = Arrays.stream(p.getInventory().getContents())
                     .map(item -> item == null ? null : item.clone()).toArray(ItemStack[]::new);
+            if (action.equals("ready")) {
+                // A loaded chunk does not guarantee the server is tracking its entities yet.
+                // Probe readiness separately, before trying an actual mount.
+                Minecart probe = p.getWorld().spawn(pos, Minecart.class);
+                try {
+                    getLogger().info("QCHECK tracked=" + probe.isValid()
+                            + " player=" + p.isValid() + " loaded=" + pos.getChunk().isLoaded());
+                } finally {
+                    probe.remove();
+                }
+                return true;
+            }
             if (action.equals("conflict")) {
                 conflicts.check(p, locked);
                 require(pos.distanceSquared(p.getLocation()) == 0.0, "position changed");
                 require(Arrays.equals(inventory, p.getInventory().getContents()), "inventory changed");
                 getLogger().info("QCHECK PASS conflict locked=" + locked);
+                return true;
+            }
+            if (action.equals("untracked")) {
+                untrackedCart(p, pos, inventory);
                 return true;
             }
             boolean hold = action.equals("hold");
@@ -63,12 +109,19 @@ public final class WorldCheck extends JavaPlugin {
                 default: return true;
             }
             try {
+                require(ride.isValid(), "fixture needs a tracked " + action);
                 ride.setGravity(false);
-                boolean added = ride.addPassenger(p);
-                require(added == !locked && p.isInsideVehicle() == !locked, "passenger state");
+                // Older Bukkit versions can return true even when the mount was cancelled.
+                ride.addPassenger(p);
+                boolean inside = p.isInsideVehicle();
+                boolean listed = ride.getPassengers().contains(p);
+                boolean same = ride.equals(p.getVehicle());
+                require(inside == !locked && listed == !locked && same == !locked,
+                        "passenger state " + action + " locked=" + locked + " inside=" + inside
+                                + " listed=" + listed + " same=" + same);
                 if (locked) require(pos.distanceSquared(p.getLocation()) == 0.0, "position changed");
                 require(Arrays.equals(inventory, p.getInventory().getContents()), "inventory changed");
-                getLogger().info("QCHECK PASS " + action + " locked=" + locked + " mounted=" + added);
+                getLogger().info("QCHECK PASS " + action + " locked=" + locked + " mounted=" + inside);
             } finally {
                 if (!hold || locked) {
                     ride.remove();

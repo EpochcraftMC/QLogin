@@ -132,6 +132,31 @@ class VehicleGuardTest {
         assertSame(denied.player, disconnected.get(1));
     }
 
+    @Test void eventDetachesTheLockedRiderEvenWhenTheVehicleHasNoPassengers() {
+        Rider rider = new Rider();
+        guard.check(rider.player);
+        rider.mounted = true;
+        rider.location.setZ(7);
+        Vehicle empty = vehicle();
+        VehicleEnterEvent enter = new VehicleEnterEvent(empty, rider.player);
+        access.check(enter, guard.rejectMount(enter.getEntered()), true);
+        assertTrue(enter.isCancelled());
+        assertFalse(rider.mounted);
+        assertEquals(3, rider.location.getZ());
+        enter.setCancelled(false);
+        access.check(enter, guard.rejectMount(enter.getEntered()), false);
+        assertTrue(enter.isCancelled());
+        assertEquals(1, rider.exits);
+        assertTrue(disconnected.isEmpty());
+        assertFalse(guard.rejectMount(empty));
+
+        rider.mounted = true;
+        VehicleGuard authenticated = new VehicleGuard(player -> false, disconnected::add);
+        assertFalse(authenticated.rejectMount(rider.player));
+        assertTrue(rider.mounted);
+        assertEquals(1, rider.exits);
+    }
+
     @Test void nonPlayerMountsRemainIndependent() {
         Vehicle cart = vehicle();
         VehicleEnterEvent event = new VehicleEnterEvent(cart, vehicle());
