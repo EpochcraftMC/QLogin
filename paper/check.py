@@ -2,6 +2,7 @@
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import tempfile
@@ -24,7 +25,15 @@ plugin, = target.glob('QLogin-Paper-*.jar')
 subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '-d', target,
                 here / 'CheckApi.java', '-classpath',
                 os.pathsep.join(map(str, (asm, plugin, apis[0])))], check=True)
-subprocess.run([JAVA, '-cp', os.pathsep.join(map(str, (asm, target))), 'CheckApi', plugin, *apis], check=True)
+report = subprocess.run([JAVA, '-cp', os.pathsep.join(map(str, (asm, target))), 'CheckApi', plugin, *apis],
+                        check=True, text=True, stdout=subprocess.PIPE).stdout
+print(report, end='')
+verified = re.findall(r'^PASS (\S+) \((\d+) members\)$', report, flags=re.MULTILINE)
+if [row[0] for row in verified] != [path.name for path in apis] or len({row[1] for row in verified}) != 1:
+    raise ValueError('Incomplete Spigot API verification')
+if os.getenv('GITHUB_OUTPUT'):
+    with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+        print('members=' + verified[0][1], file=out)
 subprocess.run([JAVAC, '-proc:none', '-encoding', 'UTF-8', '--release', '8', '-Xlint:-options',
                 '-d', target, here / 'PaperTest.java', *(here.parent / 'tests/identity').glob('*.java'),
                 '-classpath', os.pathsep.join(map(str, (plugin, apis[0])))],

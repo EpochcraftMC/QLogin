@@ -64,6 +64,12 @@ def assemble():
     paper, = (ROOT / 'paper/target').glob('QLogin-Paper-*.jar')
     run = os.environ['GITHUB_SERVER_URL'] + '/' + os.environ['GITHUB_REPOSITORY'] + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
     hashes, matrix, runtime, upgrade, uploads = {}, [], [], [], []
+    api = json.loads((ROOT / 'paper/api.json').read_text())
+    members = int(os.environ['API_MEMBERS'])
+    if members <= 0 or len(api) != 53:
+        raise ValueError('Review updated Paper API coverage before packaging')
+    if full and (len(expected) != 179 or len(baselines) != 180 or len(INDEX) != 54):
+        raise ValueError('Review changed release matrix and baseline before packaging')
     for jar, name, tag, loader, game, dependency, mapping in selected(None, paper):
         dest = PAYLOAD / name
         if loader == 'paper':
@@ -100,17 +106,31 @@ def assemble():
         uploads.append([name, tag, loader, game, 'server', dependency, mapping, checked])
     if len(hashes) != len(expected) + 1 or len(runtime) != len(hashes) + 4:
         raise ValueError('Incomplete verification manifest')
+    write_table('paper-api.csv', ['minecraft','api_check','members','spigot_api','api_sha256','artifact_url',
+                'plugin_sha256','ci_run'], [[version,'pass',members,url.split('/')[-1],sha,url,os.environ['PAPER_SHA'],run]
+                                          for version,(url,sha) in api.items()])
     write_table('support-matrix.csv', ['minecraft','loader','build_dependency','mapping','game_java','version',
                 'file','ci_result','ci_run','platform_check','sha256','runtime_result','world_result','upgrade_restore'], matrix)
     write_table('runtime-checks.csv', ['file','sha256','loader','minecraft','java_runtime','result'], runtime)
     write_table('upgrade-checks.csv', ['previous','previous_sha256','candidate','sha256','upgrade_restore'], upgrade)
     write_table('Modrinth-upload.csv', ['file','suggested_version','loader','minecraft','side','build_dependency',
                                        'mapping','sha256'], uploads)
+    write_table('CurseForge-upload.csv', ['file','suggested_version','loader','minecraft','side','build_dependency',
+                                         'mapping','sha256'], [row for row in uploads if row[2] != 'paper'])
     (CANDIDATE / 'SHA256SUMS.txt').write_text(''.join(f'{value}  {name}\n' for name, value in hashes.items()))
     for path in CANDIDATE.iterdir():
         shutil.copy2(path, PAYLOAD / path.name)
-    for name in ['LICENSE', 'README.md', 'CHANGELOG.md', 'SECURITY.md']:
+    # Include the matching guides and generated checks, never a previous version's evidence or a live data folder.
+    for name in ['LICENSE', 'README.md', 'MODRINTH.md', 'CHANGELOG.md', 'SECURITY.md',
+                 'tools/export_beacon.py', 'tools/export-mixauth.sql', 'core/src/main/resources/qlogin/CONFIG.md']:
+        (PAYLOAD / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(ROOT / name, PAYLOAD / name)
+    for doc in (ROOT / 'docs').rglob('*.md'):
+        name = doc.relative_to(ROOT)
+        (PAYLOAD / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(doc, PAYLOAD / name)
+    for name in ['paper-api.csv','runtime-checks.csv','support-matrix.csv','upgrade-checks.csv']:
+        shutil.copy2(CANDIDATE / name, PAYLOAD / 'docs' / name)
     seven = shutil.which('7z') or shutil.which('7zz')
     if not seven:
         raise RuntimeError('7-Zip is required on the packaging runner')

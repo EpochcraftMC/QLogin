@@ -157,6 +157,7 @@ jobs:
     timeout-minutes: 20
     outputs:
       sha: ${{ steps.digest.outputs.sha }}
+      members: ${{ steps.api.outputs.members }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -188,7 +189,8 @@ jobs:
           cache: maven
           cache-dependency-path: paper/pom.xml
       - run: mvn -B -f paper/pom.xml clean package
-      - run: python3 paper/check.py
+      - id: api
+        run: python3 paper/check.py
         env:
           TEST_JAVA_8: ${{ steps.java8.outputs.path }}
           TEST_JAVA_16: ${{ steps.java16.outputs.path }}
@@ -228,6 +230,7 @@ jobs:
         env:
           MATRIX: ${{ needs.plan.outputs.matrix }}
           PAPER_SHA: ${{ needs.paper.outputs.sha }}
+          API_MEMBERS: ${{ needs.paper.outputs.members }}
         run: python3 tools/ci_bundle.py assemble
       - uses: actions/upload-artifact@v5
         with:
