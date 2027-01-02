@@ -4,6 +4,8 @@
 
 ## 先确认文件来自哪次构建
 
+本分支的版本支持表对应 [1.2.2 构建](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048)，源码提交为 [`7614ee9`](https://github.com/EpochcraftMC/QLogin/commit/7614ee91a9d8425829368f875feda48d8a147dd1)。179 个模组和 1 个共用插件已编译，未执行测试。
+
 在[开发分支的 Actions](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2) 里打开成功的完整构建，仅构建时下载 `QLogin-packages`，包含测试的构建才会生成 `QLogin-tested-packages`。`BUILD-INFO.json` 记录了提交、运行链接、包数量和验收范围。完整构建的 `coverage` 为 `all`，含 `QLogin-1.2.2-all.7z`，内有 180 个安装包。`sample` 只含抽查版本。`QLogin-core` 是开发库。
 
 解压到空目录。先看压缩包内的表格，核对 JAR 的 SHA-256。不同构建即使文件名相同，内容也可能不同。按游戏版本和加载器选择**一个**安装包，模组放入 `mods/`，Paper 或 Leaf 插件放入 `plugins/`。

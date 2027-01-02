@@ -4,6 +4,8 @@
 
 ## Choose the right build
 
+The [1.2.2 build](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048) at [`7614ee9`](https://github.com/EpochcraftMC/QLogin/commit/7614ee91a9d8425829368f875feda48d8a147dd1) compiled 179 mods and the shared plugin. No tests ran in this build.
+
 Use `QLogin-packages` for a build-only run or `QLogin-tested-packages` for a run with tests. Download the artifact from a successful [development branch run](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2). Check the commit and run URL in `BUILD-INFO.json`. A full build has `coverage` set to `all`, 180 server packages and a `QLogin-1.2.2-all.7z` archive. A sample contains fewer JARs. The separate `QLogin-core` library is for developers.
 
 Extract the archive into a new folder and install **one** matching JAR. The tables bundled with that archive apply to those exact files. Repository tables may describe another run. When comparing builds, match the SHA-256 first.

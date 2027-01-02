@@ -2,7 +2,7 @@
 
 [English](../README.md) · [上一正式版 1.2.1](https://github.com/EpochcraftMC/QLogin/releases/tag/1.2.1) · [版本支持表](../support-matrix.csv) · [提交问题](https://github.com/EpochcraftMC/QLogin/issues/new?template=bug_report.yml)
 
-本分支对应 1.2.2 候选包。在[开发分支的 Actions](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2) 选择完整构建，下载 `QLogin-packages`，再解压其中的 `-all.7z`。这次只编译打包，未执行测试。抽查构建只含部分版本。使用旧版时请阅读 [1.2.1 教程](https://github.com/EpochcraftMC/QLogin/tree/1.2.1/docs/zh-CN)。
+本分支对应 1.2.2 候选包。在 [GitHub Actions 构建记录](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048) 下载 `QLogin-packages`，解压其中的 `QLogin-1.2.2-all.7z`。本次只编译打包，未执行测试。版本支持表列出了全部 180 个文件及其 SHA-256。使用旧版时请阅读 [1.2.1 教程](https://github.com/EpochcraftMC/QLogin/tree/1.2.1/docs/zh-CN)。
 
 QLogin 装在服务端，玩家用原版客户端即可登录。进服后，标题显示当前步骤，副标题给出命令，物品栏上方显示剩余时间。服主可以在语言文件中修改这些提示。
 

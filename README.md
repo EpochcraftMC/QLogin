@@ -4,7 +4,7 @@
 
 Server-side sign-in for Fabric, Quilt, Forge, NeoForge and Paper. Players use the standard Minecraft title and action bar. They do not need a client mod.
 
-**Development build.** The [1.2.2 changes](CHANGELOG.md) include a grouped account menu, optional one-time recovery after a verified timeout, additional offline migration formats and stricter command handling. Download the candidate from the successful full [Actions build](https://github.com/EpochcraftMC/QLogin/actions?query=branch%3Aupdate%2Fqlogin-1.2.2) as `QLogin-packages` for the build-only version. This archive has no runtime, upgrade, API or live-server test results. Use the `-all.7z` archive for the full set. A sample run contains only selected targets.
+**Development build.** The [1.2.2 changes](CHANGELOG.md) include a grouped account menu, optional one-time recovery after a verified timeout, additional offline migration formats and stricter command handling. Download `QLogin-packages` from [build 53306199048](https://github.com/EpochcraftMC/QLogin/actions/runs/53306199048) and extract `QLogin-1.2.2-all.7z`. The 180 [server packages](docs/support-matrix.csv) were compiled without tests. The matrix records their SHA-256 checksums.
 
 Before upgrading, stop the server and back up the complete QLogin data directory, including the database and its matching key.
 
@@ -32,7 +32,7 @@ Before upgrading, stop the server and back up the complete QLogin data directory
 | Server | Package | Destination | Data directory |
 | --- | --- | --- | --- |
 | Fabric, Quilt, Forge, NeoForge | `QLogin-1.2.2-<loader>-<minecraft>.jar` | `mods/` | `config/loginmod/` |
-| Paper or Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.2.jar` | `plugins/` | `plugins/QLoginPaper/` |
+| Paper, Leaf or Spigot | `QLogin-Paper-1.12.2-26.4.1-1.2.2.jar` | `plugins/` | `plugins/QLoginPaper/` |
 
 QLogin 1.2.2 targets 54 Minecraft versions from 1.12.2 through 26.4.1. Available loader combinations vary by game version. There are 54 Fabric, 54 Quilt, 46 Forge and 25 NeoForge builds, plus one shared Paper plugin. See [verification scope](docs/verification.md) for test coverage and limitations.
 
