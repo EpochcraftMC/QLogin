@@ -15,6 +15,7 @@ import threading
 import time
 
 from hosts import HERE, ROOT, MC, PORT, JAVA, setup, digest
+from reset import private_reset
 
 
 class Process:
@@ -255,12 +256,23 @@ def main(host):
         record['build'] = build
         print('Starting isolated world', host, build, flush=True)
         with running(folder, start) as (server, client):
-            markers = exercise(server, client, host in ('paper', 'leaf'), operator, password, key, record)
+            plugin = host in ('paper', 'leaf')
+            markers = exercise(server, client, plugin, operator, password, key, record)
+            print('Checking private operator reset', flush=True)
+            time.sleep(1.1)
+            client.expect('connect ' + operator, 'SPAWNED', 60)
+            time.sleep(1.1)
+            client.expect('/login ' + password, 'FACTOR')
+            directory = folder / ('plugins/QLoginPaper' if plugin else 'config/loginmod')
+            replacement = private_reset(server, client, jar, directory, operator)
         assert digest(installed) == record['sha256']
         assert len(record['passed']) == 7
         # Record the boundary separately. A host may log an incoming player command before the plugin.
         streams = ['\n'.join(server.history)]
         streams.extend(f.read_text(errors='replace') for f in (folder / 'logs').glob('*.log'))
+        if any(replacement in s for s in streams):
+            raise AssertionError('Unexpected private reset input in a host log')
+        record['private_reset'] = 'hidden input, no log match, connection ended'
         record['host_logged_player_arguments'] = any(m in s for s in streams for m in markers[:3])
         record['host_logged_rejected_marker'] = any(markers[-1] in s for s in streams)
         if any('Password reset operator=' in line and any(m in line for m in markers)
